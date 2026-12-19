@@ -24,7 +24,7 @@ CREATE INDEX IF NOT EXISTS sessions_code ON sessions(code, created_at);
 
 CREATE TABLE IF NOT EXISTS reps (
   id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id),
-  rep INTEGER NOT NULL, move TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT, created_at TEXT NOT NULL
+  rep INTEGER NOT NULL, objection TEXT, move TEXT NOT NULL, verdict TEXT NOT NULL, note TEXT, created_at TEXT NOT NULL
 );
 
 -- Per-session breakdowns, for progress stats (M2).
@@ -69,6 +69,9 @@ export function openDb(file: string): DB {
 function init(db: DB): DB {
   db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 3000;");
   db.exec(SCHEMA);
+  // Migrations for databases created by an earlier version.
+  const repCols = (db.prepare("PRAGMA table_info(reps)").all() as { name: string }[]).map((c) => c.name);
+  if (!repCols.includes("objection")) db.exec("ALTER TABLE reps ADD COLUMN objection TEXT");
   return db;
 }
 

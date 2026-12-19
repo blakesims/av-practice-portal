@@ -245,7 +245,7 @@ export function loadContent(root = repoRoot()): Content {
     const { meta, body } = frontMatter(fs.readFileSync(C("modes", f), "utf8"));
     const where = `modes/${f}`;
     if (meta.id !== f.replace(/\.md$/, "")) errors.push(`${where}: front-matter id '${meta.id}' must equal the file name`);
-    if (!["character", "drill", "none"].includes(meta.needs)) errors.push(`${where}: needs must be character, drill or none`);
+    if (!["character", "drill", "mix", "none"].includes(meta.needs)) errors.push(`${where}: needs must be character, drill, mix or none`);
     if (!["character", "reversal", "none"].includes(meta.roleplay)) errors.push(`${where}: roleplay must be character, reversal or none`);
     if (!meta.title || !meta.summary) errors.push(`${where}: title and summary are required`);
     modes.set(meta.id, { id: meta.id, title: meta.title, summary: meta.summary, needs: meta.needs, roleplay: meta.roleplay,
@@ -259,14 +259,22 @@ export function loadContent(root = repoRoot()): Content {
   const brief: Brief = {
     roleplay_state: B("roleplay-state.md"), roleplay_state_reversal: B("roleplay-state-reversal.md"),
     role_contract: B("role-contract.md"), debrief: B("debrief.md"),
-    opening: { character: opening.character ?? "", reversal: opening.reversal ?? "", none: opening.none ?? "" },
+    opening: { character: opening.character ?? "", reversal: opening.reversal ?? "", none: opening.none ?? "", mix: opening.mix ?? "" },
   };
-  for (const k of ["character", "reversal", "none"] as const) if (!brief.opening[k]) errors.push(`brief/opening.md: missing '## ${k}' section`);
+  for (const k of ["character", "reversal", "none", "mix"] as const) if (!brief.opening[k]) errors.push(`brief/opening.md: missing '## ${k}' section`);
+
+  // ------------------------------------------------------------- objection mix
+  const mix = readYaml(C("objection-mix.yaml"));
+  check(validator("objection-mix.schema.json"), mix, "objection-mix.yaml");
+  for (const id of mix?.objections ?? []) {
+    if (!objections.has(id)) errors.push(`objection-mix.yaml: unknown objection '${id}'`);
+    else if (!objections.get(id)!.home_step) errors.push(`objection-mix.yaml: objection '${id}' has no drill_setup.start_step in the catalogue`);
+  }
 
   // ------------------------------------------------------------- footage
   const reels: Reel[] = (readYaml(C("footage.yaml"))?.reels ?? []).map((r: any) => ({ ...r, path: path.join(root, "media", "web", r.file) }));
 
   if (errors.length) throw Object.assign(new ContentError(errors), { warnings });
   return { root, flowchart, objections, moments, principles, facts: factsDoc as Content["facts"],
-    characters, drills, modes, brief, reels, warnings, loaded_at: new Date().toISOString() };
+    characters, drills, modes, brief, reels, mix, warnings, loaded_at: new Date().toISOString() };
 }

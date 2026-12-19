@@ -70,7 +70,12 @@ function sessionView(c: Content, s: Session) {
       start_step: c.flowchart.steps.find((x) => x.id === t.start_step)?.n, agreed: t.already_agreed.map((id) => c.flowchart.steps.find((x) => x.id === id)?.n).filter(Boolean),
       example: momentView(c, d.moments[0]),
     },
-    reps: sessions.reps(s),
+    mix: mode?.needs === "mix" ? {
+      title: c.mix.title, character: c.mix.character.name, count: (cfg.order ?? []).length,
+      // The order stays hidden until the debrief, so the objections are a surprise.
+      order: s.results ? (cfg.order ?? []).map((id) => ({ id, label: c.objections.get(id)?.label ?? id, kind: KIND_LABELS[c.objections.get(id)?.kind ?? "moral_excuse"], watch: momentView(c, c.objections.get(id)?.moments[0]) })) : undefined,
+    } : undefined,
+    reps: sessions.reps(s).map((r) => ({ ...r, label: r.objection ? c.objections.get(r.objection)?.label ?? r.objection : null })),
     timeline: events.forSession(s.id).filter((e) => e.type === "tool_call").map((e) => ({ t: e.t, tool: e.tool })),
   };
   if (r) {

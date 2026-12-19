@@ -94,6 +94,21 @@ test("page-first drill: start with a spoken code, log reps, end, page shows the 
   assert.equal(again.isError, true, "a finished code can't be restarted");
 });
 
+test("objection mix: reps carry the objection, the page shows labels, the order is revealed after the debrief", async () => {
+  const { code } = await (await api("/api/sessions", { method: "POST", body: JSON.stringify({ mode: "objection-mix" }) })).json();
+  const start = await call("start_session", { code });
+  assert.equal(start.isError, false, start.text);
+  assert.match(start.text, /# OBJECTION MIX: \d+ OBJECTIONS/);
+  assert.equal((await call("log_rep", { code, rep: 1, objection: "culture_tradition", move: "victims_position", verdict: "good" })).isError, false);
+  assert.equal((await call("log_rep", { code, rep: 2, objection: "culture_tradition", move: "victims_position", verdict: "good", note: "redo" })).isError, false);
+  let view = await (await api(`/api/sessions/${code}`)).json();
+  assert.equal(view.reps[0].label, "Culture / tradition");
+  assert.equal(view.mix.order, undefined, "order hidden during the session");
+  await call("end_session", { code, outcome: "partial", objections: [{ id: "culture_tradition", move: "victims_position", verdict: "good" }] });
+  view = await (await api(`/api/sessions/${code}`)).json();
+  assert.ok(view.mix.order.length >= 10);
+});
+
 test("a wrong code is an error that tells the model what to do", async () => {
   const r = await call("start_session", { code: "0000" });
   assert.equal(r.isError, true);

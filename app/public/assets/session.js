@@ -110,6 +110,7 @@ function waitingHTML() {
 function liveHTML() {
   const el = S.started_at ? mins(S.started_at) : 0;
   if (S.drill) return drillHTML();
+  if (S.mix) return mixHTML();
   return `<h3>Session <span class="r timer" id="timer">${el} min</span></h3><div class="pad stack">
     ${S.timed_out ? timedOutHTML() : ""}
     <div><span class="label">The scene</span><div class="scene">${esc(S.character?.scene || "Free chat: ask your AI about the flowchart, an objection or a fact.")}</div>
@@ -138,18 +139,32 @@ function drillHTML() {
     ${S.status === "done" ? "" : cmds()}
   </div>`;
 }
+function mixHTML() {
+  const m = S.mix, reps = S.reps || [];
+  const done = S.status === "done";
+  const boxes = reps.map((r) => `<span class="rep ${esc(r.verdict)}" title="${esc(r.label || "")}">${r.rep}</span>`).join("") + (done ? "" : `<span class="rep now">${reps.length + 1}</span>`);
+  return `<h3>Objection mix <span class="r">${m.count} objections, random order</span></h3><div class="pad stack">
+    ${S.timed_out ? timedOutHTML() : ""}
+    ${done ? "" : `<div class="scene" style="font-size:15px">${esc(m.character)} has an answer for everything. Your AI sets the moment before each objection (which step you're at), then ${esc(m.character)} says it. Say <b>redo</b> to try it again, or “redo the protein one” for an earlier one.</div>`}
+    <div><span class="label">Reps</span><div class="reps">${boxes}<span class="mut small" style="margin-left:6px">${reps.length} logged</span></div></div>
+    ${reps.length ? `<div class="replog">${reps.map((r) => `<div><b>Rep ${r.rep} · ${esc(r.label || "objection")} · ${esc(r.verdict)}</b> · ${esc(r.move.replaceAll("_", " "))}${r.note ? `<br>${esc(r.note)}` : ""}</div>`).join("")}</div>` : `<div class="mut small">Reps appear here as your AI logs them.</div>`}
+    ${done && m.order ? `<details><summary class="mut small">This session's objections, in order</summary><ol class="small">${m.order.map((o) => `<li>${esc(o.label)} <span class="mut">(${esc(o.kind.toLowerCase())})</span>${o.watch ? ` · <a href="${esc(o.watch.url)}" target="_blank" rel="noopener">watch</a>` : ""}</li>`).join("")}</ol></details>` : ""}
+    ${done ? "" : `<div class="cmds">${["redo", "redo the … one", "skip", "pause", "end"].map((c) => `<span class="cmd"><b>›</b> ${c}</span>`).join("")}</div>`}
+  </div>`;
+}
 function debriefHTML() {
   const r = S.results, total = FLOW?.steps.length || 13;
   const fl = r.flags || [];
   const parts = [];
   parts.push(`<div><span class="label">Outcome</span><div class="outcome">${esc(OUTCOMES[r.outcome] || r.outcome)}</div></div>`);
-  if (S.mode?.roleplay !== "none" && S.config.mode !== "drill") parts.push(`<div class="kpis"><div class="kpi"><b>${(r.steps_hit || []).length}/${total}</b><span>steps covered</span></div>
+  if (S.mode?.roleplay !== "none" && S.config.mode !== "drill" && !S.mix) parts.push(`<div class="kpis"><div class="kpi"><b>${(r.steps_hit || []).length}/${total}</b><span>steps covered</span></div>
     <div class="kpi"><b>${r.avg_volunteer_turn_words ?? r.turn_count ?? "–"}</b><span>${r.avg_volunteer_turn_words != null ? "avg words per turn" : "turns"}</span></div>
     <div class="kpi"><b>${fl.length}</b><span>coaching flags</span></div></div>`);
   if (r.summary) parts.push(`<div>${esc(r.summary)}</div>`);
   if (r.best_moment) parts.push(`<div class="flag"><span class="id ok">BEST</span>${esc(r.best_moment)}</div>`);
   if (r.one_change) parts.push(`<div class="flag"><span class="id warn">CHANGE</span>${esc(r.one_change)}</div>`);
   if (S.drill) parts.push(drillHTML());
+  if (S.mix) parts.push(mixHTML());
   for (const f of fl) parts.push(`<div class="flag"><span class="id">${esc(f.principle)}</span>${f.name ? `<b>${esc(f.name)}.</b> ` : ""}${f.example ? `<q>${esc(f.example)}</q>` : ""}${watch(f.watch)}</div>`);
   for (const o of r.objections || []) parts.push(`<div class="flag"><span class="id ${o.verdict === "good" ? "ok" : o.verdict === "ok" ? "warn" : ""}">OBJECTION</span><b>${esc(o.label)}</b>${o.move ? ` · ${esc(o.move.replaceAll("_", " "))}` : ""}${o.verdict ? ` · ${esc(o.verdict)}` : ""}${watch(o.watch)}</div>`);
   for (const f of r.fact_errors || []) parts.push(`<div class="flag"><span class="id">FACT</span><q>${esc(f.claim)}</q> → ${esc(f.correction)}</div>`);
@@ -164,7 +179,7 @@ function debriefHTML() {
 }
 
 function render() {
-  const st = S.status === "done" ? ["done", "Debrief ready"] : S.status === "live" ? (S.timed_out ? ["warn", "No debrief yet"] : ["live", S.drill ? "Drill · in your AI" : "Live · in your AI"]) : S.status === "expired" ? ["", "Expired"] : ["", "Waiting for your AI"];
+  const st = S.status === "done" ? ["done", "Debrief ready"] : S.status === "live" ? (S.timed_out ? ["warn", "No debrief yet"] : ["live", S.drill || S.mix ? "Drill · in your AI" : "Live · in your AI"]) : S.status === "expired" ? ["", "Expired"] : ["", "Waiting for your AI"];
   $("status").className = "status " + st[0]; $("stxt").textContent = st[1];
   applyPrefs();
   document.title = `AVPP · ${st[1]} · ${code}`;

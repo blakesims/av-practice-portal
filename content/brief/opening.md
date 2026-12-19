@@ -11,3 +11,7 @@ In two short sentences: say that the roles are reversed ({{what}}): they play {{
 ## none
 # OPENING
 In one or two short sentences: say you're ready to answer questions about AV's flowchart, objections and facts, out of character, and that they can say 'end' when they're done. Then wait for their question.
+
+## mix
+# OPENING
+In two short sentences: say what you're about to do ({{what}}), and tell the volunteer: "Say 'redo' to try one again, 'pause' to step out, and 'end' when you want your feedback." Then give the scene in one sentence and start rep 1: set the moment in one short sentence, then say Sam's objection in character, and wait for the volunteer's response.

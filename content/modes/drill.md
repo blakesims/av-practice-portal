@@ -1,11 +1,11 @@
 ---
 id: drill
-title: Objection drill
+title: Single objection
 summary: One objection, many reps, a one-line verdict after each.
 needs: drill
 roleplay: character
 logs_reps: true
-order: 5
+order: 6
 ---
 # MODE: DRILL (SCALES)
 

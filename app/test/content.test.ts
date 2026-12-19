@@ -14,7 +14,7 @@ test("content loads with no errors", () => {
   assert.equal(c.flowchart.steps.length, 13);
   assert.ok(c.characters.size >= 8);
   assert.ok(c.drills.size >= c.objections.size);
-  assert.deepEqual([...c.modes.keys()].sort(), ["coached", "drill", "free-chat", "full-run", "rewind", "role-reversal", "walk-away"]);
+  assert.deepEqual([...c.modes.keys()].sort(), ["coached", "drill", "free-chat", "full-run", "objection-mix", "rewind", "role-reversal", "walk-away"]);
 });
 
 test("every AV step is matched by a coaching entry, numbers come from AV", () => {
@@ -41,6 +41,7 @@ function allConfigs(): SessionConfig[] {
   for (const m of c.modes.values()) {
     if (m.needs === "character") for (const ch of c.characters.values()) { if (!m.archetypes || m.archetypes.includes(ch.archetype)) out.push({ mode: m.id, character: ch.id }); }
     else if (m.needs === "drill") for (const d of c.drills.values()) for (const t of Object.keys(d.timings)) out.push({ mode: m.id, drill: d.id, timing: t as "early" | "late" });
+    else if (m.needs === "mix") out.push({ mode: m.id, order: c.mix.objections });
     else out.push({ mode: m.id });
   }
   return out;
@@ -78,6 +79,18 @@ test("drill brief uses the drill's character and timing", () => {
   const b = buildBrief(c, { code: "1111", config: { mode: "drill", drill: "health_protein_general", timing: "early" }, origin: "page" }, "https://x.test").text;
   assert.match(b, /# DRILL: .*PROTEIN.*raised EARLY/);
   assert.match(b, /log_rep and end_session/);
+});
+
+test("objection mix: every common objection, shuffled per session, in the brief in that order", () => {
+  const a = normaliseConfig(c, { mode: "objection-mix" });
+  assert.deepEqual([...a.order!].sort(), [...c.mix.objections].sort());
+  const orders = new Set(Array.from({ length: 5 }, () => normaliseConfig(c, { mode: "objection-mix" }).order!.join()));
+  assert.ok(orders.size > 1, "order should vary between sessions");
+  const b = buildBrief(c, { code: "2222", config: a, origin: "page" }, "https://x.test").text;
+  const pos = a.order!.map((id) => b.indexOf(`[${id}]`));
+  assert.ok(pos.every((p) => p > 0), "every objection is in the brief");
+  assert.deepEqual(pos, [...pos].sort((x, y) => x - y), "in the session's order");
+  assert.match(b, /"redo"/);
 });
 
 test("invalid configs are rejected", () => {

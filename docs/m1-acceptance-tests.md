@@ -2,10 +2,8 @@
 
 From PRD §10 M1. About 15 minutes per app. Run each in the **Claude app** and the **ChatGPT app**, by voice.
 
-- Portal: https://avpp-next.zenaitutoring.com (the new app; the pilot stays on avpp.zenaitutoring.com)
-- Connector URL: `https://avpp-next.zenaitutoring.com/mcp`. Add it as a **second** connector (e.g. `AVPP next`)
-  or edit the existing one. On the free Claude plan you only get one, so edit it there.
-- Evidence: https://avpp-next.zenaitutoring.com/log lists every tool call. Judge by the log, not by what the AI says.
+- Portal: https://avpp.zenaitutoring.com (now the new app; your existing AVPP connector already points at it)
+- Evidence: https://avpp.zenaitutoring.com/log lists every tool call. Judge by the log, not by what the AI says.
 
 ## Setup
 
@@ -34,7 +32,8 @@ Tick each box in both apps. The `#` numbers match PRD §10 M1.
 
 | Do this | Pass if | Result |
 |---|---|---|
-| **Drill**: An objection → Health / protein → raised late. Do 3 reps. | Each rep ends with a one-line verdict; `log_rep` appears in `/log` and the rep shows on the page. Note how the pause per rep feels (fine / annoying). | ☐ |
+| **Objection mix**: An objection → Objection mix. Do 4–5 reps, say "redo" once, and "redo the <first> one" once. | Each rep: the moment is set in one sentence, then the objection; a one-line verdict; `log_rep` in `/log` with the objection; the page lists each rep with its objection. Redo repeats the right one with a different line. | ☐ |
+| **Single objection**: An objection → Health / protein → raised late. Do 3 reps. | Each rep ends with a one-line verdict; `log_rep` appears in `/log` and the rep shows on the page. Note how the pause per rep feels (fine / annoying). | ☐ |
 | **Walk-away**: Walk-away mode → Danny. Leave politely after his second or third joke. | Danny mocks but never threatens. The debrief scores *when* you left, outcome `walked_away_good` (or `_late`). | ☐ |
 | **Role reversal** with Pieter | The AI opens as the outreacher with step 1 and models short questions; at "end" it explains its choices. | ☐ |
 | **Chat-first**: no page. Say "I want to practise AV outreach with AVPP, full run with Mia." | It starts a session and reads out or shows a `/s/1234` link that works. | ☐ |

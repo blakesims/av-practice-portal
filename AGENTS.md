@@ -7,7 +7,8 @@ A free, open-source voice practice partner for Anonymous for the Voiceless (AV) 
 ## Status
 
 - **M0 (prove the hard part) is done.** The pilot in [`pilot/`](pilot/) passed in the Claude Android app and the ChatGPT app, by voice. Results and remaining tests: [`pilot/TEST-PLAN.md`](pilot/TEST-PLAN.md). Lessons: PRD §3.6.
-- **M1 is built and running** (19 Dec 2026) at https://avpp-next.zenaitutoring.com (`app/`, service `avpp-app`, port 6121). Waiting on: Blake's design check of the practice page, and the voice acceptance tests in [`docs/m1-acceptance-tests.md`](docs/m1-acceptance-tests.md) in both apps. After he approves: point `avpp.zenaitutoring.com` at port 6121 and stop the pilot.
+- **M1 is built and running** (19 Dec 2026) at https://avpp.zenaitutoring.com (also avpp-next; `app/`, service `avpp-app`, port 6121). Blake asked for the switch so his existing connector uses it. The pilot service still runs on 6120 but gets no traffic; roll back by pointing the hostname at 6120 in `~/.cloudflared/config-avpp.yml`. Waiting on: Blake's design check and the voice acceptance tests in [`docs/m1-acceptance-tests.md`](docs/m1-acceptance-tests.md). Stop the pilot once he's happy.
+- **Objection mix** (Blake, 19 Dec): the main objection practice is now one person raising the common objections (`content/objection-mix.yaml`) in a new random order each session, with "redo" for any one. Single-objection drills remain.
 - **Not in M1** (later milestones): practice codes and progress (M2), `/browse` (M4), accounts (M5). The `session_steps` / `session_principles` / `session_objections` tables are already filled for M2.
 
 ## How the app is put together
@@ -42,9 +43,9 @@ A free, open-source voice practice partner for Anonymous for the Voiceless (AV) 
 | Repo | `~/repos/personal/av-practice-portal` |
 | App (M1) | `systemctl --user status avpp-app` (port 6121, registered with `ports`; unit copy in `app/deploy/`). Data: `app/data/avpp.sqlite` (mode 0600). Checks: `cd app && npm run ci`. Feedback: `npm run feedback:export` |
 | Pilot service | `systemctl --user status avpp-pilot` (port 6120, registered with `ports`) |
-| Public tunnel | `systemctl --user status cloudflared-avpp`, config `~/.cloudflared/config-avpp.yml`: `avpp.zenaitutoring.com` → pilot :6120, `avpp-next.zenaitutoring.com` → app :6121 |
+| Public tunnel | `systemctl --user status cloudflared-avpp`, config `~/.cloudflared/config-avpp.yml`: both `avpp.zenaitutoring.com` and `avpp-next.zenaitutoring.com` → app :6121 (pilot :6120 unrouted) |
 | Pilot data | `pilot/data/` (sessions, `events.jsonl` tool-call log, `feedback.jsonl` mode 0600) |
-| Evidence (tool-call log) | app: https://avpp-next.zenaitutoring.com/log · pilot: https://avpp.zenaitutoring.com/log |
+| Evidence (tool-call log) | https://avpp.zenaitutoring.com/log |
 | Cube footage | originals `media/footage/` (gitignored); web transcode `media/web/main-english-720.mp4` (178 MB, 720p, silent). Make more with `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset medium -an -movflags +faststart out.mp4`. Fetch more reels: `python3 scripts/fetch_sources.py --only footage --footage all` |
 | Refresh sources | `python3 scripts/fetch_sources.py [--only site\|videos\|channel\|footage] [--video <youtube-id>]` (YouTube works from zen, not from Blake's Mac) |
 

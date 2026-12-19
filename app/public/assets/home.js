@@ -5,7 +5,7 @@ const url = location.origin + "/mcp";
 $("mcpurl").textContent = url;
 $("copyurl").onclick = async () => { await navigator.clipboard.writeText(url); $("copyurl").textContent = "Copied"; };
 
-let O = null, tab = "talk", mode = "coached", character = null, drill = null, timing = "late";
+let O = null, tab = "talk", mode = "coached", character = null, drill = null, timing = "late", mix = false;
 
 function tabs() {
   for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.t === tab);
@@ -35,17 +35,18 @@ function renderDrills() {
 }
 $("drills").onclick = (e) => {
   const c = e.target.closest("[data-d]"); if (!c) return;
-  drill = c.dataset.d;
+  drill = c.dataset.d; mix = false; $("mix").classList.remove("on");
   const d = O.drills.find((x) => x.id === drill);
   if (!d.timings.includes(timing)) timing = d.timings[0];
   renderDrills(); summary();
 };
 $("timing").onclick = (e) => { if (e.target.dataset.v) { timing = e.target.dataset.v; summary(); } };
+$("mix").onclick = () => { mix = true; drill = null; $("mix").classList.add("on"); renderDrills(); summary(); };
 $("study").onclick = () => { $("study").classList.add("on"); summary(); };
 
 function config() {
   if (tab === "talk") return character ? { mode, character } : null;
-  if (tab === "drill") return drill ? { mode: "drill", drill, timing } : null;
+  if (tab === "drill") return mix ? { mode: "objection-mix" } : drill ? { mode: "drill", drill, timing } : null;
   return $("study").classList.contains("on") ? { mode: "free-chat" } : null;
 }
 function summary() {
@@ -58,6 +59,7 @@ function summary() {
   if (cfg?.character) { const c = O.characters.find((x) => x.id === cfg.character); s = `${O.modes.find((m) => m.id === mode).title} with ${c.name}, ${c.display.charAt(0).toLowerCase() + c.display.slice(1)}.`; }
   if (d) s = `Drill: ${d.title}, raised ${timing}.`;
   if (cfg?.mode === "free-chat") s = "Free chat with a coach.";
+  if (cfg?.mode === "objection-mix") s = "Objection mix: the common objections in a random order.";
   $("sum").textContent = s;
 }
 $("start").onclick = async () => {

@@ -8,6 +8,7 @@ export interface SessionConfig {
   character?: string;
   drill?: string;
   timing?: "early" | "late";
+  order?: string[]; // objection mix: objection ids in this session's (random) order
 }
 
 export interface BriefSession {
@@ -42,6 +43,7 @@ export function validateConfig(c: Content, cfg: SessionConfig): string | null {
     if (!d) return `Mode 'drill' needs a drill (an objection id).`;
     if (cfg.timing && !d.timings[cfg.timing]) return `Drill '${d.id}' has no '${cfg.timing}' timing; it has: ${Object.keys(d.timings).join(", ")}`;
   }
+  if (mode.needs === "mix") for (const id of cfg.order ?? []) if (!c.objections.get(id)?.home_step) return `Objection mix: unknown objection '${id}'`;
   return null;
 }
 
@@ -55,7 +57,14 @@ export function normaliseConfig(c: Content, cfg: SessionConfig): SessionConfig {
     out.drill = d.id;
     out.timing = cfg.timing && d.timings[cfg.timing] ? cfg.timing : d.timings.late ? "late" : "early";
   }
+  if (mode.needs === "mix") out.order = cfg.order?.length ? cfg.order : shuffle(c.mix.objections);
   return out;
+}
+
+function shuffle<T>(xs: T[]): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
 
 /** One-line human description, used by the page, the opening line and list_options. */
@@ -66,6 +75,7 @@ export function describeConfig(c: Content, cfg: SessionConfig): string {
     const d = c.drills.get(cfg.drill ?? "");
     return `Objection drill: ${d?.title ?? cfg.drill}, raised ${cfg.timing ?? "late"}`;
   }
+  if (mode.needs === "mix") return `${mode.title}: ${(cfg.order ?? c.mix.objections).length} common objections in random order`;
   if (mode.needs === "character") {
     const ch = c.characters.get(cfg.character ?? "");
     return `${mode.title} with ${ch ? `${ch.name}, ${ch.display.charAt(0).toLowerCase() + ch.display.slice(1)} (${ch.difficulty}/5)` : cfg.character}`;
@@ -116,10 +126,30 @@ function drillSheet(c: Content, d: Drill, timing: "early" | "late", t: DrillTimi
   ].filter(Boolean).join("\n");
 }
 
-function flowchartText(c: Content): string {
+/** The objection mix: one compact entry per objection, in this session's order. */
+function mixSheet(c: Content, order: string[]): string {
+  const m = c.mix;
+  const entries = order.map((id, i) => {
+    const o = c.objections.get(id)!;
+    const s = c.flowchart.steps.find((x) => x.id === o.home_step);
+    return `${i + 1}. ${o.label} [${o.id}] (${KIND_LABELS[o.kind].toLowerCase()}, step ${s?.n ?? "?"}): "${o.typical_lines[0] ?? ""}" Good move: ${o.recommended_move}`;
+  });
+  return [
+    `# OBJECTION MIX: ${order.length} OBJECTIONS, IN THIS ORDER`,
+    `- Character: ${m.character.name}. ${m.character.description} 1 to 2 sentences per turn.`,
+    `- Scene (say this, then wait): "${m.character.name}, thirties, has stopped at the screens and has an answer for everything. I'll set the moment before each rep; you respond."`,
+    `- Each rep is set at the step shown, with every step before it already agreed. The lines are real quotes from AV's videos: say them naturally in Sam's voice, and vary them on redos.`,
+    `- The good move is for your verdicts; don't tell the volunteer in advance. Score the move for the kind of objection and the timing, not the wording.`,
+    `- Moves for log_rep: victims_position, one_line_then_step, why_not_how, refuse_side_topic, health_line, test_open_mind, identify_all, lock_in, reassert, their_words, disengage, answered_at_length, debated, conceded, other.`,
+    ...entries,
+  ].join("\n");
+}
+
+/** compact: without AV's longer principle explanations (used where the brief carries many objections). */
+function flowchartText(c: Content, compact = false): string {
   const f = c.flowchart;
   const step = (s: Step) => {
-    let line = `${s.n}. "${s.question}" [${s.principle}] ${s.principle_text}`;
+    let line = `${s.n}. "${s.question}" [${s.principle}]${compact ? "" : ` ${s.principle_text}`}`;
     if (s.guidance) line += ` What to say: ${s.guidance}`;
     if (s.follow_ups?.length) line += ` Follow-ups: ${s.follow_ups.map((x) => `"${x}"`).join(" / ")}`;
     return line;
@@ -189,9 +219,11 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
   const step1 = c.flowchart.steps[0]?.question ?? "Hello, how do you feel about humans exploiting other animals?";
 
   const kind = mode.roleplay;
-  const name = d ? d.character.name : ch?.name ?? "";
-  const opener = t ? t.example_opener : step1;
-  const reply = t ? t.example_reply : ch?.example_reply ?? "";
+  const order = mode.needs === "mix" ? (cfg.order ?? c.mix.objections) : undefined;
+  const firstMix = order ? c.objections.get(order[0]) : undefined;
+  const name = d ? d.character.name : order ? c.mix.character.name : ch?.name ?? "";
+  const opener = t ? t.example_opener : firstMix ? (c.flowchart.steps.find((s) => s.id === firstMix.home_step)?.question ?? step1) : step1;
+  const reply = t ? t.example_reply : firstMix ? (firstMix.typical_lines[0] ?? "") : ch?.example_reply ?? "";
   const state = (where: "start" | "end") => {
     if (kind === "none") return "";
     const tpl = kind === "reversal" ? c.brief.roleplay_state_reversal : c.brief.roleplay_state;
@@ -213,11 +245,11 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
   parts.push(state("start"));
   parts.push(fill(c.brief.role_contract, { role_sentence: roleSentence, ...languageVars(c) }));
   parts.push(mode.body);
-  const sheet = ch ? characterSheet(c, ch, kind === "reversal") : d && t && timing ? drillSheet(c, d, timing, t) : null;
+  const sheet = ch ? characterSheet(c, ch, kind === "reversal") : d && t && timing ? drillSheet(c, d, timing, t) : order ? mixSheet(c, order) : null;
   if (sheet) parts.push(sheet);
-  parts.push(flowchartText(c));
+  parts.push(flowchartText(c, !!order));
   parts.push(principlesText(c));
-  const facts = factsText(c, sheet);
+  const facts = factsText(c, order ? "" : sheet); // objection mix: only the always-on facts, to keep the brief short
   if (facts) parts.push(facts);
   if (kind === "none") parts.push(objectionsGuide(c));
   if (kind !== "none") parts.push(fill(c.brief.debrief, { step_count: c.flowchart.steps.length }));
@@ -231,7 +263,7 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
       ? "  (the volunteer hasn't opened it yet: read this link out once, or show it, and say they can keep it open for the footage and flowchart)"
       : " (already open on the volunteer's screen)"}`,
     "",
-    fill(c.brief.opening[kind], { what: what.charAt(0).toLowerCase() + what.slice(1), name }),
+    fill(c.brief.opening[order ? "mix" : kind], { what: what.charAt(0).toLowerCase() + what.slice(1), name }),
   ].join("\n"));
   parts.push(state("end"));
 

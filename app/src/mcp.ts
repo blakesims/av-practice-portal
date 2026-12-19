@@ -48,7 +48,7 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
   // ------------------------------------------------------------------ start_session
   server.registerTool("start_session", {
     title: "Start an AV outreach practice session",
-    description: "Start a practice session and get the full brief (character, mode, AV flowchart, coaching rules, debrief instructions). Call this once, before any roleplay. If the user reads a 4-digit code from their AVPP practice page, pass it as `code` (digits only, e.g. \"one nine six six\" → \"1966\"). Otherwise pass what they asked for: `mode` plus `character` (or `drill` + `timing` for an objection drill). If they didn't say, use mode \"coached\" with character \"05-ray-farmer\". Call list_options only if they ask what's available.",
+    description: "Start a practice session and get the full brief (character, mode, AV flowchart, coaching rules, debrief instructions). Call this once, before any roleplay. If the user reads a 4-digit code from their AVPP practice page, pass it as `code` (digits only, e.g. \"one nine six six\" → \"1966\"). Otherwise pass what they asked for: `mode` plus `character`; mode \"objection-mix\" (many common objections, random order) needs nothing else; mode \"drill\" needs `drill` + `timing`. If they didn't say, use mode \"coached\" with character \"05-ray-farmer\". Call list_options only if they ask what's available.",
     inputSchema: {
       code: z.string().optional().describe("4-digit session code from the user's practice page, e.g. \"4729\""),
       mode: z.enum(modeIds).optional().describe("Used only when there is no code. " + [...c.modes.values()].map((m) => `${m.id}: ${m.summary}`).join(" ")),
@@ -92,18 +92,21 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
   // ------------------------------------------------------------------ log_rep
   server.registerTool("log_rep", {
     title: "Log one drill rep",
-    description: "Drill mode only: record one rep after you've given the verdict. Not for any other mode.",
+    description: "Drill and objection-mix modes only: record one rep after you've given the verdict. Not for any other mode.",
     inputSchema: {
-      code: z.string(), rep: z.number().int().min(1).max(50),
-      move: z.enum(REP_MOVES), verdict: z.enum(["good", "ok", "missed"]), note: z.string().max(300).default(""),
+      code: z.string(), rep: z.number().int().min(1).max(100),
+      objection: z.string().max(60).optional().describe("Objection id from the brief (objection mix: required)"),
+      // A free string (not an enum) so a model or a client with a cached older tool list can't make a rep fail.
+      move: z.string().max(40).describe(`The move the volunteer used, one of: ${REP_MOVES.join(", ")}`),
+      verdict: z.enum(["good", "ok", "missed"]), note: z.string().max(300).default(""),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  }, async ({ code, rep, move, verdict, note }) => {
+  }, async ({ code, rep, objection, move, verdict, note }) => {
     const s = sessions.byCode(normCode(code) ?? "");
     if (!s) { track("log_rep", null, { bad_code: String(code).slice(0, 40) }); return text("Unknown session code.", true); }
-    sessions.addRep(s, { rep, move, verdict, note: note || null });
-    track("log_rep", s.id, { rep, move, verdict });
-    return text(`Logged rep ${rep}. Continue: say "Rep ${rep + 1}." and go on.`);
+    sessions.addRep(s, { rep, objection: objection ?? null, move, verdict, note: note || null });
+    track("log_rep", s.id, { rep, objection, move, verdict });
+    return text(`Logged rep ${rep}. Continue with the next rep (or the redo they asked for).`);
   });
 
   // ------------------------------------------------------------------ end_session

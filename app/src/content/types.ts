@@ -67,13 +67,13 @@ export interface Drill {
 }
 
 export interface Mode {
-  id: string; title: string; summary: string; needs: "character" | "drill" | "none";
+  id: string; title: string; summary: string; needs: "character" | "drill" | "mix" | "none";
   roleplay: "character" | "reversal" | "none"; logs_reps: boolean; archetypes?: string[]; order: number; body: string;
 }
 
 export interface Brief {
   roleplay_state: string; roleplay_state_reversal: string; role_contract: string; debrief: string;
-  opening: { character: string; reversal: string; none: string };
+  opening: { character: string; reversal: string; none: string; mix: string };
 }
 
 export interface Reel { id: string; label: string; file: string; note?: string; path: string }
@@ -90,6 +90,7 @@ export interface Content {
   modes: Map<string, Mode>;
   brief: Brief;
   reels: Reel[];
+  mix: { title: string; character: { name: string; description: string }; objections: string[] };
   warnings: string[];
   loaded_at: string;
 }

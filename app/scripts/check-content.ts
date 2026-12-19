@@ -32,6 +32,7 @@ const configs: SessionConfig[] = [];
 for (const m of c.modes.values()) {
   if (m.needs === "character") for (const ch of c.characters.values()) { if (!m.archetypes || m.archetypes.includes(ch.archetype)) configs.push({ mode: m.id, character: ch.id }); }
   else if (m.needs === "drill") for (const d of c.drills.values()) for (const t of Object.keys(d.timings)) configs.push({ mode: m.id, drill: d.id, timing: t as "early" | "late" });
+  else if (m.needs === "mix") configs.push({ mode: m.id, order: c.mix.objections });
   else configs.push({ mode: m.id });
 }
 let max = { tokens: 0, label: "" };

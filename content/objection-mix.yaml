@@ -1,0 +1,28 @@
+# The "Objection mix" drill: one person who raises many objections, one per rep, in a new random
+# order every session. The volunteer can say "redo" (same objection again) or "redo the protein one"
+# (an earlier one again) at any time.
+#
+# `objections`: ids from source/derived/objections.yaml. Chosen as the ones volunteers hear most
+# (most evidence in AV's example videos, plus classics like "it's natural" and "I like the taste").
+# Bad faith / trolling is left out: that's walk-away practice. Add or remove ids freely.
+title: "Objection mix"
+character:
+  name: Sam
+  description: "A member of the public in their thirties who has stopped at the screens and has an answer for everything. Friendly, genuinely believes each excuse. Sam's small details can shift to fit each objection (e.g. vegetarian in one rep, gym-goer in another): keep the voice the same."
+objections:
+  - culture_tradition
+  - religion_dominion
+  - humane_farming_small_farm
+  - natural_food_chain
+  - like_the_taste
+  - plants_feel_pain
+  - vegetarian_already
+  - veganism_is_just_diet
+  - already_know
+  - health_protein_general
+  - cost_expensive
+  - family_social
+  - discipline_addiction_tried
+  - cut_down_reduce
+  - one_person_no_difference
+  - ill_try_hope_think

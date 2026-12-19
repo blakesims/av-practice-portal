@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "objection-mix.schema.json",
+  "title": "AVPP objection mix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "character", "objections"],
+  "properties": {
+    "title": { "type": "string" },
+    "character": {
+      "type": "object", "additionalProperties": false, "required": ["name", "description"],
+      "properties": { "name": { "type": "string" }, "description": { "type": "string" } }
+    },
+    "objections": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "string" }, "description": "Ids from source/derived/objections.yaml." }
+  }
+}

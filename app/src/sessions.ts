@@ -28,7 +28,7 @@ export interface Results {
   turn_count?: number; avg_volunteer_turn_words?: number;
 }
 
-export interface Rep { rep: number; move: string; verdict: string; note: string | null; created_at: string }
+export interface Rep { rep: number; objection: string | null; move: string; verdict: string; note: string | null; created_at: string }
 
 const now = () => new Date().toISOString();
 
@@ -90,12 +90,12 @@ export class Sessions {
   }
 
   addRep(s: Session, rep: Omit<Rep, "created_at">) {
-    this.db.prepare("INSERT INTO reps(session_id, rep, move, verdict, note, created_at) VALUES(?, ?, ?, ?, ?, ?)")
-      .run(s.id, rep.rep, rep.move, rep.verdict, rep.note, now());
+    this.db.prepare("INSERT INTO reps(session_id, rep, objection, move, verdict, note, created_at) VALUES(?, ?, ?, ?, ?, ?, ?)")
+      .run(s.id, rep.rep, rep.objection, rep.move, rep.verdict, rep.note, now());
   }
 
   reps(s: Session): Rep[] {
-    return this.db.prepare("SELECT rep, move, verdict, note, created_at FROM reps WHERE session_id = ? ORDER BY id").all(s.id) as unknown as Rep[];
+    return this.db.prepare("SELECT rep, objection, move, verdict, note, created_at FROM reps WHERE session_id = ? ORDER BY id").all(s.id) as unknown as Rep[];
   }
 
   end(s: Session, results: Results, c: Content) {
