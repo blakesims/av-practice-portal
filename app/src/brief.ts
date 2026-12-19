@@ -104,7 +104,7 @@ function drillSheet(c: Content, d: Drill, timing: "early" | "late", t: DrillTimi
   return [
     `# DRILL: ${d.title.toUpperCase()} (${KIND_LABELS[d.kind].toLowerCase()}, raised ${timing.toUpperCase()})`,
     `- Reps: ${d.reps}.`,
-    `- Character: ${d.character.description} 1 to 2 sentences per turn.`,
+    `- Character: ${d.character.description}${/sentences per turn/.test(d.character.description) ? "" : " 1 to 2 sentences per turn."}`,
     `- Variations to rotate: ${d.variations.map((v) => `"${v}"`).join(" / ")}`,
     `- Already agreed: ${agreed.length ? agreed.join(", ") : "nothing yet"}. Each rep starts at step ${start?.n}: "${start?.question}"`,
     `- Scene (say this, then wait): "${t.scene}"`,
