@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVPP practice page: mockup v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#d7141a; --red-d:#a50f14; --ink:#0d0d0d; --ink2:#1a1a1a; --ink3:#262626;
+    --line:#333; --mut:#9a9a9a; --paper:#f4f2ee; --ok:#2f9e57; --warn:#d99a1e;
+    --font:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#5b5f66;font-family:var(--font);color:#eee}
+  button{font-family:inherit}
+
+  /* ---------- mockup controls (not part of the product) ---------- */
+  .controls{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:18px;align-items:center;
+    padding:10px 18px;background:#2b2e33;border-bottom:1px solid #000;font-size:14px}
+  .controls b{color:#fff;font-weight:900;letter-spacing:.02em;margin-right:6px}
+  .seg{display:inline-flex;border:1px solid #555;border-radius:8px;overflow:hidden}
+  .seg button{background:transparent;color:#ccc;border:0;padding:6px 11px;cursor:pointer;font-size:13px}
+  .seg button+button{border-left:1px solid #555}
+  .seg button.on{background:var(--red);color:#fff}
+  .controls label{display:inline-flex;gap:6px;align-items:center;color:#ccc;cursor:pointer}
+  .note{width:100%;color:#aab;font-size:13px;line-height:1.4}
+  .note em{color:#fff;font-style:normal;font-weight:600}
+
+  /* ---------- desktop with two windows ---------- */
+  .desk{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:18px;padding:18px;min-height:calc(100vh - 92px)}
+  .desk.phone{grid-template-columns:auto auto;justify-content:center;align-items:start}
+  .win{background:var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;min-height:720px}
+  .chrome{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#202226;border-bottom:1px solid #000}
+  .dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:#555}
+  .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+  .url{flex:1;background:#121316;border-radius:6px;padding:5px 10px;font-size:12.5px;color:#aaa;font-family:ui-monospace,Menlo,monospace}
+  .tabname{font-size:12px;color:#888}
+
+  /* ---------- AVPP page ---------- */
+  .avpp{flex:1;display:flex;flex-direction:column;min-height:0;background:var(--ink)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .logo{font-weight:900;font-size:20px;letter-spacing:.04em}
+  .logo span{color:var(--red)}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ink3);color:#ddd}
+  .status .led{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+  .status.live .led{background:var(--red);box-shadow:0 0 0 0 rgba(215,20,26,.7);animation:pulse 1.6s infinite}
+  .status.done .led{background:var(--ok)}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(215,20,26,0)}100%{box-shadow:0 0 0 0 rgba(215,20,26,0)}}
+  .spacer{flex:1}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#ccc;background:var(--ink3);padding:4px 9px;border-radius:6px}
+  .icon-btn{background:var(--ink3);border:1px solid var(--line);color:#ddd;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer}
+  .icon-btn.on{border-color:var(--red);color:#fff}
+
+  .body{flex:1;min-height:0;display:grid;gap:14px;padding:14px}
+  .panel{background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:0}
+  .panel h3{margin:0;padding:10px 14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .panel h3 .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600}
+
+  /* footage */
+  .footage{position:relative;background:#000}
+  .footage video{width:100%;height:100%;object-fit:cover;display:block}
+  .footage .scrim{position:absolute;inset:auto 0 0 0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;gap:8px;align-items:center;font-size:12px;color:#ccc}
+  .footage .scrim select{background:#111;color:#ddd;border:1px solid #444;border-radius:6px;font-size:12px;padding:2px 4px}
+  .footage .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:4px;color:#ddd}
+  .footage.blurred video{filter:blur(14px) brightness(.6)}
+  .footage .unblur{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-size:14px;color:#eee;text-align:center;padding:20px}
+  .footage.blurred .unblur{display:flex}
+
+  /* flowchart */
+  .steps{list-style:none;margin:0;padding:8px;overflow:auto}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+  .step:hover{background:#202020}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .step .q{font-weight:700;font-size:14.5px;line-height:1.3;color:#f1f1f1}
+  .step .p{font-size:12px;color:var(--mut);margin-top:2px}
+  .step .g{display:none;font-size:13px;color:#cfcfcf;margin-top:6px;line-height:1.4;border-left:2px solid var(--red);padding-left:8px}
+  .step.open .g{display:block}
+  .step.ticked .num{background:#2a2a2a;color:#7cd39a;border:2px solid #2f9e57}
+  .step.ticked .q{color:#9a9a9a}
+  .step.hit .num{background:var(--ok)}
+  .step.part .num{background:var(--warn)}
+  .step.miss .num{background:#3a3a3a;color:#bbb;border:2px dashed #777}
+  .step .miss-note{display:none;font-size:12.5px;color:#f0c674;margin-top:4px}
+  .step.miss .miss-note,.step.part .miss-note{display:block}
+  .tick-hint{font-size:12px;color:var(--mut);padding:0 14px 10px}
+
+  /* compact rail (layout A) */
+  .rail{display:flex;flex-direction:column;gap:4px;padding:10px;overflow:auto}
+  .rail .rs{display:flex;gap:10px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:13.5px;color:#ddd;line-height:1.25}
+  .rail .rs:hover{background:#222}
+  .rail .rs .num{width:24px;height:24px;font-size:12px;flex:none}
+  .rail .rs.ticked .num{background:#2a2a2a;color:#7cd39a;border:2px solid #2f9e57}
+  .rail .rs.ticked{color:#888}
+  .rail .rs.hit .num{background:var(--ok)} .rail .rs.part .num{background:var(--warn)}
+  .rail .rs.miss .num{background:#3a3a3a;color:#bbb;border:2px dashed #777}
+
+  /* session card */
+  .card{padding:14px}
+  .scene{font-size:17px;line-height:1.45;color:#fff;font-weight:600}
+  .scene small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--ink3);color:#ddd;border:1px solid var(--line)}
+  .pill.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+  .timer{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#ddd}
+  .cmds{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+  .cmd{font-size:12.5px;padding:4px 9px;border-radius:6px;background:#111;border:1px solid #3a3a3a;color:#eee}
+  .cmd b{color:var(--red)}
+  .focus{padding:0 14px 14px;font-size:13px;color:#cfcfcf;line-height:1.45}
+  .focus b{color:#fff}
+  .reveal{margin:0 14px 14px;font-size:12.5px;color:var(--mut)}
+
+  /* waiting */
+  .waiting{padding:22px;display:flex;flex-direction:column;gap:14px}
+  .big{font-size:30px;font-weight:900;line-height:1.05;letter-spacing:.01em}
+  .big span{color:var(--red)}
+  .say{background:#111;border:1px solid #3a3a3a;border-left:4px solid var(--red);padding:12px 14px;border-radius:8px;font-size:17px;color:#fff}
+  .say small{display:block;color:var(--mut);font-size:12px;margin-bottom:4px;letter-spacing:.08em;text-transform:uppercase}
+  .checks{display:grid;gap:8px;font-size:14px;color:#ddd}
+  .checks div{display:flex;gap:10px;align-items:center}
+  .checks .ok{color:var(--ok);font-weight:900}
+  .checks .pend{color:var(--mut)}
+
+  /* debrief */
+  .debrief{padding:14px;display:grid;gap:12px;overflow:auto}
+  .outcome{font-size:22px;font-weight:900}
+  .outcome small{display:block;font-size:12px;color:var(--mut);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi{background:#111;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .kpi b{display:block;font-size:22px;font-weight:900}
+  .kpi span{font-size:12px;color:var(--mut)}
+  .flag{background:#111;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+  .flag .id{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:11px;padding:1px 6px;border-radius:4px;margin-right:6px}
+  .flag q{color:#f0c674}
+  .next{background:var(--red);color:#fff;border-radius:8px;padding:12px 14px;font-weight:700}
+  .next small{display:block;font-weight:600;opacity:.85;font-size:12px}
+
+  /* ---------- layouts ---------- */
+  .L-A .body{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr) auto}
+  .L-A .footage{grid-row:1;grid-column:1;min-height:420px}
+  .L-A .railp{grid-row:1/3;grid-column:2;display:flex;flex-direction:column}
+  .L-A .sess{grid-row:2;grid-column:1}
+  .L-A.nofoot .body{grid-template-columns:minmax(0,1fr) 300px}
+  .L-B .body{grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr)}
+  .L-B .flow{grid-row:1/3;grid-column:1;display:flex;flex-direction:column}
+  .L-B .footage{grid-row:1;grid-column:2;aspect-ratio:16/9}
+  .L-B .sess{grid-row:2;grid-column:2}
+
+  /* phone */
+  .phoneframe{width:390px;height:820px;border-radius:46px;background:#000;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.5);border:2px solid #444}
+  .phonescreen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--ink);display:flex;flex-direction:column}
+  .phonescreen .notch{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;color:#ddd;font-weight:700}
+  .L-C .body{display:flex;flex-direction:column;gap:10px;padding:10px;overflow:auto}
+  .L-C .body>.panel{flex:none}
+  .L-C .status{font-size:12px;white-space:nowrap}
+  .L-C .topbar{gap:8px}
+  .L-C .icon-btn{padding:4px 7px;font-size:12px}
+  .L-C .footage{aspect-ratio:16/9;flex:none}
+  .L-C .topbar{padding:10px 14px}
+  .L-C .logo{font-size:17px}
+  .collapse-h{cursor:pointer}
+
+  /* ---------- AI chat window (other tab) ---------- */
+  .chat{flex:1;display:flex;flex-direction:column;background:#f7f5f0;color:#222;min-height:0}
+  .chat .hdr{padding:12px 16px;border-bottom:1px solid #e2ded5;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+  .chat .hdr .conn{margin-left:auto;font-size:12px;font-weight:600;color:#5a6;background:#e9f5ec;border:1px solid #cfe8d6;border-radius:999px;padding:2px 8px}
+  .msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .m{max-width:88%;font-size:14.5px;line-height:1.45}
+  .m.u{align-self:flex-end;background:#e8e4da;padding:9px 13px;border-radius:14px 14px 4px 14px}
+  .m.a{align-self:flex-start}
+  .m.a .char{font-weight:700;color:#7a4b1e}
+  .m.a .stepout{display:block;margin-top:6px;background:#fff4d6;border:1px solid #f0d68a;border-radius:8px;padding:6px 9px;font-size:13.5px}
+  .tool{align-self:flex-start;font-size:12px;color:#666;background:#eee9df;border:1px solid #ddd6c8;border-radius:6px;padding:4px 8px;font-family:ui-monospace,Menlo,monospace}
+  .voicebar{border-top:1px solid #e2ded5;padding:14px;display:flex;align-items:center;gap:12px;background:#fff}
+  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb38a,#d9663a);animation:breathe 2.4s ease-in-out infinite;flex:none}
+  @keyframes breathe{50%{transform:scale(1.08)}}
+  .wave{display:flex;gap:3px;align-items:center;height:28px}
+  .wave i{display:block;width:3px;background:#c9c2b4;border-radius:2px;animation:wv 1s ease-in-out infinite}
+  @keyframes wv{50%{height:6px}}
+  .voicebar .lbl{font-size:13px;color:#555}
+  .phone-chat{width:390px}
+
+  .step.current,.rail .rs.current{border:1px solid var(--red);background:#2a1213}
+  .drill{padding:14px;display:grid;gap:12px}
+  .drill .obj{font-size:21px;font-weight:900;line-height:1.2;color:#fff}
+  .drill .obj small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .agreed{display:grid;gap:4px;font-size:13.5px;color:#ddd}
+  .agreed .ok{color:var(--ok);font-weight:900;margin-right:6px}
+  .agreed .no{color:#777;margin-right:6px}
+  .move{border:1px dashed #555;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#ddd}
+  .move b{color:#fff}
+  .move .tbc{display:block;font-size:11.5px;color:var(--warn);margin-top:4px}
+  .reps{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .rep{width:30px;height:30px;border-radius:6px;border:1px solid #444;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#888}
+  .rep.good{background:var(--ok);border-color:var(--ok);color:#fff}
+  .rep.meh{background:var(--warn);border-color:var(--warn);color:#111}
+  .rep.now{border:2px solid var(--red);color:#fff}
+  .replog{display:grid;gap:6px;font-size:13px}
+  .replog div{background:#111;border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:#ccc}
+  .replog b{color:#fff}
+  .lib{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}
+  .lib span{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid #444;color:#ddd;cursor:pointer}
+  .lib span.on{background:var(--red);border-color:var(--red);color:#fff}
+  .tradeoff{font-size:12px;color:var(--mut);line-height:1.4}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <b>AVPP mockup v1</b>
+  <span>Layout</span>
+  <div class="seg" id="seg-layout">
+    <button data-v="A" class="on">A · Cube view</button>
+    <button data-v="B">B · Study view</button>
+    <button data-v="C">C · Phone</button>
+  </div>
+  <span>State</span>
+  <div class="seg" id="seg-state">
+    <button data-v="waiting">1 · Waiting</button>
+    <button data-v="live" class="on">2 · Live session</button>
+    <button data-v="debrief">3 · Debrief ready</button>
+    <button data-v="drill">4 · Objection drill</button>
+  </div>
+  <span id="drill-ctl" class="hidden">Raised
+    <span class="seg" id="seg-timing"><button data-v="early" class="on">early (before foundation)</button><button data-v="late">late (after foundation)</button></span>
+    <label style="margin-left:10px"><input type="checkbox" id="t-livereps" checked> Live rep tracking</label></span>
+  <label><input type="checkbox" id="t-foot" checked> Footage</label>
+  <label><input type="checkbox" id="t-flow" checked> Flowchart</label>
+  <label><input type="checkbox" id="t-blur"> Start footage blurred</label>
+  <div class="note" id="note"></div>
+</div>
+
+<div class="desk" id="desk">
+  <!-- ================= AVPP WINDOW ================= -->
+  <div class="win" id="avpp-win">
+    <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">avpp.example.org/p/green-otter-4821</span><span class="tabname">Tab 1 · AVPP</span></div>
+    <div class="avpp" id="avpp"></div>
+  </div>
+  <!-- ================= AI CHAT WINDOW ================= -->
+  <div class="win" id="chat-win">
+    <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">your AI assistant (Claude or ChatGPT)</span><span class="tabname">Tab 2 · AI chat</span></div>
+    <div class="chat" id="chat"></div>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+  ["Hello, how do you feel about humans exploiting other animals?","Qualify and Explain","We are showing the symptoms of human supremacy, other animals being exploited for human purposes. Exploitation means using someone for your purposes."],
+  ["Do you agree that humans should respect other animals?","Establish Position","Get a clear stance on their values, so you can keep bringing them back to their own words."],
+  ["Do you respect other animals?","Put Them in the Hot Seat","Now it's personal: do they respect animals?"],
+  ["Is it possible to respect them if you exploit them?","Contradiction Acknowledgment","Address excuses by placing them in the victims' position: \"Would this be an acceptable excuse to justify exploiting you?\""],
+  ["What's your understanding of veganism?","Set Foundation","A justice movement bound by the principle that humans should live without exploiting other animals. Abolition, not welfare."],
+  ["Do you agree that other animals don't exist for you?","Dismantling Human Supremacism","Agreement here is paramount."],
+  ["Do you agree that humans should actively defend other animals?","Call To Action","Vegans are the only ones animals have to rely on."],
+  ["If you were in your victims' position, when would you need this injustice to stop?","Victims' Position & Urgency","Almost any objection can be answered by asking if it would be acceptable if they were the victim."],
+  ["Do you know why you should live vegan from now?","Ethical Importance","Because this is a matter of justice. You'd be one more human who represents their freedom and respect."],
+  ["Do you feel that there is anything stopping you from living vegan from now?","Address Objections","\"Anything else stopping you?\" · \"If (objection) was not an issue, would you live vegan?\""],
+  ["From now, how many more animals should be exploited because of you?","Power of Choice","Every choice leads to more victims or not."],
+  ["So, vegan from now?","Commitment","Not food for thought, a call to action. All 3 core principles, most of your energy."],
+  ["Opportunities","Opportunities","Hold a screen · card + chapter · short interview."],
+];
+// debrief result for the mock: hit / part / miss + where a missed step would have fitted
+const RESULT = {0:"hit",1:"hit",2:"hit",3:"part",4:"hit",5:"miss",6:"hit",7:"hit",8:"miss",9:"hit",10:"hit",11:"part",12:"miss"};
+const MISSNOTE = {3:"He said 'it's farming, not exploiting'. Ask him to define exploit, then use his definition.",
+  5:"Could have asked after 'they're bred for it' (turn 9).",
+  8:"Skipped. Fits right after he agreed it's an injustice (turn 14).",
+  11:"You asked, but took 'I'll cut down' as a yes. Victims' position would have helped here.",
+  12:"Ended before opportunities."};
+
+const S = {layout:"A", state:"live", timing:"early", livereps:true, foot:true, flow:true, blur:false, ticked:new Set([0,1,2,3]), open:new Set([4])};
+
+const NOTES = {
+  A:"<em>Cube view:</em> footage is the hero, as if you're standing at the cube. A slim flowchart rail sits on the right. Best on a laptop or second monitor, with voice running on your phone or in another tab.",
+  B:"<em>Study view:</em> the flowchart is the hero, with principle and guidance one tap away. The footage shrinks to a corner. Better for new volunteers learning the steps.",
+  C:"<em>Phone:</em> the same page stacked for mobile. The AI voice runs in the Claude/ChatGPT app (shown beside it). Voice apps may pause in the background, so this needs testing in M0.",
+};
+const STATE_NOTES = {
+  waiting:" <em>State 1:</em> page open, no session yet. The page polls our server. It changes the moment the AI calls <code>start_session</code>.",
+  live:" <em>State 2:</em> filled in from <code>start_session</code> (scene, mode, focus areas). The AI makes no tool calls mid-roleplay, so the page <b>can't follow the conversation live</b>. Ticking steps is the volunteer's own (optional) tap.",
+  drill:" <em>State 4, objection drill (scales):</em> one objection, many reps. The same objection can be set <b>early</b> (before respect and 'exploiting isn't respect' are agreed) or <b>late</b> (after), and the expected move changes. The moves shown are placeholders until the masterclass research is in. <b>Live rep tracking</b> needs one quick tool call per rep (a short pause between reps in voice). With it off, reps only appear at the end.",
+  debrief:" <em>State 3:</em> filled in from <code>submit_session</code>. The flowchart is coloured by what the coach found (green hit, amber partial, grey dashed missed), with where each missed step would have fitted.",
+};
+
+const DRILLS = {
+  early:{title:"Health · \"I need meat for protein\"", step:2, agreedUpTo:1,
+    line:"\"Respect animals? Sure. But I train five days a week, I need the protein.\"",
+    agreed:[["ok","Thinks exploiting animals is \"just how it is\" (step 1)"],["no","Humans should respect other animals"],["no","Exploiting them isn't respecting them"]],
+    move:"<b>Park it, warmly, and go back to the foundation.</b> \"We can sort that out after. First: do you agree humans should respect other animals?\" Don't debate nutrition before the ethics are agreed.",
+    log:[["good","Parked it: \"Let's come back to that.\" Asked step 2. <b>6 words.</b>"],["meh","Parked it, but added a speech about vegan athletes first (C9: took the bait)."]]},
+  late:{title:"Health · \"I need meat for protein\"", step:10, agreedUpTo:9,
+    line:"\"Look, I agree with all of it. But I train five days a week, I need the protein.\"",
+    agreed:[["ok","Humans should respect other animals"],["ok","Exploiting them isn't respecting them"],["ok","Other animals don't exist for us"],["ok","In their position, they'd need it to stop now"]],
+    move:"<b>Test it, answer briefly, then back to the victims.</b> \"If protein wasn't an issue, would you live vegan?\" → AV's health line (science is on our side, plenty of vegan athletes) → \"Would 'I need protein' be an acceptable reason if you were the one being exploited?\"",
+    log:[["good","Open-mindedness test, then victim's position. <b>2 turns.</b>"],["meh","Gave three protein sources, never returned to the victims (\"why, not how\")."]]},
+};
+function D(){return DRILLS[S.timing]}
+function drillHTML(compact=false){
+  const d=D();
+  const reps=[0,1,2,3,4,5].map(i=>`<span class="rep ${i<2?d.log[i][0]:""} ${i===2?"now":""}">${i+1}</span>`).join("");
+  return `<div class="panel sess"><h3>Objection drill <span class="r">${S.timing==="early"?"raised early":"raised late"}</span></h3><div class="drill">
+    <div class="obj"><small>Objection</small>${d.title}</div>
+    <div class="scene" style="font-size:15px"><small>They say (one of several variations)</small>${d.line}</div>
+    <div><div class="p" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:6px">Already agreed · you're at step ${d.step}</div>
+      <div class="agreed">${d.agreed.map(a=>`<div><span class="${a[0]}">${a[0]==="ok"?"✓":"○"}</span>${a[1]}</div>`).join("")}</div></div>
+    <div class="move">${d.move}<span class="tbc">Recommended move: placeholder, to be confirmed from AV's masterclass (research in progress). Hidden until after your rep, if you prefer.</span></div>
+    ${S.livereps?`<div><div class="reps">${reps}<span class="tradeoff" style="margin-left:6px">rep 3 of 6</span></div></div>
+    ${compact?"":`<div class="replog">${d.log.map((l,i)=>`<div><b>Rep ${i+1}:</b> ${l[1]}</div>`).join("")}</div>`}`
+    :`<div class="tradeoff">Reps and feedback appear here when the drill ends (no tool calls during the drill).</div>`}
+  </div>
+  ${compact?"":`<h3>Objection library</h3><div class="lib">${["Health / protein","Environment","Personal choice","Culture / tradition","It's natural","Humane / local farm","One person","Plants feel pain","Religion","Cost","Family","\"I'll cut down\"","Mocking / troll"].map((o,i)=>`<span class="${i===0?"on":""}">${o}</span>`).join("")}</div>`}
+  </div>`;
+}
+
+function el(h){const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild}
+
+function footageHTML(extra=""){
+  return `<div class="panel footage ${S.blur?"blurred":""} ${extra}" id="footage">
+    <video src="assets/footage-sample.mp4" poster="assets/footage-poster.jpg" autoplay muted loop playsinline></video>
+    <span class="tag">Cube footage · loop</span>
+    <div class="unblur"><div style="font-weight:700">Footage is blurred</div><div style="font-size:12.5px;color:#bbb">Real slaughterhouse and farm footage, as shown at the cube.</div><button class="icon-btn on" onclick="S.blur=false;document.getElementById('t-blur').checked=false;render()">Show footage</button></div>
+    <div class="scrim"><select><option>Main reel · English text</option><option>Main reel · no text</option><option>Dairy</option><option>Eggs</option><option>Meat</option><option>Less graphic cut</option></select><span class="spacer"></span><span>🔇 muted, as at a cube</span></div>
+  </div>`;
+}
+
+function stepClass(i){
+  if(S.state==="debrief") return RESULT[i];
+  if(S.state==="drill") return i<D().agreedUpTo ? "ticked" : (i===D().step-1 ? "current" : "");
+  if(S.state==="waiting") return "";
+  return S.ticked.has(i) ? "ticked" : "";
+}
+
+function flowFull(){
+  const hint = S.state==="debrief" ? "Coloured by your coach's debrief. Tap a step for details." :
+               S.state==="live" ? "Tap a step to tick it off yourself, or long-press for the principle. The AI can't update this live." :
+               "AV's current flowchart (Outreach Protocol, Dec 2026).";
+  return `<div class="panel flow"><h3>Flowchart · directed at non-vegans <span class="r">13 steps</span></h3>
+    <div class="tick-hint">${hint}</div>
+    <ol class="steps">${STEPS.map((s,i)=>`<li class="step ${stepClass(i)} ${S.open.has(i)?"open":""}" data-i="${i}">
+      <div class="num">${i+1}</div><div><div class="q">${s[0]}</div><div class="p">${s[1]}</div><div class="g">${s[2]}</div>
+      <div class="miss-note">${MISSNOTE[i]||""}</div></div></li>`).join("")}</ol></div>`;
+}
+
+function flowRail(){
+  return `<div class="panel railp"><h3>Flowchart <span class="r">${S.state==="debrief"?"your coverage":S.state==="drill"?"you're at step "+D().step:S.state==="live"?"tap to tick":""}</span></h3>
+    <div class="rail">${STEPS.map((s,i)=>`<div class="rs ${stepClass(i)}" data-i="${i}" title="${s[1]}"><div class="num">${i+1}</div><div>${s[0]}</div></div>`).join("")}</div></div>`;
+}
+
+function sessionHTML(compact=false){
+  if(S.state==="drill") return drillHTML(compact);
+  if(S.state==="waiting") return `<div class="panel sess"><div class="waiting">
+      <div class="big">Ready when <span>you</span> are.</div>
+      <div class="say"><small>In your other tab, say</small>"Let's practise. Coached mode, medium difficulty."</div>
+      <div class="checks">
+        <div><span class="ok">✓</span> Connector added to your AI</div>
+        <div><span class="ok">✓</span> Practice code <span class="code">green-otter-4821</span> (saved in this browser)</div>
+        <div><span class="pend">○</span> Waiting for a session to start…</div>
+      </div>
+      ${compact?"":`<div class="cmds" style="padding:0">${cmds()}</div>`}
+    </div></div>`;
+  if(S.state==="live") return `<div class="panel sess"><h3>Session <span class="r timer" id="timer">04:12</span></h3>
+      <div class="card"><div class="scene"><small>The scene</small>Older bloke, sixties, akubra hat. Grew up on a farm. Frowning at the screen, arms folded.</div>
+      <div class="meta"><span class="pill red">Coached</span><span class="pill">Ray · sheep farmer</span><span class="pill">Difficulty 3 / 5</span><span class="pill">Mixed objections</span></div></div>
+      ${compact?"":`<div class="focus"><b>Your focus today</b> (from past sessions): don't answer for them (C5) · one question at a time (C7) · step 9 "why live vegan" is often skipped.</div>`}
+      <div class="cmds">${cmds()}</div>
+      <div class="reveal">Character sheet hidden until the debrief, so the objections stay a surprise.</div></div>`;
+  return `<div class="panel sess debriefp"><h3>Debrief <span class="r">just now · 18 min</span></h3><div class="debrief">
+      <div class="outcome"><small>Outcome</small>Partial: he agreed to "cut down"</div>
+      <div class="kpis"><div class="kpi"><b>9/13</b><span>steps reached</span></div><div class="kpi"><b>31</b><span>avg words per turn</span></div><div class="kpi"><b>3</b><span>coaching flags</span></div></div>
+      <div class="flag"><span class="id">C5</span>Answered for him: <q>I'd say you probably do respect them?</q> Ask, then stop.</div>
+      ${compact?"":`<div class="flag"><span class="id">C9</span>Took the bait on protein at 64. "We can sort that out after. But should they be killed for it?"</div>
+      <div class="flag"><span class="id">C11</span>Fact: dairy cows are usually slaughtered at around 4–6 years, not 2.</div>`}
+      <div class="next"><small>Recommended next</small>Drill: "I'll just cut down" (step 12, 6 reps)</div>
+    </div></div>`;
+}
+function cmds(){return ["pause","back in","back one","from the top","harder / easier","what step am I on?","end"].map(c=>`<span class="cmd"><b>›</b> ${c}</span>`).join("")}
+
+function topbar(){
+  const st = {waiting:["","Waiting"],live:["live","Live · in your AI tab"],debrief:["done","Debrief ready"],drill:["live","Drill · in your AI tab"]}[S.state];
+  return `<div class="topbar"><div class="logo">AV<span>PP</span></div>
+    <span class="status ${st[0]}"><span class="led"></span>${st[1]}</span><span class="spacer"></span>
+    ${S.layout==="C"?"":`<span class="code">green-otter-4821</span>`}
+    <button class="icon-btn ${S.foot?"on":""}" data-t="foot">${S.layout==="C"?"Video":"Footage"}</button><button class="icon-btn ${S.flow?"on":""}" data-t="flow">${S.layout==="C"?"Steps":"Flowchart"}</button></div>`;
+}
+
+function renderAVPP(){
+  const root=document.getElementById("avpp");
+  const L=S.layout; let body="";
+  if(L==="A"){
+    body = (S.foot?footageHTML():"") + (S.flow?flowRail():"") + sessionHTML();
+  } else if(L==="B"){
+    body = (S.flow?flowFull():"") + (S.foot?footageHTML():"") + sessionHTML();
+  } else {
+    body = (S.foot?footageHTML():"") + sessionHTML(true) + (S.flow?flowFull():"");
+  }
+  root.className = `avpp L-${L} ${S.foot?"":"nofoot"} ${S.flow?"":"noflow"}`;
+  root.innerHTML = topbar() + `<div class="body">${body}</div>`;
+  // layout fixes when panels are toggled off
+  const b=root.querySelector(".body");
+  if(L==="A"){ if(!S.flow) b.style.gridTemplateColumns="1fr"; if(!S.foot){b.style.gridTemplateRows="auto"; root.querySelector(".sess").style.gridRow="1";} }
+  if(L==="B"){ if(!S.flow){b.style.gridTemplateColumns="minmax(0,1fr)";root.querySelectorAll(".footage,.sess").forEach(e=>e.style.gridColumn="1");}
+               if(!S.foot){root.querySelector(".sess").style.gridRow="1/3";} }
+}
+
+function chatHTML(){
+  const hdr = `<div class="hdr">New chat <span class="conn">● AVPP connected</span></div>`;
+  let msgs="";
+  if(S.state==="waiting") msgs = `
+    <div class="m u">I want to practise AV outreach.</div>
+    <div class="tool">⚙ list_options</div>
+    <div class="m a">Great. Open your practice page in another tab: <b>avpp.example.org/p/green-otter-4821</b>. It can play the cube footage and show the flowchart while we talk. Your practice code is green-otter-4821.<br><br>Pick a mode: full run, coached, rewind, role reversal, a drill or walk-away. Or just say "surprise me". Tell me when you're ready.</div>`;
+  else if(S.state==="live") msgs = `
+    <div class="m u">Coached mode, medium difficulty. Ready.</div>
+    <div class="tool">⚙ start_session · mode=coached · difficulty=3</div>
+    <div class="m a">Older bloke, sixties, akubra hat, frowning at the screen with his arms folded. Go when you're ready.</div>
+    <div class="m u">Hi mate, how do you feel about humans exploiting other animals?</div>
+    <div class="m a"><span class="char">Ray:</span> Exploiting? I've run sheep for forty years. That's not exploiting, that's farming.</div>
+    <div class="m u">Do you agree that humans should respect other animals?</div>
+    <div class="m a"><span class="char">Ray:</span> Course. I look after mine better than most people look after their kids.</div>
+    <div class="m u">So you feel like you do respect them mostly, I'd say you probably do respect them?</div>
+    <div class="m a"><span class="stepout"><b>Stepping out:</b> you answered for him (C5). Just ask "Do you respect other animals?" and stop. Back in.</span><br><span class="char">Ray:</span> Like I said, I look after mine.</div>`;
+  else if(S.state==="drill") msgs = S.timing==="early" ? `
+    <div class="m u">Let's drill the protein objection. Early in the conversation.</div>
+    <div class="tool">⚙ start_session · mode=drill · drill=health-protein · timing=early</div>
+    <div class="m a">Six reps. Gym bloke, late twenties, protein shaker in hand. You've opened with step 1; he shrugged. Rep 3:<br><span class="char">Jake:</span> Respect animals? Sure. But I train five days a week, I need the protein.</div>
+    <div class="m u">We can sort that out after. First, do you agree humans should respect other animals?</div>
+    ${S.livereps?`<div class="tool">⚙ log_rep · 3 · parked · 14 words</div>`:""}
+    <div class="m a"><span class="stepout"><b>Rep 3:</b> clean. Parked it and went straight back to step 2. Rep 4, different flavour…</span><br><span class="char">Jake:</span> Mate, have you seen how much protein's in a steak?</div>` : `
+    <div class="m u">Same objection, but late. After the foundation.</div>
+    <div class="tool">⚙ start_session · mode=drill · drill=health-protein · timing=late</div>
+    <div class="m a">Six reps. Jake has agreed to respect, that exploiting isn't respect, and that he'd want it to stop if he were them. You've just asked step 10. Rep 3:<br><span class="char">Jake:</span> Look, I agree with all of it. But I train five days a week, I need the protein.</div>
+    <div class="m u">If protein wasn't an issue, would you live vegan?</div>
+    <div class="m a"><span class="char">Jake:</span> …Yeah, probably.</div>
+    <div class="m u">There are plenty of vegan athletes. But if you were the one being exploited, would "he needs protein" be a good enough reason?</div>
+    ${S.livereps?`<div class="tool">⚙ log_rep · 3 · test + victim's position · 2 turns</div>`:""}
+    <div class="m a"><span class="stepout"><b>Rep 3:</b> strong. Tested open-mindedness, one line on health, then victim's position. Rep 4…</span></div>`;
+  else msgs = `
+    <div class="m u">Okay, end. Debrief.</div>
+    <div class="m a">Stepping out. Good run. You got him to agree it's an injustice, and he said he'd cut down. Top three:<br>1. At turn 4 you answered for him; just ask and stop.<br>2. You followed him into protein; park it and go back to the victims.<br>3. Dairy cows are killed at around 4–6 years, not 2.<br><br>Your full breakdown is on your practice page. Want to drill "I'll just cut down" next?</div>
+    <div class="tool">⚙ submit_session · outcome=partial · 9/13 steps</div>`;
+  const bar = `<div class="voicebar"><div class="orb"></div><div class="wave">${Array.from({length:22},(_,i)=>`<i style="height:${6+Math.round(Math.abs(Math.sin(i*1.7))*20)}px;animation-delay:${i*0.05}s"></i>`).join("")}</div><span class="lbl">${S.state==="live"?"Voice mode · listening…":"Voice mode"}</span></div>`;
+  return hdr + `<div class="msgs">${msgs}</div>` + bar;
+}
+
+function render(){
+  const desk=document.getElementById("desk");
+  const aw=document.getElementById("avpp-win"), cw=document.getElementById("chat-win");
+  if(S.layout==="C"){
+    desk.classList.add("phone");
+    if(!document.getElementById("pf1")){
+      const p1=el(`<div class="phoneframe" id="pf1"><div class="phonescreen"><div class="notch"><span>9:41</span><span>AVPP</span></div><div class="avpp" id="avpp"></div></div></div>`);
+      const p2=el(`<div class="phoneframe" id="pf2"><div class="phonescreen"><div class="notch"><span>9:41</span><span>Claude / ChatGPT app</span></div><div class="chat" id="chat"></div></div></div>`);
+      aw.classList.add("hidden"); cw.classList.add("hidden");
+      aw.querySelector(".avpp").id="avpp-x"; cw.querySelector(".chat").id="chat-x";
+      desk.append(p1,p2);
+    }
+  } else {
+    desk.classList.remove("phone");
+    const p1=document.getElementById("pf1"), p2=document.getElementById("pf2");
+    if(p1){p1.remove();p2.remove();aw.classList.remove("hidden");cw.classList.remove("hidden");
+      document.getElementById("avpp-x").id="avpp"; document.getElementById("chat-x").id="chat";}
+  }
+  renderAVPP();
+  document.getElementById("chat").innerHTML = chatHTML();
+  document.getElementById("note").innerHTML = NOTES[S.layout] + STATE_NOTES[S.state];
+  document.getElementById("drill-ctl").classList.toggle("hidden", S.state!=="drill");
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".seg button");
+  if(b){ const seg=b.parentElement; seg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    if(seg.id==="seg-layout") S.layout=b.dataset.v; else if(seg.id==="seg-timing") S.timing=b.dataset.v; else S.state=b.dataset.v; render(); return; }
+  const t=e.target.closest("[data-t]");
+  if(t){ S[t.dataset.t]=!S[t.dataset.t]; document.getElementById("t-"+t.dataset.t).checked=S[t.dataset.t]; render(); return; }
+  const st=e.target.closest(".step,.rs");
+  if(st){ const i=+st.dataset.i;
+    if(S.state==="live"){ S.ticked.has(i)?S.ticked.delete(i):S.ticked.add(i); }
+    if(S.state==="drill") return;
+    S.open.has(i)?S.open.delete(i):S.open.add(i); render(); }
+});
+document.getElementById("t-livereps").addEventListener("change",e=>{S.livereps=e.target.checked;render()});
+["foot","flow","blur"].forEach(k=>document.getElementById("t-"+k).addEventListener("change",e=>{S[k]=e.target.checked;render()}));
+
+// live timer
+let secs=252; setInterval(()=>{secs++;const t=document.getElementById("timer"); if(t) t.textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")},1000);
+render();
+</script>
+</body>
+</html>
