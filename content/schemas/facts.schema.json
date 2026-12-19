@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "facts.schema.json",
+  "title": "AVPP vetted facts",
+  "description": "Factual claims the coach may use or correct (C11), plus a don't-say list. Organisers must review this file (PRD \u00a75.4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_status",
+    "facts",
+    "dont_say"
+  ],
+  "properties": {
+    "review_status": {
+      "type": "string",
+      "description": "e.g. 'needs organiser review' until Paul or an organiser has checked it."
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "topic",
+          "claim",
+          "confidence",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string",
+            "description": "The accurate statement, as a volunteer could say it in one line."
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional. The fact goes into a session's brief only if one of these words appears in its character or drill sheet. No keywords = always included."
+          }
+        }
+      }
+    },
+    "dont_say": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "why",
+          "instead"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "instead": {
+            "type": "string"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional. The fact goes into a session's brief only if one of these words appears in its character or drill sheet. No keywords = always included."
+          }
+        }
+      }
+    }
+  }
+}

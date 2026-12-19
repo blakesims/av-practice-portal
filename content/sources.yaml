@@ -1,0 +1,14 @@
+# Where the app reads AV's own material and our catalogues derived from it.
+# Paths are relative to the repo root. Nothing in these files is copied into content/:
+# the app reads them directly, so updating a file here updates the app (after `npm run content:check`).
+
+# AV's flowcharts, transcribed verbatim from the Outreach Protocol (+ how-to-use rules,
+# set lines, core principles, control points, language rules).
+flowchart_file: source/av-activism101/flowcharts/flowcharts.yaml
+
+# The objection catalogue (kind, typical lines, AV's move, timing rule, coach checks).
+# Every objection here automatically becomes a drill; content/drills/<id>.yaml replaces the automatic one.
+objections_file: source/derived/objections.yaml
+
+# Timestamped moments in AV's videos ("watch how it's done").
+moments_file: source/derived/video-moments.yaml

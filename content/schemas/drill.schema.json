@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "drill.schema.json",
+  "title": "AVPP drill (hand-written)",
+  "description": "A hand-written objection drill. Every objection in source/derived/objections.yaml already gets an automatic drill; a file here REPLACES the automatic one for that objection (same id), with a fixed character and richer variations. File name: content/drills/<id>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "objection", "character", "variations", "timings"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]+$", "description": "Must equal the file name. Use the objection id to replace its automatic drill." },
+    "title": { "type": "string" },
+    "objection": { "type": "string", "description": "Id in source/derived/objections.yaml." },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": { "name": { "type": "string" }, "description": { "type": "string" } }
+    },
+    "variations": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+    "reps": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "timings": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "enum": ["early", "late"] },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start_step", "already_agreed", "scene", "example_opener", "example_reply", "good_move"],
+        "properties": {
+          "start_step": { "type": "string", "description": "Flowchart step id where each rep starts." },
+          "already_agreed": { "type": "array", "items": { "type": "string" }, "description": "Step ids the character has already agreed to." },
+          "scene": { "type": "string", "description": "Read aloud before rep 1." },
+          "example_opener": { "type": "string", "description": "What the volunteer typically says to start a rep." },
+          "example_reply": { "type": "string", "description": "The character's exact reply to example_opener (worked example)." },
+          "good_move": { "type": "string", "description": "What a good response looks like, for the verdicts. Not told to the volunteer in advance." },
+          "mistakes": { "type": "string" }
+        }
+      }
+    },
+    "target_principles": { "type": "array", "items": { "type": "string", "pattern": "^C[0-9]+$" } },
+    "moments": { "type": "array", "items": { "type": "string" } },
+    "review": { "type": "string" }
+  }
+}

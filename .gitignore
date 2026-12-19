@@ -13,3 +13,6 @@ mockups/assets/*.mp4
 
 # Pilot runtime data (sessions, event log)
 pilot/data/
+
+# App runtime data (SQLite, salts)
+app/data/

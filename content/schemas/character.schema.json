@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "character.schema.json",
+  "title": "AVPP character",
+  "description": "One member of the public the AI plays. Same facts, same voice, same objection order every session (PRD §5.2). File name: content/characters/<id>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "display", "difficulty", "archetype", "scene", "backstory", "voice", "resistance", "example_reply", "objections", "win_condition", "coach_notes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Must equal the file name without .yaml, e.g. 06-pieter-looper." },
+    "name": { "type": "string", "description": "First name the character answers to." },
+    "display": { "type": "string", "description": "Short label for the practice page, e.g. 'Polite Dutch looper'." },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "archetype": { "enum": ["receptive", "objector_front", "objector_back", "mixed", "looper", "walk_away"] },
+    "scene": { "type": "string", "description": "One or two sentences the AI reads aloud before the volunteer approaches." },
+    "backstory": {
+      "type": "object",
+      "additionalProperties": { "type": ["string", "integer"] },
+      "description": "Free-form facts that must stay the same every session: age, from, job, diet, history, values…"
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style", "turn_length"],
+      "properties": { "style": { "type": "string" }, "turn_length": { "type": "string" } }
+    },
+    "resistance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "moves_on"],
+      "properties": {
+        "profile": { "type": "string" },
+        "moves_on": { "type": "string", "description": "What the volunteer has to do before this character lets an objection go." },
+        "never_concedes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "example_reply": { "type": "string", "description": "The character's exact reply to the step 1 opener 'Hello, how do you feel about humans exploiting other animals?'. Used as the worked example in the roleplay-state block." },
+    "objections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "In order. Light variation in wording is allowed, the order and substance are not.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "line"],
+        "properties": {
+          "at": { "type": "string", "description": "A flowchart step id (e.g. s4_contradiction), 'footage' or 'any'." },
+          "objection": { "type": "string", "description": "Optional id from source/derived/objections.yaml." },
+          "line": { "type": "string" },
+          "loops_back": { "type": "boolean" }
+        }
+      }
+    },
+    "walk_away_signals": { "type": "string" },
+    "win_condition": { "type": "string" },
+    "coach_notes": { "type": "string" },
+    "target_principles": { "type": "array", "items": { "type": "string", "pattern": "^C[0-9]+$" } },
+    "moments": { "type": "array", "items": { "type": "string" }, "description": "Ids from source/derived/video-moments.yaml worth linking in the debrief." },
+    "review": { "type": "string", "description": "Anything an organiser should check (e.g. 'no AV source; flagged for Paul')." }
+  }
+}

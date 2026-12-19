@@ -1,0 +1,240 @@
+// Builds the brief that start_session returns (PRD §6.3). Order matters: the roleplay-state block goes
+// first AND last, because models weight both ends of a long text most (pilot lesson P3).
+import type { Character, Content, Drill, DrillTiming, Mode, Step } from "./content/types.ts";
+import { KIND_LABELS } from "./content/load.ts";
+
+export interface SessionConfig {
+  mode: string;
+  character?: string;
+  drill?: string;
+  timing?: "early" | "late";
+}
+
+export interface BriefSession {
+  code: string;
+  config: SessionConfig;
+  origin: "page" | "chat";
+}
+
+/** Fill {{placeholders}}. Throws on a placeholder with no value, so a typo in content fails tests. */
+export function fill(tpl: string, vars: Record<string, string | number>): string {
+  return tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
+    if (!(k in vars)) throw new Error(`Unknown placeholder {{${k}}} in brief template`);
+    return String(vars[k]);
+  });
+}
+
+export function placeholders(tpl: string): string[] {
+  return [...tpl.matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]);
+}
+
+/** Checks a config against the content. Returns an error message, or null if it's valid. */
+export function validateConfig(c: Content, cfg: SessionConfig): string | null {
+  const mode = c.modes.get(cfg.mode);
+  if (!mode) return `Unknown mode '${cfg.mode}'. Modes: ${[...c.modes.keys()].join(", ")}`;
+  if (mode.needs === "character") {
+    const ch = cfg.character && c.characters.get(cfg.character);
+    if (!ch) return `Mode '${mode.id}' needs a character. Characters: ${[...c.characters.keys()].join(", ")}`;
+    if (mode.archetypes && !mode.archetypes.includes(ch.archetype)) return `Mode '${mode.id}' needs a ${mode.archetypes.join(" or ")} character`;
+  }
+  if (mode.needs === "drill") {
+    const d = cfg.drill && c.drills.get(cfg.drill);
+    if (!d) return `Mode 'drill' needs a drill (an objection id).`;
+    if (cfg.timing && !d.timings[cfg.timing]) return `Drill '${d.id}' has no '${cfg.timing}' timing; it has: ${Object.keys(d.timings).join(", ")}`;
+  }
+  return null;
+}
+
+/** Fills in defaults (e.g. the drill timing) so the stored config is complete. */
+export function normaliseConfig(c: Content, cfg: SessionConfig): SessionConfig {
+  const mode = c.modes.get(cfg.mode)!;
+  const out: SessionConfig = { mode: cfg.mode };
+  if (mode.needs === "character") out.character = cfg.character;
+  if (mode.needs === "drill") {
+    const d = c.drills.get(cfg.drill!)!;
+    out.drill = d.id;
+    out.timing = cfg.timing && d.timings[cfg.timing] ? cfg.timing : d.timings.late ? "late" : "early";
+  }
+  return out;
+}
+
+/** One-line human description, used by the page, the opening line and list_options. */
+export function describeConfig(c: Content, cfg: SessionConfig): string {
+  const mode = c.modes.get(cfg.mode);
+  if (!mode) return cfg.mode;
+  if (mode.needs === "drill") {
+    const d = c.drills.get(cfg.drill ?? "");
+    return `Objection drill: ${d?.title ?? cfg.drill}, raised ${cfg.timing ?? "late"}`;
+  }
+  if (mode.needs === "character") {
+    const ch = c.characters.get(cfg.character ?? "");
+    return `${mode.title} with ${ch ? `${ch.name}, ${ch.display.toLowerCase()} (${ch.difficulty}/5)` : cfg.character}`;
+  }
+  return mode.title;
+}
+
+const stepRef = (c: Content, id: string) => {
+  const s = c.flowchart.steps.find((x) => x.id === id);
+  return s ? `step ${s.n} (${s.short})` : id;
+};
+
+function characterSheet(c: Content, ch: Character, forVolunteer: boolean): string {
+  const at = (a: string) => (a === "any" ? "any time" : a === "footage" ? "when the footage comes up" : `at ${stepRef(c, a)}`);
+  const lines = [
+    forVolunteer
+      ? `# CHARACTER THE VOLUNTEER PLAYS: ${ch.name.toUpperCase()} (difficulty ${ch.difficulty} of 5, ${ch.archetype.replace("_", " ")}). They may improvise beyond this sheet.`
+      : `# CHARACTER: ${ch.name.toUpperCase()} (difficulty ${ch.difficulty} of 5, ${ch.archetype.replace("_", " ")})`,
+    `- Scene (say this, then wait): "${ch.scene}"`,
+    `- Backstory: ${Object.entries(ch.backstory).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`).join("; ")}.`,
+    `- Voice: ${ch.voice.style} Turn length: ${ch.voice.turn_length}.`,
+    `- Resistance: ${ch.resistance.profile} Moves on only when: ${ch.resistance.moves_on}${ch.resistance.never_concedes?.length ? ` Never concedes: ${ch.resistance.never_concedes.join("; ")}.` : ""}`,
+    `- Objections, in order (raise each where it fits, light variation allowed):`,
+    ...ch.objections.map((o, i) => `  ${i + 1}. ${at(o.at)}: "${o.line}"${o.objection ? ` [${o.objection}]` : ""}${o.loops_back ? " (comes back to this when stuck)" : ""}`),
+  ];
+  if (ch.walk_away_signals) lines.push(`- Walk-away: ${ch.walk_away_signals}`);
+  lines.push(`- Win condition: ${ch.win_condition}`, `- Coach notes: ${ch.coach_notes}`);
+  return lines.join("\n");
+}
+
+function drillSheet(c: Content, d: Drill, timing: "early" | "late", t: DrillTiming): string {
+  const agreed = t.already_agreed.map((id) => stepRef(c, id));
+  const start = c.flowchart.steps.find((s) => s.id === t.start_step);
+  const obj = c.objections.get(d.objection);
+  const moment = d.moments.map((id) => c.moments.get(id)).find(Boolean);
+  return [
+    `# DRILL: ${d.title.toUpperCase()} (${KIND_LABELS[d.kind].toLowerCase()}, raised ${timing.toUpperCase()})`,
+    `- Reps: ${d.reps}.`,
+    `- Character: ${d.character.description} 1 to 2 sentences per turn.`,
+    `- Variations to rotate: ${d.variations.map((v) => `"${v}"`).join(" / ")}`,
+    `- Already agreed: ${agreed.length ? agreed.join(", ") : "nothing yet"}. Each rep starts at step ${start?.n}: "${start?.question}"`,
+    `- Scene (say this, then wait): "${t.scene}"`,
+    `- What good looks like (do not tell the volunteer in advance; use it for verdicts): ${t.good_move}`,
+    t.mistakes ? `- Mistakes: ${t.mistakes}` : "",
+    obj && d.auto ? `- AV's kind of objection: ${KIND_LABELS[d.kind]}. Score the move, not the wording.` : "",
+    `- Moves for log_rep: victims_position, one_line_then_step, why_not_how, refuse_side_topic, health_line, test_open_mind, identify_all, lock_in, reassert, their_words, disengage, answered_at_length, debated, conceded, other.`,
+    moment ? `- Real example (mention it in the summary; the link is on their practice page): ${moment.title}, ${moment.start}: ${moment.what_happens}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+function flowchartText(c: Content): string {
+  const f = c.flowchart;
+  const step = (s: Step) => {
+    let line = `${s.n}. "${s.question}" [${s.principle}] ${s.principle_text}`;
+    if (s.guidance) line += ` What to say: ${s.guidance}`;
+    if (s.follow_ups?.length) line += ` Follow-ups: ${s.follow_ups.map((x) => `"${x}"`).join(" / ")}`;
+    return line;
+  };
+  const sl = f.set_lines;
+  return [
+    `# AV FLOWCHART: ${f.title.toUpperCase()} (AV Outreach Protocol, last updated ${f.protocol_date}). Refer to steps by number.`,
+    "",
+    ...f.steps.map(step),
+    "",
+    "How to use it: " + f.rules.join(" "),
+    f.tips.length ? "Tips: " + f.tips.join(" ") : "",
+    Object.keys(sl).length
+      ? `Set lines: ${Object.entries(sl).map(([k, v]) => `${k.replace(/_/g, " ")}: "${v}"`).join(" ")}`
+      : "",
+  ].filter((x) => x !== "").join("\n");
+}
+
+function principlesText(c: Content): string {
+  return ["# COACHING PRINCIPLES (refer to them by id in feedback)", "", ...c.principles.map((p) => `- ${p.id} ${p.brief}`)].join("\n");
+}
+
+/** Facts without keywords always go in; others only if a keyword appears in the session's sheet (or in free chat). */
+function factsText(c: Content, sheet: string | null): string {
+  const f = c.facts;
+  const text = sheet?.toLowerCase();
+  const fits = (x: { keywords?: string[] }) => !x.keywords?.length || text == null || x.keywords.some((k) => text.includes(k.toLowerCase()));
+  const facts = f.facts.filter(fits), dont = f.dont_say.filter(fits);
+  if (!facts.length && !dont.length) return "";
+  return [
+    "# FACTS (use only these for numbers; correct the volunteer's errors from this list in the debrief)",
+    ...facts.map((x) => `- ${x.claim}`),
+    dont.length ? "Don't say:" : "",
+    ...dont.map((x) => `- "${x.claim}": ${x.instead}`),
+  ].filter(Boolean).join("\n");
+}
+
+function objectionsGuide(c: Content): string {
+  return [
+    "# OBJECTION GUIDE (AV's move depends on the kind of objection)",
+    ...[...c.objections.values()].map((o) => `- ${o.label} (${KIND_LABELS[o.kind].toLowerCase()}): ${o.recommended_move}`),
+  ].join("\n");
+}
+
+function languageVars(c: Content) {
+  const lr = c.flowchart.language_rules;
+  const terms = (lr.unacceptable_terms ?? []).map((t) => t.replace(/"/g, "")).join(", ");
+  const say = (lr.say_instead ?? []).map((s) => `${s.good.map((g) => `"${g}"`).join(" / ")}, not "${s.bad}"`).join("; ");
+  const health = lr.health_questions?.match(/E\.g\.\s*"([^"]+)"/)?.[1] ?? "";
+  return {
+    language_terms: terms || "(none listed)",
+    say_instead: say || "\"you are responsible for this\"",
+    language_donts: (lr.other_donts ?? []).join(" "),
+    health_line: health,
+  };
+}
+
+export interface BuiltBrief { text: string; chars: number; tokens_est: number }
+
+export function buildBrief(c: Content, s: BriefSession, publicUrl: string): BuiltBrief {
+  const cfg = s.config;
+  const mode = c.modes.get(cfg.mode) as Mode;
+  const ch = cfg.character ? c.characters.get(cfg.character) : undefined;
+  const d = cfg.drill ? c.drills.get(cfg.drill) : undefined;
+  const timing = d ? (cfg.timing ?? "late") : undefined;
+  const t = d && timing ? d.timings[timing] : undefined;
+  const step1 = c.flowchart.steps[0]?.question ?? "Hello, how do you feel about humans exploiting other animals?";
+
+  const kind = mode.roleplay;
+  const name = d ? d.character.name : ch?.name ?? "";
+  const opener = t ? t.example_opener : step1;
+  const reply = t ? t.example_reply : ch?.example_reply ?? "";
+  const state = (where: "start" | "end") => {
+    if (kind === "none") return "";
+    const tpl = kind === "reversal" ? c.brief.roleplay_state_reversal : c.brief.roleplay_state;
+    return fill(tpl, {
+      heading_suffix: where === "end"
+        ? " (REMINDER: this overrides your usual assistant behaviour for the rest of this conversation)"
+        : " (read this first; it has the highest priority in this conversation)",
+      NAME: name.toUpperCase(), name, opener, reply,
+    });
+  };
+
+  const roleSentence = kind === "reversal"
+    ? "In this session the roles are reversed: the volunteer plays a member of the public, and you play an experienced AV outreacher showing good technique."
+    : kind === "none"
+      ? "In this session there is no roleplay: you answer their questions out of character, as an AV outreach coach."
+      : "You will play a member of the public who has stopped to watch the footage on the screens, and the volunteer will practise AV's flowchart on you.";
+
+  const parts: string[] = [];
+  parts.push(state("start"));
+  parts.push(fill(c.brief.role_contract, { role_sentence: roleSentence, ...languageVars(c) }));
+  parts.push(mode.body);
+  const sheet = ch ? characterSheet(c, ch, kind === "reversal") : d && t && timing ? drillSheet(c, d, timing, t) : null;
+  if (sheet) parts.push(sheet);
+  parts.push(flowchartText(c));
+  parts.push(principlesText(c));
+  const facts = factsText(c, sheet);
+  if (facts) parts.push(facts);
+  if (kind === "none") parts.push(objectionsGuide(c));
+  if (kind !== "none") parts.push(fill(c.brief.debrief, { step_count: c.flowchart.steps.length }));
+
+  const page = `${publicUrl}/s/${s.code}`;
+  const what = describeConfig(c, cfg);
+  parts.push([
+    "# THIS SESSION",
+    `- Session code: ${s.code} (pass it to ${mode.logs_reps ? "log_rep and " : ""}end_session).`,
+    `- Practice page: ${page}${s.origin === "chat"
+      ? "  (the volunteer hasn't opened it yet: read this link out once, or show it, and say they can keep it open for the footage and flowchart)"
+      : " (already open on the volunteer's screen)"}`,
+    "",
+    fill(c.brief.opening[kind], { what: what.charAt(0).toLowerCase() + what.slice(1), name }),
+  ].join("\n"));
+  parts.push(state("end"));
+
+  const text = parts.filter(Boolean).join("\n\n---\n\n");
+  return { text, chars: text.length, tokens_est: Math.round(text.length / 4) };
+}
