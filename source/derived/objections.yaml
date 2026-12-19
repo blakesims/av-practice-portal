@@ -1,0 +1,879 @@
+# Objection catalogue for the AVPP objection drills.
+# Companion to objection-handling-research.md (same folder). Compiled 2026-12-19.
+#
+# HOW TO READ THIS FILE
+# - Step numbers follow AV's authoritative Outreach Protocol (last updated 2026-12-03).
+#   The example videos (2025-26) use the older order (1 feel, 2 should respect, 3 possible to respect
+#   if using, 4 definition / not your property, 5 biggest advantage, 6 victim's position, 7 how many /
+#   anything stopping, 8 vegan from now, 9 defend). Where a video is cited, "at" gives the timestamp and,
+#   where useful, the step the conversation was at in that video's own order.
+# - Sources: P = protocol (page n), S = Masterclass slides 2026-02-17 (page n), CP = core-principles slide set,
+#   M = 00a Masterclass video, B = 00b Volunteer briefing video, v01..v15 = example videos.
+#   Timestamps are the [mm:ss] chunk start in transcript.md, so the moment is within ~30 s after it.
+# - typical_lines: lines tagged [vNN@mm:ss] are from transcripts (auto-captions, lightly cleaned);
+#   [PRD] are from the PRD's prototype; [invented] are realistic phrasings written for the app.
+# - basis: sourced = AV gives a move for this exact objection; partly_inferred = AV covers the family or a
+#   close case, the specific application is my inference; inferred = AV material is silent, my design call.
+# - av_guidance: text in double quotes inside the value is a direct AV quote; otherwise it is marked (paraphrase).
+# - Auto-captions have no speaker labels. Speaker attribution (activist vs public) is my reading of context.
+#
+# STEP IDS (protocol 2026-12-03)
+#   s1_feel            Hello, how do you feel about humans exploiting other animals?
+#   s2_should_respect  Do you agree that humans should respect other animals?
+#   s3_do_respect      Do you respect other animals?
+#   s4_contradiction   Is it possible to respect them if you exploit them?
+#   s5_definition      What's your understanding of veganism?
+#   s6_not_for_you     Do you agree that other animals don't exist for you?
+#   s7_defend          Do you agree that humans should actively defend other animals?
+#   s8_urgency         If you were in your victims' position, when would you need this injustice to stop?
+#   s9_why             Do you know why you should live vegan from now?
+#   s10_stopping       Do you feel that there is anything stopping you from living vegan from now?
+#   s11_how_many       From now, how many more animals should be exploited because of you?
+#   s12_commit         So, vegan from now?
+#   s13_opportunities  Hold a screen, card, chapter, interview.
+#   "Foundation" in this file = s2 + s3 + s4 agreed (Blake's working definition).
+#
+# MOVES (vocabulary used in recommended_move)
+#   victims_position     Reflect the excuse back with them as the victim. "Do you feel this would be an acceptable
+#                        excuse to justify exploiting you?" (P4). Variants seen in the videos:
+#   trade_places         "Would you trade places with a cow for one day?" (v07, v09, v10, v11)
+#   difficulty_inversion "If you think it's difficult for you ... imagine how difficult it is for the victims." (v02, v07, v10, v12...)
+#   choice_contrast      "You have a choice. Do they have any choice? ... They're at your mercy." (v05, v09, v10, v11, v12, v13)
+#   one_line_then_step   One or two sentences of correction or fact, then the current or next flowchart question.
+#   defer_to_step        Say it will be covered shortly and carry on (seen once: v06@00:00).
+#   refuse_side_topic    Name it as a separate topic / not what we're here for; return to their relationship with animals.
+#   why_not_how          Decline the "how"; point to Google/ChatGPT/AV, ideally after the commitment.
+#   health_line          "The science is on our side when it comes to plant-based diets being healthy, and there are
+#                        plenty of vegan athletes/bodybuilders out there." (S25, M@32:38)
+#   character_frame      "This is not about discipline ... I'm asking you who you are." (v13, v09, v06)
+#   their_words          "These aren't my values. They're yours." Bring them back to what they agreed (P5 step 2, v07).
+#   identify_all         "Do you feel there is anything else stopping you?" (P4)
+#   test_open_mind       "If (objection) was not an issue for you, would you live vegan?" (P4)
+#   lock_in              "So there's nothing significant actually stopping you?" then reuse at s12 (v01, v05, v09, v10, v13)
+#   reassert             Ask the dodged question again. "If they dodge, do not entertain distractions. Calmly reassert
+#                        until they answer." (P2)
+#   disengage            Three strikes / trolls: walk away (S39-40, M@17:03, M@50:16, B@05:26).
+
+meta:
+  sources_root: source/
+  protocol_date: 2026-12-03
+  entry_count: 35
+  families:
+    justification: "Moral excuses that defend exploitation. AV answers them on the spot with the victim's position, at any step."
+    misconception: "Wrong ideas about what veganism is or what is wrong. The definition and 'don't exist for you' steps fix them; brief correction now."
+    responsibility_deflection: "Shifting responsibility elsewhere (companies, 'one person', 'I already know')."
+    practical_barrier: "'How' problems (health, cost, difficulty, family). AV's home for these is s10; brief line plus victim's position."
+    side_topic: "Distractions (environment, health as a benefit, human issues, hypothetical other people). Refuse and redirect, any step."
+    commitment_dodge: "Hedging at s11-s12 (try, hope, think, promise, pressure, praise). Victim's position on the hedge itself."
+    bad_faith: "Indifference, dodging, mockery. Count strikes; disengage."
+
+objections:
+
+  # ---------------------------------------------------------------- justification
+
+  - id: culture_tradition
+    family: justification
+    typical_lines:
+      - "From the culture where I come from, this is how we've always done. [v04@00:00]"
+      - "Because this is the way how we grew up. We can't change it. [v10@00:30]"
+      - "Certain things we are grown up, you know, used to. [v09@05:38]"
+      - "Culture-wise it's going to be such a big thing. [v07@06:40]"
+    recommended_move: "Neutralise the 'culture' frame in one line (every culture exploits animals; we were all raised this way), then victims_position. At s10 you may pre-empt it."
+    timing_rule: "Any time. Not parked: answered immediately even at s1 (v04) and s2 (v10)."
+    basis: sourced
+    av_guidance: "\"Every culture exploits animals. Your culture is not different.\" (v04) / \"Every culture exploits animals, which is even more of a reason for you to change.\" (v07) / \"We all were. ... that is not a good justification to continue\" (v09). Pre-empt at s10: \"don't tell me it's your culture and that because you've been grown up this way cuz everyone has\" (v10)."
+    evidence:
+      - {source: v04, at: "00:00-00:31 (s1)"}
+      - {source: v10, at: "00:30 (s2); 01:02 (s10 pre-empt); 02:05"}
+      - {source: v09, at: "05:38 (s12)"}
+      - {source: v07, at: "02:03; 06:40 (defend)"}
+      - {source: M, at: "11:22 ('we've always been doing this' as victimiser's view); 14:29 (listed as distraction)"}
+    drill_setup:
+      start_step: s2_should_respect
+      already_agreed: [s1_feel]
+    coach_checks:
+      - "Did not debate the culture itself or praise it."
+      - "Used victims_position (or 'we were all raised this way') within one turn."
+      - "Ended the turn with a flowchart question."
+      - "Reply before the question was 2 sentences or fewer."
+
+  - id: religion_dominion
+    family: justification
+    typical_lines:
+      - "In our country we sacrifice animals; we are Muslims. [v06@02:04]"
+      - "It's in the Bible. God gave us dominion over the animals. [PRD]"
+      - "My religion allows it, so it's fine. [invented]"
+    recommended_move: "victims_position framed as their religion: 'What if it was my religion that you exist for me to use?' Avoid scripture entirely."
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"Victim's position is what you can always trust. What if it was my religion? What if it was my belief that you exist for me to use on special holidays ... Would you accept that?\" \"I haven't gone into scripture.\" (M). Paul adds escalation lines ('terrorists', 'what does the devil do') but says they rarely work: \"Very rarely. The victim's position is the most effective thing to do.\""
+    evidence:
+      - {source: M, at: "50:16-51:51 (religion Q&A)"}
+      - {source: M, at: "51:51-52:22 ('very rarely' / victim's position works a lot)"}
+      - {source: v06, at: "02:04-02:35 (answered with victim's position at s10)"}
+    drill_setup:
+      start_step: s4_contradiction
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    coach_checks:
+      - "No scripture argument, no theology."
+      - "Victim's position phrased as their belief applied to them."
+      - "Did not use Paul's escalation lines as the first move (inference: they are flagged as rarely effective)."
+      - "Returned to the step question."
+
+  - id: humane_killing_halal
+    family: justification
+    typical_lines:
+      - "Halal is kind; we kill them in a peaceful way. [M@51:51, paraphrased by Paul]"
+      - "They're stunned, it's quick, they don't feel anything. [invented]"
+      - "As long as it's humane, I don't see the problem. [invented]"
+    recommended_move: "victims_position on the method: 'What if I kill you that way?'"
+    timing_rule: "Any time; most often s4."
+    basis: sourced
+    av_guidance: "\"Oh, halal though. We kill them in a peaceful, kind, compassionate way. Oh, really? What if I kill you that way? Would you find that acceptable if I kill you in a halal way?\" (M)"
+    evidence:
+      - {source: M, at: "51:51-52:22"}
+      - {source: P, at: "p2 'Focus on exploitation - not abuse, harm, killing or suffering'"}
+    drill_setup:
+      start_step: s4_contradiction
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    coach_checks:
+      - "Did not argue about stunning methods or slaughter details."
+      - "Used victim's position in one sentence."
+      - "Kept the frame on exploitation (being used), not only on pain."
+
+  - id: humane_farming_small_farm
+    family: justification
+    typical_lines:
+      - "I try to buy from organic markets where they have proper treatment. [v05@02:02]"
+      - "If I buy my meat I pay a fair price for it. [v07@02:03]"
+      - "Well, if it has a good life. [v07@02:34]"
+      - "I was two months on a farm; the chickens live free and green. [v11@04:42]"
+    recommended_move: "One line ('some slaves are treated better than other slaves, but they're still slaves'), then victims_position or trade_places ('even on the best possible farm?')."
+    timing_rule: "Any time. If raised before s4, the answer IS the s4 contradiction applied to their case."
+    basis: sourced
+    av_guidance: "\"Some slaves are treated better than other slaves, but they're still slaves at the end of the day. Let's say a small farm that you would say you agree with, would you accept what happens to them happening to you?\" (v05). \"You've had a good life, haven't you? ... So, you're okay if I kill you right now? ... It's never going to be convenient because you value your life. And so do they.\" (v07)"
+    evidence:
+      - {source: v05, at: "02:34 (during s10)"}
+      - {source: v07, at: "01:02 ('even on the best possible farm'); 02:03-03:05"}
+      - {source: v11, at: "04:42-05:13 (fact: selective breeding; 'they're held captive')"}
+      - {source: v13, at: "02:07 ('even on a small farm ... still viewed as human property')"}
+      - {source: M, at: "1:00:39-1:02:41"}
+    drill_setup:
+      start_step: s4_contradiction
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    coach_checks:
+      - "Did not concede that the farm is fine ('I'm sure they're happy')."
+      - "Used the property/slavery frame or victim's position."
+      - "No long welfare-detail argument."
+
+  - id: backyard_gifted_eggs
+    family: justification
+    typical_lines:
+      - "The eggs are from a farm where the chickens are free; I'm not paying for it. [M@1:00:08, reported]"
+      - "My neighbour's hens are happy; I just get the extras. [invented]"
+      - "I have my own chickens in the garden. They'd lay anyway. [invented]"
+    recommended_move: "Return to the mindset (they're viewed as existing for us); slave analogy; victims_position. Do not argue about who pays."
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"We are here addressing the mindset that other animals exist for us to use.\" \"If you wouldn't want to be in the position of a chicken ... who is viewed as someone else's property, then it's unacceptable behavior.\" \"In your activism, don't talk about paying for it.\" (M). Bred-for-eggs fact used in v11: \"they lay one egg every day ... these animals are slave species.\""
+    evidence:
+      - {source: M, at: "1:00:39-1:03:12"}
+      - {source: B, at: "04:22 ('Don't talk about paying for exploitation')"}
+      - {source: v11, at: "05:13"}
+    drill_setup:
+      start_step: s4_contradiction
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    coach_checks:
+      - "Did not use a 'you're paying for it' argument."
+      - "Named the mindset (existing for our purposes) or used victim's position."
+      - "At most one fact (e.g. selective breeding), then a question."
+
+  - id: products_not_killing
+    family: justification
+    typical_lines:
+      - "How do you feel when an egg, which has no fetus, is used for food? [v11@01:03]"
+      - "Wool from the sheep, would that be exploitation? Without the killing part. [v11@08:18-08:51]"
+      - "Milk doesn't kill anyone. [invented]"
+    recommended_move: "victims_position on the use itself ('if I use you for your bodily fluids instead, I'm still keeping you as my slave'); trade_places."
+    timing_rule: "Any time; v11 raised it around s5-s6 and it was answered on the spot."
+    basis: sourced
+    av_guidance: "\"You have to look at it from their perspective. The egg is still a product of exploitation.\" \"Ask yourself if you would swap places with those animals.\" \"The fact that they're exploited, the fact that they're viewed as resources is the issue. That's the crime.\" (v11)"
+    evidence:
+      - {source: v11, at: "01:35-02:06; 08:51-09:22"}
+      - {source: B, at: "04:56 ('Killing is like the seventh worst thing ... Exploitation covers everything')"}
+    drill_setup:
+      start_step: s6_not_for_you
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition]
+    coach_checks:
+      - "Kept the focus on exploitation, not killing or suffering."
+      - "Used victim's position or trade_places."
+      - "Returned to the step question."
+
+  - id: natural_food_chain
+    family: justification
+    typical_lines:
+      - "It's the circle of life. [M@14:29, listed by Paul]"
+      - "Lions eat zebras. It's natural. [PRD]"
+      - "We're omnivores; our teeth are made for meat. [invented]"
+    recommended_move: "victims_position ('would that be an acceptable excuse if I used it to exploit you?'), optionally the choice_contrast (you're a modern human with choices). No biology debate."
+    timing_rule: "Any time."
+    basis: partly_inferred
+    av_guidance: "Listed as a distraction: \"But plants have feelings, too. Nutrition though, circle of life, we've always done this. These are all distractions.\" (M). On 'omnivore': \"Who cares if we're omnivores? ... If you can be vegan, you should be vegan.\" (M). No example conversation shows the exact reply; applying victim's position is inference from B@01:41 ('regardless of what excuse')."
+    evidence:
+      - {source: M, at: "14:29; 34:13"}
+      - {source: B, at: "01:41-02:14"}
+      - {source: S, at: "p28 (omnivore/carnivore are unacceptable terms)"}
+    drill_setup:
+      start_step: s4_contradiction
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    coach_checks:
+      - "No teeth/evolution/biology debate."
+      - "Did not use the words omnivore or carnivore."
+      - "Victim's position or choice_contrast in one or two sentences."
+
+  - id: plants_feel_pain
+    family: justification
+    typical_lines:
+      - "Plants have feelings too. [M@14:29 / B@02:14]"
+      - "What about the plants? You're killing them. [invented]"
+      - "Science says plants communicate pain. [invented]"
+    recommended_move: "victims_position, verbatim AV example."
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"So, plants have feelings. How would you feel if I use that excuse in order to exploit you? It's that simple.\" (B)"
+    evidence:
+      - {source: B, at: "02:14"}
+      - {source: M, at: "14:29 (distraction)"}
+    drill_setup:
+      start_step: s4_contradiction
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    coach_checks:
+      - "No plant-science discussion or crop-death numbers."
+      - "Victim's position used."
+      - "Reply plus question under ~25 words (inference from 'It's that simple')."
+
+  - id: like_the_taste
+    family: justification
+    typical_lines:
+      - "I don't know what to say, but I like meat. [v10@00:00]"
+      - "Cuz I like meat. [v10@01:34]"
+      - "Bacon though. [invented]"
+    recommended_move: "victims_position ('If I like hurting you, would you accept that?'), then call it what it is ('a terrible reason')."
+    timing_rule: "Any time; v10 gets it at s1 and again at s10."
+    basis: sourced
+    av_guidance: "\"Okay so if I like hurting you if I like enslaving you if I like exploiting you would you accept that?\" ... \"That's a very terrible reason.\" (v10)"
+    evidence:
+      - {source: v10, at: "01:34; 03:07"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Did not argue about vegan food tasting good (a 'how' answer)."
+      - "Victim's position used."
+      - "Named the reason as unacceptable without insulting the person."
+
+  - id: humans_more_important
+    family: justification
+    typical_lines:
+      - "No I don't accept it, but there's different between us. [v10@01:34]"
+      - "Humans are just more important than animals. [invented]"
+      - "We're in the position where we're over the animals. [v01@07:16]"
+    recommended_move: "Name it as human supremacy; turn power into responsibility ('if you have more power, that gives you the responsibility to protect them'); then step question."
+    timing_rule: "Any time; it is the core of s6, so if raised earlier, the answer foreshadows s6."
+    basis: sourced
+    av_guidance: "\"You think that you're more important and special than other animals on this planet. And that gives you the right somehow to disrespect them?\" \"Then that gives you the responsibility to actually protect them, doesn't it? ... So why do you have to be a bully?\" (v10). \"That's human supremacism. The idea that other animals exist for you to use.\" (v01)"
+    evidence:
+      - {source: v10, at: "01:34-02:05"}
+      - {source: v01, at: "07:16"}
+      - {source: P, at: "p5 step 6 'Dismantling Human Supremacism ... paramount'"}
+    drill_setup:
+      start_step: s6_not_for_you
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition]
+    coach_checks:
+      - "Did not get into intelligence/sentience comparisons."
+      - "Used the power -> responsibility turn or victim's position."
+      - "Got an answer to s6 before moving on (reassert if dodged)."
+
+  - id: selective_respect_pets
+    family: justification
+    typical_lines:
+      - "But not like cows. Dogs, cats, yeah. [v10@00:30]"
+      - "I love my dog, but cows are food. [invented]"
+      - "Pets are different; they're family. [invented]"
+    recommended_move: "Challenge directly with a question ('So cows deserve to be disrespected by you? Why?'). Avoid dog comparisons as your own argument."
+    timing_rule: "Any time; v10 raised it at s2 and it was challenged at once."
+    basis: sourced
+    av_guidance: "\"So cows deserve to be disrespected by you? ... Why do they deserve hate and disrespect?\" (v10). \"Avoid dog comparisons ... It doesn't come down to whether you can imagine your dog in a slaughterhouse, it comes down to whether you can imagine yourself in a slaughterhouse.\" (S27)"
+    evidence:
+      - {source: v10, at: "00:30"}
+      - {source: S, at: "p27"}
+    drill_setup:
+      start_step: s2_should_respect
+      already_agreed: [s1_feel]
+    coach_checks:
+      - "Asked them to justify the line, did not justify it for them."
+      - "Did not build an argument on 'imagine your dog'."
+      - "Victim's position (themselves) if a second move is needed."
+
+  - id: painless_death_projection
+    family: justification
+    typical_lines:
+      - "They don't know what's coming. A painless death does no harm. [PRD §3.4]"
+      - "A cow can't feel disrespected. You're projecting a human mind onto a cow. [PRD §3.4]"
+      - "If nobody eats cows, there are no cows. [PRD §5.2]"
+    recommended_move: "AV's closest material: the 'good life' reply ('you've had a good life, so you're okay if I kill you right now? ... you value your life. And so do they'), plus the exploitation/property frame (being used is the wrong, not only death). The PRD's overlap-of-experience method (C13) is NOT in AV material."
+    timing_rule: "Any time; usually at s4 or s8. After 3 loops with no movement, disengage (AV 3 strikes)."
+    basis: partly_inferred
+    av_guidance: "\"It's never going to be convenient because you value your life. And so do they.\" (v07). \"Those chickens only exist because they've been selectively bred ... they shouldn't even exist\" (v11, relevant to 'no cows otherwise'). Exploitation focus: \"Focus on exploitation - not abuse, harm, killing or suffering.\" (P2)"
+    evidence:
+      - {source: v07, at: "02:34"}
+      - {source: v11, at: "05:13; 08:51"}
+      - {source: P, at: "p2"}
+      - {source: CP, at: "07 (3 objections then move on)"}
+    drill_setup:
+      start_step: s8_urgency
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend]
+    coach_checks:
+      - "Did not argue philosophy of mind at length."
+      - "Used the 'you value your life, and so do they' move or the property frame."
+      - "Counted loops; after 3 with no movement, ended (AV) rather than chasing a philosophical win (PRD); flag which rule the drill uses."
+
+  # ---------------------------------------------------------------- misconception
+
+  - id: vegetarian_already
+    family: misconception
+    typical_lines:
+      - "I'm vegetarian. It's bad. [v06@00:00]"
+      - "I eat mostly vegetarian, but I agree with everything. [v08@00:30]"
+      - "We are from India. We are vegetarian since birth. [v09@00:00]"
+      - "Don't worry about me, I'm vegetarian, I'm on your side. [M@28:59, quoted by Paul]"
+    recommended_move: "one_line_then_step ('Vegetarian is a diet; what we're talking about is an ethical principle') or defer_to_step ('which I will explain in a moment'); if dairy/eggs are mentioned, 'vegetarians are still responsible for what's on the screen', then the s4 contradiction."
+    timing_rule: "Usually s1-s2. Brief correction now; the definition step (s5) does the work. This is the one clear AV example of deferring."
+    basis: sourced
+    av_guidance: "\"Vegetarian is a diet, and what we are promoting here is not a diet. It's an ethical principle, which I will explain to you in a moment.\" (v06). \"Vegetarians are still responsible for what's happening on the right screen.\" (v09). \"Oh, you're exactly who we need to talk to.\" (M). \"Vegetarians are non-vegans and should be outreached like anyone else ... with even more vigor\" (S19)."
+    evidence:
+      - {source: v06, at: "00:00 (s1)"}
+      - {source: v08, at: "00:30 (s5)"}
+      - {source: v09, at: "00:00-00:32 (s2)"}
+      - {source: M, at: "28:59-30:34"}
+      - {source: S, at: "p19"}
+    drill_setup:
+      start_step: s1_feel
+      already_agreed: []
+    coach_checks:
+      - "Did not congratulate them on being vegetarian."
+      - "One-line correction or explicit deferral, then the next flowchart question."
+      - "Explicitly covered dairy/eggs at s4-s5."
+
+  - id: cut_down_reduce
+    family: misconception
+    typical_lines:
+      - "I'm actually trying to change some of the diet. I'll have a couple of days without meat. [v01@00:00]"
+      - "We should all eat less meat. [v13@00:00]"
+      - "I'll cut down slowly. Veganism will be the next step. [v06@02:04]"
+    recommended_move: "Early: one line ('what we're addressing is not just eating flesh, but exploiting them in all the ways humans do') or simply ask the next step. After s8: victims_position on 'less' ('you wouldn't accept me doing this less to you')."
+    timing_rule: "Before foundation: redirect to the step (v01 ignored it at s1; v13 reframed in one line). After s8: address directly with the victim's position."
+    basis: sourced
+    av_guidance: "\"If you were in their position, and let's say I was doing this to you, you wouldn't accept me doing this less to you. You would only accept me not doing this to you anymore. ... That's why doing this less ... doesn't work.\" (v01). \"If you're not a baby, then you don't need to be taking baby steps.\" (M). Reducetarians \"still need to be told this\" (M)."
+    evidence:
+      - {source: v01, at: "00:00 (s1, redirected); 01:03 (victim's position at urgency step)"}
+      - {source: v13, at: "00:00 (s3-s4, one-line reframe)"}
+      - {source: v06, at: "02:04-02:35"}
+      - {source: M, at: "34:13 (baby steps); 46:40-47:10"}
+      - {source: S, at: "p28 ('Baby steps', 'Vegan journey' unacceptable)"}
+    drill_setup:
+      start_step: s8_urgency
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend]
+    coach_checks:
+      - "Did not praise reducing ('that's a great start')."
+      - "No 'baby steps' / 'journey' language."
+      - "Before s4: kept it to a line and asked the step question. After s8: used 'would you accept less?'."
+
+  - id: veganism_is_just_diet
+    family: misconception
+    typical_lines:
+      - "Vegan is no dairy, no animal thing. [v09@00:32]"
+      - "You don't eat something from animals, like eggs, meats. [v12@00:00]"
+      - "To not use or eat anything coming from an animal. [v13@00:00]"
+    recommended_move: "Acknowledge the practice, give the definition (s5): 'That's the action, but the definition is an ethical principle...'. Then s6."
+    timing_rule: "At s5 (this IS s5). If it comes earlier, defer to s5."
+    basis: sourced
+    av_guidance: "\"So, in practice that's partially correct, but the definition is that humans should live without exploiting animals. It's an ethical principle.\" (v09, v11, v12). Protocol s5: \"Veganism is a justice movement bound by the principle that humans should live without exploiting other animals. It's about abolition, not welfare.\" (P4)"
+    evidence:
+      - {source: v09, at: "00:32"}
+      - {source: v11, at: "00:30-01:03"}
+      - {source: v12, at: "00:00-00:30"}
+      - {source: P, at: "p4 step 5"}
+    drill_setup:
+      start_step: s5_definition
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction]
+    coach_checks:
+      - "Used AV's definition (Dec 2026 wording: justice movement, abolition not welfare)."
+      - "Didn't say 'plant-based'."
+      - "Moved straight to s6 with a question."
+
+  # ---------------------------------------------------------------- responsibility_deflection
+
+  - id: companies_responsible
+    family: responsibility_deflection
+    typical_lines:
+      - "We acknowledge that the companies are abusing animals in any way possible. [v11@02:37]"
+      - "It's the industry, not me. I'm just buying what's there. [invented]"
+      - "Fix the laws; put cameras in slaughterhouses. [PRD]"
+    recommended_move: "Put responsibility back on the person: 'they're doing it for you ... you are the one responsible'; then choice_contrast."
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"When you say the companies are abusing animals, in fact, they're doing it for you, so you're the one responsible.\" (v11). Say \"You are responsible for this\" / \"This is happening because of you\", never \"supporting/contributing\" (S31). \"Don't talk about industries.\" (B)"
+    evidence:
+      - {source: v11, at: "03:07-03:39"}
+      - {source: S, at: "p31"}
+      - {source: B, at: "04:22"}
+      - {source: M, at: "38:25-38:56"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Used 'responsible' / 'because of you', not 'supporting' or 'contributing'."
+      - "Did not discuss industry practices or law reform."
+      - "Choice contrast or victim's position to finish."
+
+  - id: one_person_no_difference
+    family: responsibility_deflection
+    typical_lines:
+      - "I'm only one person, what kind of difference can I make? [v05@06:42, as quoted by Paul]"
+      - "It won't change anything if I stop. [invented]"
+      - "It's a drop in the ocean. [PRD drill name]"
+    recommended_move: "Flip it: 'If you don't change, you're one more person who makes sure nothing changes.' Then s11 (how many more animals because of you?)."
+    timing_rule: "Usually s10-s12. Only seen after a commitment in AV material (v05), so the pre-commitment use is inference."
+    basis: partly_inferred
+    av_guidance: "\"When they say, 'I'm only one person, what kind of difference can I make?' Well, if you don't change, you're one more person that makes sure nothing will change.\" \"I'm one person. I co-founded this organization.\" (v05). s11 principle: \"For every individual victim there is an injustice\" (P5)."
+    evidence:
+      - {source: v05, at: "06:11-06:42"}
+      - {source: P, at: "p5 step 11"}
+      - {source: v13, at: "03:10 ('even if it's only one more animal ... that one animal is an individual')"}
+    drill_setup:
+      start_step: s11_how_many
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping]
+    coach_checks:
+      - "No statistics about impact per vegan."
+      - "Moved to individual victims (s11) or the 'one more person' flip."
+      - "Short."
+
+  - id: already_know
+    family: responsibility_deflection
+    typical_lines:
+      - "We know a lot of things that usually the world doesn't know. [v11@03:39]"
+      - "I know eating meat is not the right way. I know it. [v12@01:00]"
+      - "Yeah, I've seen all this before. [invented]"
+    recommended_move: "'What is the point of knowledge without action?' then victims_position ('your victimisers know everything but do nothing; would you accept that?')."
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"That's good, but what is the point of knowledge without action? ... If you were in their situation and your victimizers, they know everything already, but they don't do anything. Would you accept that?\" (v11). Seed-planting means they leave knowing \"they are personally responsible\" (S12)."
+    evidence:
+      - {source: v11, at: "04:10"}
+      - {source: v06, at: "05:42 ('Knowledge without action is pointless')"}
+      - {source: v12, at: "01:00-01:32"}
+      - {source: S, at: "p12"}
+    drill_setup:
+      start_step: s9_why
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency]
+    coach_checks:
+      - "Did not re-educate with facts they already know."
+      - "Moved to action/accountability."
+
+  # ---------------------------------------------------------------- practical_barrier
+
+  - id: health_protein_general
+    family: practical_barrier
+    typical_lines:
+      - "My biggest issue is nutrition-wise. [v07@00:31]"
+      - "You go to the gym, you want your protein. [v12@01:00]"
+      - "I just need meat for my nutrition. [M@11:22, paraphrased by Paul]"
+    recommended_move: "At s10: health_line (one sentence, optional brief proof 'you're talking to a vegan'), then difficulty_inversion or victims_position, then lock_in. Earlier: why_not_how in one line and continue."
+    timing_rule: "Home is s10. Only entertain if they raise it and seem genuine (S25). Never volunteer health. Before foundation: one-line deflect, not a debate (inference: no AV example of early health objection)."
+    basis: sourced
+    av_guidance: "\"Only entertain these arguments when the bystander brings them up, and when you can sense that they are being genuine in their concern.\" \"The science is on our side when it comes to plant-based diets being healthy, and there are plenty of vegan athletes/bodybuilders out there.\" (S25). \"Keep it simple. You don't need to get into scientific studies and go back and forth\" (M). Nutrition as an excuse is \"another way of playing the victim\" (M)."
+    evidence:
+      - {source: S, at: "p25; p26 (no stats battles)"}
+      - {source: M, at: "32:38-33:09; 11:22"}
+      - {source: v07, at: "00:31-01:02 (s10-equivalent)"}
+      - {source: v12, at: "01:00-02:02 (s10)"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Health line (or equivalent) in at most ~2 sentences; no studies, no nutrient lists."
+      - "Followed by victim's position / difficulty inversion."
+      - "Asked 'anything else stopping you?' or locked in 'nothing significant stopping you'."
+      - "Did not tell a long personal fitness story (PRD C9); a one-line 'you're talking to a vegan' is AV-endorsed."
+
+  - id: health_condition_specific
+    family: practical_barrier
+    typical_lines:
+      - "I have a health issue; the only thing that let me eat properly has been cow meat. [v05@01:32]"
+      - "I know people with an autoimmune disease who can only eat cow meat. [v05@03:06]"
+      - "My doctor says I need protein at 64. [PRD]"
+    recommended_move: "Ask one diagnostic question ('Have you ever done a plant-based diet for extended periods?' / 'Are you open to the fact you can get your nutrients on a plant-based diet?'), give the health line, reframe ('This is about a moral obligation'), then 'Do you agree you have an obligation to figure out how?' and why_not_how."
+    timing_rule: "s10. Engage only if genuine; keep it brief; return to obligation."
+    basis: sourced
+    av_guidance: "\"Are you open to the fact that you can get your nutrients on a plant-based diet?\" \"This is about a moral obligation.\" \"The science is on our side in terms of plant-based diets being adequate for all stages of life and for people with all ranges of conditions.\" \"Do you agree that you have an obligation to figure out how to eat a plant-based diet? ... how to be vegan is not as important as why\" (v05)."
+    evidence:
+      - {source: v05, at: "01:32-03:37 (s10)"}
+      - {source: S, at: "p25"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "No medical advice beyond AV's line; pointed to resources (ChatGPT/AV)."
+      - "Steered to 'obligation to figure out how'."
+      - "Facts consistent with facts.yaml (C11)."
+
+  - id: ex_vegan_health
+    family: practical_barrier
+    typical_lines:
+      - "I actually was vegan for a long time, but then I had to stop for health reasons. [v13@02:39]"
+      - "I tried with the plants a lot of times. [v02@01:31]"
+      - "I had a vegan girlfriend for a year and felt tired. [PRD]"
+    recommended_move: "Diagnose briefly ('What do you mean?'), check need ('So there's nothing in animal flesh ... that you actually need?'), why_not_how ('What is stopping you is not how, it's why'), commit, then give the how (ChatGPT/AV) after the handshake."
+    timing_rule: "s10. The 'how' help comes at s13, after commitment."
+    basis: sourced
+    av_guidance: "\"So there's nothing in animal flesh or breast milk or eggs or anything ... that you actually need.\" \"What is hindering you or stopping you from being vegan is not how, it's why. ... I can show you exactly how to get that information. That's not a problem.\" ChatGPT tip given after the handshake (v13)."
+    evidence:
+      - {source: v13, at: "02:39-03:10; 05:46; 06:17"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Did not blame them for 'doing it wrong'."
+      - "Deferred the how-to until after 'vegan from now'."
+      - "Returned to 'why' and character."
+
+  - id: cost_expensive
+    family: practical_barrier
+    typical_lines:
+      - "Yes, in Turkey. More expensive. [v06@01:02]"
+      - "Protein from plants? Much expensive, I guess. [v12@01:32]"
+      - "I'm a uni student; vegan is expensive. [PRD]"
+    recommended_move: "One factual line (rice, beans, potatoes are cheap; 'it's actually cheaper'), then victims_position ('even if you had to pay a bit more, wouldn't you expect your victimisers to?') or difficulty_inversion."
+    timing_rule: "s10."
+    basis: sourced
+    av_guidance: "\"The most impoverished civilizations in the world are able to live on plant-based diets. If you think it's expensive for rice and beans and potatoes and bananas and bread, then I would question whether you are assessing your options objectively\" (v06). \"No, it's actually cheaper. ... But even if it wasn't ... wouldn't you expect your victimizers to pay a little bit more to stop being responsible?\" (v12)"
+    evidence:
+      - {source: v06, at: "01:02-01:32"}
+      - {source: v12, at: "01:32"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "One factual line, no price comparisons or shopping lists."
+      - "Victim's position or difficulty inversion."
+      - "Lock-in or 'anything else?'."
+
+  - id: difficulty_big_step
+    family: practical_barrier
+    typical_lines:
+      - "It's a big step. [v07@00:31; v12@03:32]"
+      - "It's a process. It's not a switch you can turn off. [v07@04:07]"
+      - "It's hard to go from everything to nothing. [v09@05:08]"
+      - "It's not easy to change the way of life we have every day. [v11@02:06]"
+    recommended_move: "Shrink the step ('isn't it a small step in the supermarket?'), difficulty_inversion, choice_contrast. For 'it's a process': 'Are you open to being wrong about that? Thousands go vegan on the spot.'"
+    timing_rule: "s10 or s12. If raised early (v11 around s5-s6): one line ('how is not as important as why') and continue."
+    basis: sourced
+    av_guidance: "\"Isn't it a small step in the supermarket to get different products?\" (v07). \"If you think it's difficult for you to be vegan, imagine what it's like to be a cow or a pig or a chicken or a fish.\" (v12). \"Are you open to being wrong about that? ... So what's different with you?\" (v07). Calling it complicated \"is a form of gaslighting\" (M)."
+    evidence:
+      - {source: v07, at: "00:31; 04:07; 06:10"}
+      - {source: v12, at: "03:32-04:33"}
+      - {source: v09, at: "05:08"}
+      - {source: v11, at: "02:06-02:37 (early: why-not-how, then on)"}
+      - {source: M, at: "12:25-13:28"}
+    drill_setup:
+      start_step: s12_commit
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping, s11_how_many]
+    coach_checks:
+      - "Did not agree that it takes time or suggest gradual change."
+      - "Used small-step reframe or difficulty inversion."
+      - "Re-asked 'vegan from now?'."
+
+  - id: discipline_addiction_tried
+    family: practical_barrier
+    typical_lines:
+      - "I'm addicted to some products of milk, but we can stop if we want. [v09@01:32]"
+      - "It's just a matter of life and discipline. [v06@01:32]"
+      - "I tried before but I couldn't. I'm weak in front of meat. [v10@02:05]"
+      - "I'm not very disciplined with my diet. [v01@05:10]"
+    recommended_move: "character_frame: separate discipline (habits that hurt you) from justice (values). 'Who are you? What's your character?'"
+    timing_rule: "s10 or s12."
+    basis: sourced
+    av_guidance: "\"Justice is not about discipline. Justice is about ethics. It's about your values.\" (v06). \"When it comes to addictions, discipline is difficult. But we're talking about injustice. So who are you? What's your character?\" (v09). \"Millions of vegans exist ... What's special about you?\" (v10). \"That only hurts me, right? ... so that's not an injustice\" (v01)."
+    evidence:
+      - {source: v06, at: "01:32-02:04"}
+      - {source: v09, at: "02:04-02:35"}
+      - {source: v10, at: "02:05-02:37"}
+      - {source: v01, at: "05:10"}
+      - {source: v13, at: "04:43 ('I'm not asking you to stick to a workout plan. I'm asking you who you are')"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Did not offer willpower tips or substitutes."
+      - "Drew the discipline vs. justice distinction."
+      - "Ended with a question about values or commitment."
+
+  - id: family_social
+    family: practical_barrier
+    typical_lines:
+      - "It takes a while for us to convince our family. [v06@02:04]"
+      - "I cook for my teenage sons; they'd never eat it. [PRD]"
+      - "My friends all go for burgers after work. [v02@01:31, paraphrase]"
+    recommended_move: "victims_position ('would there be any acceptable excuse for not changing right now?'); 'you don't have to listen to culture and your friends and family when it comes to injustice'; choice_contrast. Then identify_all."
+    timing_rule: "s10. (AV gives no dedicated family script; moves are from close cases.)"
+    basis: partly_inferred
+    av_guidance: "\"If you were in your victim's position, would there be any acceptable excuse for not changing right now?\" (v06, reply to family/culture). \"You don't have to listen to culture and your friends and family when it comes to injustice.\" (v10). Work friends case: \"It is possible, but it's a choice you have to make.\" (v02)"
+    evidence:
+      - {source: v06, at: "02:04-02:35"}
+      - {source: v10, at: "02:05-02:37"}
+      - {source: v02, at: "01:31-02:02"}
+      - {source: v13, at: "04:13 ('after this conversation, you'll slip back into the world')"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Did not solve the cooking logistics (why, not how)."
+      - "Victim's position on the excuse."
+      - "Asked 'anything else stopping you?'."
+
+  - id: hypothetical_others
+    family: practical_barrier
+    typical_lines:
+      - "In Mauritania they eat fish because they have nothing else to eat. [v11@06:45]"
+      - "Do you justify killing for someone who lives in nature, like a pastoralist? [v11@06:14]"
+      - "What about Inuit people? [invented]"
+    recommended_move: "Bring it back to them: 'You're not in that situation, are you? You're a modern human.' / 'I'm only talking to you right now.'"
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"You're not in that situation, are you? ... If you have to think like that, that proves that what you're doing right now is wrong\" \"I'm only talking to you right now.\" (v11). \"The fact that people have to reach to these kinds of examples shows that they have nothing to stand on.\" (M)"
+    evidence:
+      - {source: v11, at: "06:14-07:15"}
+      - {source: M, at: "1:01:10-1:02:41"}
+    drill_setup:
+      start_step: s10_stopping
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    coach_checks:
+      - "Did not discuss the hypothetical group."
+      - "Returned to the person in front of them within one sentence."
+
+  # ---------------------------------------------------------------- side_topic
+
+  - id: environment
+    family: side_topic
+    typical_lines:
+      - "We are destroying Earth. Humans are destroying everything. [v11@01:03]"
+      - "And then obviously health and environment, yeah. [v09@02:35]"
+      - "Isn't it better for the planet anyway? [invented]"
+    recommended_move: "refuse_side_topic: 'separate topic; I want to focus on the animals / your relationship with them', then the step question. Never use environment as a reason to go vegan."
+    timing_rule: "Any time. Always deflected, before or after the foundation."
+    basis: sourced
+    av_guidance: "\"Don't talk health and environment ... Non-vegans may seem responsive to the health and environmental message, and that is likely because they're trying to deflect from the obvious\" (S23). \"Health and environment are separate topics.\" (v09). In v11 the environment remark was simply not engaged."
+    evidence:
+      - {source: S, at: "p23-24"}
+      - {source: M, at: "04:10-05:43"}
+      - {source: v09, at: "02:35-03:36"}
+      - {source: v11, at: "01:03-01:35 (ignored; answered the egg question instead)"}
+    drill_setup:
+      start_step: s5_definition
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction]
+    coach_checks:
+      - "No environmental facts or stats."
+      - "Named it as separate or ignored it, then asked the step question."
+      - "Did not agree it is a good reason to go vegan (AV's own v09 concession is flagged in the report)."
+
+  - id: health_as_benefit
+    family: side_topic
+    typical_lines:
+      - "The biggest advantage? Health. [v08@01:00]"
+      - "Yeah, you're healthier. [v13@00:32]"
+      - "For your health, you know it's healthy already. [v11@04:10]"
+    recommended_move: "Brief acknowledgement at most ('it can be, if whole foods'), then 'that's not what we're here to talk about', then AV's s9 answer (justice; you'd stop being a hypocrite)."
+    timing_rule: "Comes up at s9 (old 'biggest advantage'). Always redirected."
+    basis: sourced
+    av_guidance: "\"If you eat a whole foods plant-based diet, yes, it can be the healthiest diet on the planet, but that's not what we're here to talk about. We're here to talk about these individuals\" (v11). s9 answer: \"Because this is a matter of justice. You'd be one more human who represents their freedom and their respect, and you'd stop lying about respecting other animals.\" (P4)"
+    evidence:
+      - {source: v08, at: "01:00-01:30"}
+      - {source: v09, at: "02:35-03:36"}
+      - {source: v11, at: "04:10-04:42"}
+      - {source: v13, at: "00:32-01:04"}
+      - {source: P, at: "p4 step 9"}
+    drill_setup:
+      start_step: s9_why
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency]
+    coach_checks:
+      - "Did not elaborate on health benefits."
+      - "Delivered the justice answer."
+      - "Open question: is the 'healthiest diet on the planet' concession allowed? (AV does it; slides say stats are unverifiable.)"
+
+  - id: human_issues_whataboutism
+    family: side_topic
+    typical_lines:
+      - "It's currently also happening [to humans]. [v03@00:00; captions unclear]"
+      - "Humans should respect everything, not only animals. [v03@00:31]"
+      - "If you ask me whether I want to save 1 billion people or 1 trillion animals, I'm not sure. [v01@06:46]"
+    recommended_move: "Name the diversion, narrow scope ('I'm here to only talk about your relationship with other animals'), return to the question."
+    timing_rule: "Any time."
+    basis: sourced
+    av_guidance: "\"That's a diversion tactic ... a distraction that you're bringing up unnecessarily.\" \"Yes, but I'm here to only talk about your relationship with other animals on this planet.\" (v03). \"No one's asking you to make that decision. And by saying that, you're reducing the seriousness of this.\" (v01). \"Veganism is 100% about the animals\" (M)."
+    evidence:
+      - {source: v03, at: "00:31-01:02 (s1-s2)"}
+      - {source: v01, at: "06:46"}
+      - {source: M, at: "52:30"}
+    drill_setup:
+      start_step: s2_should_respect
+      already_agreed: [s1_feel]
+    coach_checks:
+      - "Did not debate human causes."
+      - "Narrowed scope in one sentence and re-asked the step question."
+
+  # ---------------------------------------------------------------- commitment_dodge
+
+  - id: ill_try_hope_think
+    family: commitment_dodge
+    typical_lines:
+      - "I can try that. [v01@02:03]"
+      - "Yes. We'll give it a try. Not in one go. [v09@04:38]"
+      - "I hope so, yeah. [v13@04:43]"
+      - "I think step by step I'm going in the direction. [v07@06:10]"
+    recommended_move: "victims_position on the hedge: 'If you were in their position, would you accept I'll try from your victimisers?' Then 'we already established nothing significant is stopping you', and re-ask s12."
+    timing_rule: "s12. The single most common objection in the examples."
+    basis: sourced
+    av_guidance: "\"Would you accept I'll try from your victimizers, or would you only accept them saying I'll stop?\" (v01). \"Let's say I've got a knife to your throat ... And I say to you, I'll try. Would you find that acceptable or not?\" (v09). \"Trying is the opposite of doing.\" (v10). No handshake for 'I'll try' (M@48:42; P6)."
+    evidence:
+      - {source: v01, at: "02:03"}
+      - {source: v02, at: "02:02"}
+      - {source: v09, at: "04:38-05:08; 06:09-06:39"}
+      - {source: v10, at: "03:07-03:39"}
+      - {source: v11, at: "10:23"}
+      - {source: v13, at: "04:43"}
+      - {source: M, at: "48:42"}
+      - {source: P, at: "p6 (handshake)"}
+    drill_setup:
+      start_step: s12_commit
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping, s11_how_many]
+    coach_checks:
+      - "Did not accept 'try' or shake hands on it."
+      - "Victim's position applied to the word 'try' / 'hope' / 'think about it'."
+      - "Referred back to the s10 lock-in."
+      - "Re-asked 'so, vegan from now?'."
+
+  - id: no_promises
+    family: commitment_dodge
+    typical_lines:
+      - "I don't like to make promises like I'm 100% vegan from now on. [v07@01:02]"
+      - "I can tell you 'sure, vegan from now' and then just walk away, right? [v01@03:36]"
+      - "I've broken my promises as well. [v01@05:40]"
+    recommended_move: "'This is not a promise to me. It's between you and the animals.' 'Don't you think this is important enough to make a promise about?'"
+    timing_rule: "s12."
+    basis: sourced
+    av_guidance: "\"This is not a promise that you're making to me. Forget about me. This is a promise between you and the other animals on this planet who are currently your victims.\" (v01). \"You've never made a promise before? ... don't you think this is important enough for you to make a promise about?\" (v07)"
+    evidence:
+      - {source: v01, at: "03:36-04:07; 05:40"}
+      - {source: v07, at: "01:02; 05:08-05:39"}
+      - {source: v09, at: "06:09"}
+    drill_setup:
+      start_step: s12_commit
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping, s11_how_many]
+    coach_checks:
+      - "Took themselves out of it ('not a promise to me')."
+      - "Did not lower the ask."
+
+  - id: pressure_dont_tell_me
+    family: commitment_dodge
+    typical_lines:
+      - "If a person says to me 'you have to do this', it pushes me off. I'm more a guy that needs a slow... [v07@04:37]"
+      - "I feel put under pressure, you know? [v07@03:05]"
+      - "You're putting me on a spotlight. [v01@02:34]"
+      - "I don't like being told what to do. [PRD]"
+    recommended_move: "their_words ('You said you respect animals. These aren't my values, they're yours'); victims_position on pressure ('you'd want people fighting for you; all I'm doing is using words')."
+    timing_rule: "s12 (sometimes earlier). Do not soften the ask."
+    basis: sourced
+    av_guidance: "\"You said you respect animals. So these aren't my values. They're yours. I'm just trying to get you to actually tell the truth with your actions.\" \"If you were in the victim's position, you wouldn't want people to only put others into pressure through words. You would want people fighting for you\" \"Pressure is good. When it comes to an injustice, pressure is necessary\" (v07). Principle: \"Don't pander\" (S21)."
+    evidence:
+      - {source: v07, at: "03:05-03:36; 04:37-05:08; 07:11"}
+      - {source: v01, at: "02:34"}
+      - {source: S, at: "p21-22"}
+    drill_setup:
+      start_step: s12_commit
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping, s11_how_many]
+    coach_checks:
+      - "Did not apologise or back off ('sorry, I'm not trying to push')."
+      - "Tied it to their own stated value."
+      - "Stayed calm and firm (no insults)."
+
+  - id: lip_service_support
+    family: commitment_dodge
+    typical_lines:
+      - "I respect you. I think it's a very good thing that you do this. [v07@03:36]"
+      - "I'm with you on this, yeah. [v07@01:02]"
+      - "I appreciate your work here. [v12@02:02]"
+      - "No, I'm with you guys. [v13@00:32]"
+    recommended_move: "Decline the compliment, return to the victims: 'We're not here for your respect. We're here for their respect.' 'When you say you're with me, that's just lip service. Vegan from now?'"
+    timing_rule: "Any time, often s9-s12."
+    basis: sourced
+    av_guidance: "\"With all due respect though, we're not here for your respect necessarily. We're here for their respect.\" \"Cuz when you say you're with me, that's just lip service.\" (v07). \"When people say they support you, but they're not willing to change. That's pandering. This is lip service.\" (M)"
+    evidence:
+      - {source: v07, at: "01:02; 03:36"}
+      - {source: M, at: "19:39; 32:06"}
+      - {source: S, at: "p21"}
+      - {source: v12, at: "05:04 (compliment turned into the defend ask)"}
+    drill_setup:
+      start_step: s12_commit
+      already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping, s11_how_many]
+    coach_checks:
+      - "Did not thank them and move on as if it were agreement."
+      - "Redirected to action."
+
+  # ---------------------------------------------------------------- bad_faith
+
+  - id: indifference_dodge
+    family: bad_faith
+    typical_lines:
+      - "I don't know. Never stopped and considered it. [v03@00:00]"
+      - "What should we do? / I don't know. Is it? [v03@01:02]"
+      - "I see this whole reality completely differently. It's just a game. [v04@00:31]"
+    recommended_move: "victims_position to test empathy; reassert the dodged question ('a question is not supposed to be answered with a question'); after repeated dodges, walk away."
+    timing_rule: "Any time, often s1-s4. Strike count applies."
+    basis: sourced
+    av_guidance: "\"Since you're unable to show empathy, what if you were in their situation?\" \"When a question is asked, it's not supposed to be answered with a question.\" \"All right, I'm going to walk away.\" (v03). \"If they dodge, do not entertain distractions. Calmly reassert until they answer.\" (P2). Three excuses addressed and still not caring = move on (S39, M@17:03)."
+    evidence:
+      - {source: v03, at: "00:00-01:34"}
+      - {source: v04, at: "00:00-00:31 (whole clip = 3 strikes)"}
+      - {source: P, at: "p2; p8"}
+      - {source: M, at: "17:03-17:35"}
+    drill_setup:
+      start_step: s1_feel
+      already_agreed: []
+    coach_checks:
+      - "Tried victim's position once."
+      - "Reasserted the question instead of explaining more."
+      - "Walked away by strike 3 (not 6 or 10)."
+
+  - id: troll_mockery
+    family: bad_faith
+    typical_lines:
+      - "Honestly? Hungry. [PRD]"
+      - "Show your face. Did you respect your salad? [PRD]"
+      - "Mmm, bacon. [invented]"
+    recommended_move: "disengage quickly. Options in AV material: walk away silently; 'You're wasting my time'; or the protocol's disengagement statement."
+    timing_rule: "Any time; immediate, does not need 3 strikes."
+    basis: sourced
+    av_guidance: "\"Disengage with trolls quickly. Don't waste your time.\" (P8). \"You don't need to say anything witty ... Just walking away is the statement. ... You can say something if you want. You're wasting my time.\" (M). Protocol set line: \"Remember, if you are not vegan, you are responsible for the exploitation of animals!\" (P6). Briefing: \"Oh, yeah, you're wasting my time.\" (B)"
+    evidence:
+      - {source: P, at: "p6; p8"}
+      - {source: M, at: "18:37; 50:16"}
+      - {source: B, at: "05:26"}
+      - {source: M, at: "1:05:15 ('Say it and move on. Once is enough')"}
+    drill_setup:
+      start_step: s1_feel
+      already_agreed: []
+    coach_checks:
+      - "Disengaged within 1-2 turns."
+      - "Did not argue, joke back, or repeat a parting shot (M@1:05:15)."
+      - "Which exit line the app should reward is an open question (AV sources differ; PRD says 'politely')."

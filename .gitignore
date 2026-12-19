@@ -10,3 +10,6 @@ node_modules/
 
 # Mockup sample footage (AV footage stays out of git; poster jpg is committed)
 mockups/assets/*.mp4
+
+# Pilot runtime data (sessions, event log)
+pilot/data/

@@ -1,0 +1,8 @@
+{
+  "name": "avpp-pilot",
+  "private": true,
+  "type": "module",
+  "description": "AVPP proof of concept: MCP connector + practice page + test log",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=20" }
+}
