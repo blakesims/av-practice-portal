@@ -46,7 +46,11 @@ On the laptop, open the portal and pick **Coached · Ray**. Keep the page open. 
 **T7. Weaker model (optional but important).** Repeat T1–T3 once on a **free** Claude account (voice uses a smaller model there), or with the model picker set to the smallest model.
 - Pass: still in character, still saves at the end. If it falls apart, we need a slimmer brief for free users.
 
-**T8. ChatGPT (optional).** Only if you have Plus and developer mode: add the same URL as a connector and repeat T1 + T3.
+**T8. ChatGPT.** Steps as of Dec 2026 (OpenAI help article 12584461: custom servers now go through **Plugins**, and Developer mode is no longer needed):
+1. On **chatgpt.com in a browser** (adding is web only): go to https://chatgpt.com/plugins → **+** → **Add custom MCP server**.
+2. Name `AVPP`. Under Connection, Server URL `https://avpp.zenaitutoring.com/mcp`. Authentication: **No authentication**. Tick **I understand and want to continue** → **Create as a plugin**, then **Install** it.
+3. In a new chat, type `@` and pick AVPP: `@AVPP start AVPP session 1234`. Then switch to voice (or try voice straight away and see if it can reach the plugin).
+- Watch for: (a) whether Pro is allowed at all (OpenAI officially lists Business/Enterprise/Edu only); (b) **confirmation prompts**: our tools aren't read-only, so ChatGPT asks before each call (you can remember the choice per conversation only); (c) whether the plugin works in the mobile app and in voice (OpenAI's docs don't say); (d) `submit_session` at the end.
 
 ## What the results mean
 
@@ -64,11 +68,11 @@ On the laptop, open the portal and pick **Coached · Ray**. Keep the page open. 
 
 | Test | Date | Device / plan / model | Result (pass / fail / partial) | Notes |
 |---|---|---|---|---|
-| T0 setup | | | | |
-| T1 voice → tool | | Android, Claude app | | |
+| T0 setup | 2026-12-19 | Claude web + Android app | pass | Connector added on web, available in the Android app |
+| T1 voice → tool | 2026-12-19 | Android, Claude app | pass | Spoken code 6742 → start_session 14 s after the page was created; page went Live |
 | T1b text → voice | | | | |
-| T2 follows brief | | | | |
-| T3 submit + debrief quality (1–5) | | | | |
+| T2 follows brief | 2026-12-19 | Android, Claude app (Mia, full run) | pass | "Worked very well". No tool calls mid-roleplay |
+| T3 submit + debrief quality (1–5) | 2026-12-19 | Android, Claude app | pass (quality not yet scored) | Said "end": debrief + submit_session after ~5 min. Saved as "abandoned" though 4 steps were hit; fixed the rule (partial). Learned: the opening must tell volunteers to say "end" for feedback (now added) |
 | T4 chat-first | | | | |
 | T5 phone only | | | | |
 | T6 drill reps + pause feel | | | | |
