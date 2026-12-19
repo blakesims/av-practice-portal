@@ -128,6 +128,11 @@ export function loadContent(root = repoRoot()): Content {
       home_step: o.drill_setup?.start_step, home_agreed: o.drill_setup?.already_agreed ?? [], moments: [],
     });
   }
+  const moves = new Map<string, string>(Object.entries(objSrc.moves ?? {}).map(([k, v]) => [k, String(v)]));
+  if (!moves.size) errors.push("objections: no `moves:` list (the move vocabulary used in recommended_move)");
+  for (const o of objections.values())
+    for (const w of o.recommended_move.match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [])
+      if (!moves.has(w) && !stepIds.has(w) && !objections.has(w)) errors.push(`objections: '${o.id}' recommended_move names move '${w}', which isn't in the moves: list`);
   const objDate = String(objSrc.meta?.protocol_date ?? "");
   if (objDate && protocolDate && objDate !== protocolDate) warnings.push(`objections: written for the protocol of ${objDate}, but the flowchart source is ${protocolDate}; review step references (run scripts/update-av-content.sh, or see its prompt file)`);
 
@@ -275,6 +280,6 @@ export function loadContent(root = repoRoot()): Content {
   const reels: Reel[] = (readYaml(C("footage.yaml"))?.reels ?? []).map((r: any) => ({ ...r, path: path.join(root, "media", "web", r.file) }));
 
   if (errors.length) throw Object.assign(new ContentError(errors), { warnings });
-  return { root, flowchart, objections, moments, principles, facts: factsDoc as Content["facts"],
+  return { root, flowchart, objections, moves, moments, principles, facts: factsDoc as Content["facts"],
     characters, drills, modes, brief, reels, mix, warnings, loaded_at: new Date().toISOString() };
 }

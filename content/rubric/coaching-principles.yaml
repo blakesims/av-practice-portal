@@ -60,7 +60,7 @@ principles:
 
   - id: C6
     name: Give facts they can't know, not the punchline
-    brief: "Don't give away the punchline, but do give facts they can't know (what a hatchery does, pointing at the screen). Inform, then let them conclude."
+    brief: "Don't give away the punchline, but do give facts they can't know (what a hatchery does, pointing at the screen). One fact, not a tour, then straight back to the step's question; no quizzing them on how."
     description: "Briefly explaining something the person couldn't know is fine and often strong. Let them draw the conclusion."
     bad: "They kill the male chicks. Do you know why?"
     good: "Those chicks come from a hatchery. What do you think happens to the boys?"

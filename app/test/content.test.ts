@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { loadContent, normalise } from "../src/content/load.ts";
-import { buildBrief, fill, validateConfig, normaliseConfig, withSection, type SessionConfig } from "../src/brief.ts";
+import { buildBrief, fill, validateConfig, normaliseConfig, withSection, repMoves, type SessionConfig } from "../src/brief.ts";
 import { normCode } from "../src/sessions.ts";
 
 const c = loadContent();
@@ -105,6 +105,11 @@ test("practise a section: starts warmed up at the first step, sections are cappe
   assert.ok(validateConfig(c, withSection(c, { mode: "seam", character: "01-mia-receptive" }, 1, 13)), "whole flowchart is not a section");
   assert.ok(validateConfig(c, withSection(c, { mode: "seam", character: "01-mia-receptive" }, 12, 10)), "backwards range");
   assert.ok(validateConfig(c, { mode: "seam", character: "01-mia-receptive" }), "needs a first step");
+});
+
+test("log_rep's moves include every move AV's catalogue recommends", () => {
+  const moves = new Set(repMoves(c));
+  for (const m of ["victims_position", "choice_contrast", "difficulty_inversion", "trade_places", "character_frame", "defer_to_step", "inform_then_step", "other"]) assert.ok(moves.has(m), m);
 });
 
 test("invalid configs are rejected", () => {

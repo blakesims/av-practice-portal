@@ -52,7 +52,8 @@ Extra notes from the person who started this run (may be empty):
      timestamp minus 2 s, current step numbers by meaning, objection ids, principles, strength).
    - Update `objections.yaml`: new typical lines and evidence for existing objections; a new entry (with
      `label` and every field) when AV teaches a move for an objection the catalogue doesn't have; and
-     `recommended_move` / `av_guidance` where AV's advice has changed. Keep citations.
+     `recommended_move` / `av_guidance` where AV's advice has changed. Keep citations. A new move name used in
+     `recommended_move` must also be added to the file's `moves:` list (content:check fails otherwise).
 5. **Check our coaching layer against AV's new advice.** Read `content/rubric/coaching-principles.yaml`,
    the characters and the hand-written drills. Where AV's new material contradicts them, fix clear factual
    or wording mismatches, but **do not silently change a principle's meaning or a character's design**:

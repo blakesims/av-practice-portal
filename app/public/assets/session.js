@@ -60,7 +60,8 @@ const watch = (w, label = "Watch how it's done") => w ? `<a class="watch" href="
 function renderFlow() {
   if (!FLOW) return;
   const r = S?.results;
-  const hint = r ? "coloured by your debrief" : S?.drill ? `you're at step ${S.drill.start_step}` : S?.section ? `section: steps ${S.section.from} to ${S.section.to}` : S?.status === "live" ? "tap to tick" : "";
+  const hasSteps = r && ["steps_hit", "steps_partial", "steps_missed"].some((k) => (r[k] || []).length);
+  const hint = hasSteps ? "coloured by your debrief" : S?.drill ? `you're at step ${S.drill.start_step}` : S?.section ? `section: steps ${S.section.from} to ${S.section.to}` : S?.status === "live" ? "tap to tick" : "";
   $("railhint").textContent = hint; $("flowhint").textContent = hint || `${FLOW.steps.length} steps`;
   $("flowtitle").textContent = "Flowchart · " + FLOW.title.replace(/^Flowchart /i, "");
   $("tickhint").textContent = r ? "Green: covered. Amber: asked but not landed. Dashed: missed, with where it could have fitted. Tap a step for details."
@@ -106,6 +107,7 @@ function waitingHTML() {
     <div class="callout">This page changes to <b>Live</b> as soon as your AI starts the session. Voice too slow to pick it up? Type the line instead, then switch to voice.
       No AVPP connector yet? <a href="/#setup">Set it up (2 minutes)</a>, or <a href="#" id="copybrief">copy the brief</a> into any AI chat.</div>
     <div><span class="label">Voice commands</span>${cmds()}</div>
+    <div class="mut small">Tip: when your AI asks permission to use AVPP, choose <b>Always allow</b>, so it doesn't interrupt the practice to ask again.</div>
   </div>`;
 }
 function liveHTML() {
@@ -145,11 +147,12 @@ function mixHTML() {
   const m = S.mix, reps = S.reps || [];
   const done = S.status === "done";
   const boxes = reps.map((r) => `<span class="rep ${esc(r.verdict)}" title="${esc(r.label || "")}">${r.rep}</span>`).join("") + (done ? "" : `<span class="rep now">${reps.length + 1}</span>`);
-  return `<h3>Objection mix <span class="r">${m.count} objections, random order</span></h3><div class="pad stack">
+  const doneN = new Set(reps.map((r) => r.objection).filter(Boolean)).size;
+  return `<h3>Objection mix <span class="r">${doneN} of ${m.count} done</span></h3><div class="pad stack">
     ${S.timed_out ? timedOutHTML() : ""}
     ${done ? "" : `<div class="scene" style="font-size:15px">${esc(m.character)} has an answer for everything. Your AI sets the moment before each objection (which step you're at), then ${esc(m.character)} says it. Say <b>redo</b> to try it again, or “redo the protein one” for an earlier one.</div>`}
     <div><span class="label">Reps</span><div class="reps">${boxes}<span class="mut small" style="margin-left:6px">${reps.length} logged</span></div></div>
-    ${reps.length ? `<div class="replog">${reps.map((r) => `<div><b>Rep ${r.rep} · ${esc(r.label || "objection")} · ${esc(r.verdict)}</b> · ${esc(r.move.replaceAll("_", " "))}${r.note ? `<br>${esc(r.note)}` : ""}</div>`).join("")}</div>` : `<div class="mut small">Reps appear here as your AI logs them.</div>`}
+    ${reps.length ? `<div class="replog">${reps.map((r) => `<div><b>${esc(r.label || "Objection")}${r.redo ? ` · redo${r.prev && r.prev !== r.verdict ? ` (${esc(r.prev)} → ${esc(r.verdict)})` : ""}` : ""} · ${esc(r.verdict)}</b> · ${esc(r.move.replaceAll("_", " "))}${r.note ? `<br>${esc(r.note)}` : ""}</div>`).join("")}</div>` : `<div class="mut small">Reps appear here as your AI logs them.</div>`}
     ${done && m.order ? `<details><summary class="mut small">This session's objections, in order</summary><ol class="small">${m.order.map((o) => `<li>${esc(o.label)} <span class="mut">(${esc(o.kind.toLowerCase())})</span>${o.watch ? ` · <a href="${esc(o.watch.url)}" target="_blank" rel="noopener">watch</a>` : ""}</li>`).join("")}</ol></details>` : ""}
     ${done ? "" : `<div class="cmds">${["redo", "redo the … one", "skip", "pause", "end"].map((c) => `<span class="cmd"><b>›</b> ${c}</span>`).join("")}</div>`}
   </div>`;

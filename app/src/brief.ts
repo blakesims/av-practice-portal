@@ -145,10 +145,15 @@ function drillSheet(c: Content, d: Drill, timing: "early" | "late", t: DrillTimi
     `- What good looks like (do not tell the volunteer in advance; use it for verdicts): ${t.good_move}`,
     t.mistakes ? `- Mistakes: ${t.mistakes}` : "",
     obj && d.auto ? `- AV's kind of objection: ${KIND_LABELS[d.kind]}. Score the move, not the wording.` : "",
-    `- Moves for log_rep: victims_position, one_line_then_step, why_not_how, refuse_side_topic, health_line, test_open_mind, identify_all, lock_in, reassert, their_words, disengage, answered_at_length, debated, conceded, other.`,
+    movesLine(c),
     moment ? `- Real example (mention it in the summary; the link is on their practice page): ${moment.title}, ${moment.start}: ${moment.what_happens}` : "",
   ].filter(Boolean).join("\n");
 }
+
+/** The moves the AI may log: AV's moves (from the catalogue) plus our outcome labels. */
+export const OUTCOME_MOVES = ["answered_at_length", "debated", "conceded", "other"];
+export const repMoves = (c: Content) => [...c.moves.keys(), ...OUTCOME_MOVES];
+const movesLine = (c: Content) => `- Moves for log_rep: ${repMoves(c).join(", ")}.`;
 
 /** Practise a section: where the character stands at the start of each rep, and what's due in the section. */
 function sectionSheet(c: Content, ch: Character, from: string, to: string): string {
@@ -181,7 +186,7 @@ function mixSheet(c: Content, order: string[]): string {
     `- Scene (say this, then wait): "${m.character.name}, thirties, has stopped at the screens and has an answer for everything. I'll set the moment before each rep; you respond."`,
     `- Each rep is set at the step shown, with every step before it already agreed. The lines are real quotes from AV's videos: say them naturally in Sam's voice, and vary them on redos.`,
     `- The good move is for your verdicts; don't tell the volunteer in advance. Score the move for the kind of objection and the timing, not the wording.`,
-    `- Moves for log_rep: victims_position, one_line_then_step, why_not_how, refuse_side_topic, health_line, test_open_mind, identify_all, lock_in, reassert, their_words, disengage, answered_at_length, debated, conceded, other.`,
+    movesLine(c),
     ...entries,
   ].join("\n");
 }
@@ -297,7 +302,7 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
   const [sa, sb] = section ? [stepN(c, section.from)!, stepN(c, section.to)!] : [0, 0];
   parts.push(flowchartText(c, order ? true : section ? (s: Step) => s.n < sa || s.n > sb : false));
   parts.push(principlesText(c));
-  const facts = factsText(c, order ? "" : sheet); // objection mix: only the always-on facts, to keep the brief short
+  const facts = factsText(c, order ? "" : sheet); // objection mix: only the always-on facts (lookup fetches the rest)
   if (facts) parts.push(facts);
   if (kind === "none") parts.push(objectionsGuide(c));
   if (kind !== "none") parts.push(fill(c.brief.debrief, { step_count: c.flowchart.steps.length }));

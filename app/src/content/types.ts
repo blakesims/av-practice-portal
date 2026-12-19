@@ -83,6 +83,8 @@ export interface Content {
   flowchart: Flowchart;
   objections: Map<string, Objection>;
   moments: Map<string, Moment>;
+  /** AV's moves (from the objection catalogue), id → what it is. */
+  moves: Map<string, string>;
   principles: Principle[];
   facts: { review_status: string; facts: Fact[]; dont_say: { claim: string; why: string; instead: string; keywords?: string[] }[] };
   characters: Map<string, Character>;

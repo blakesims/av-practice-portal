@@ -76,7 +76,11 @@ function sessionView(c: Content, s: Session) {
       order: s.results ? (cfg.order ?? []).map((id) => ({ id, label: c.objections.get(id)?.label ?? id, kind: KIND_LABELS[c.objections.get(id)?.kind ?? "moral_excuse"], watch: momentView(c, c.objections.get(id)?.moments[0]) })) : undefined,
     } : undefined,
     section: mode?.section ? { from: c.flowchart.steps.find((x) => x.id === cfg.from)?.n, to: c.flowchart.steps.find((x) => x.id === cfg.to)?.n } : undefined,
-    reps: sessions.reps(s).map((r) => ({ ...r, label: r.objection ? c.objections.get(r.objection)?.label ?? r.objection : null })),
+    // A rep is a redo when an earlier rep in this session was the same objection; prev = that earlier verdict.
+    reps: sessions.reps(s).map((r, i, all) => {
+      const before = r.objection ? all.slice(0, i).filter((x) => x.objection === r.objection) : [];
+      return { ...r, label: r.objection ? c.objections.get(r.objection)?.label ?? r.objection : null, redo: before.length > 0, prev: before.at(-1)?.verdict ?? null };
+    }),
     timeline: events.forSession(s.id).filter((e) => e.type === "tool_call").map((e) => ({ t: e.t, tool: e.tool })),
   };
   if (r) {

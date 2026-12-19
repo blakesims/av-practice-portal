@@ -3,7 +3,8 @@
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { Content } from "./content/types.ts";
-import { buildBrief, describeConfig, normaliseConfig, validateConfig, withSection, type SessionConfig } from "./brief.ts";
+import { buildBrief, describeConfig, normaliseConfig, repMoves, validateConfig, withSection, type SessionConfig } from "./brief.ts";
+import { lookup } from "./lookup.ts";
 import { normCode, type Events, type Results, type Sessions } from "./sessions.ts";
 import { KIND_LABELS } from "./content/load.ts";
 
@@ -11,8 +12,6 @@ import { KIND_LABELS } from "./content/load.ts";
 export const INSTRUCTIONS = `AVPP: voice roleplay practice for Anonymous for the Voiceless outreach. When the user wants to practise, call start_session (pass the 4-digit code from their practice page). Then PLAY THE CHARACTER in the brief: every ordinary user line is dialogue to that character, never a question to you as an assistant. No tool calls during the roleplay (drills and sections: log_rep only). When they say end / end session / finish, give a short spoken debrief, then call end_session.`;
 
 export const OUTCOMES = ["vegan_from_now", "partial", "walked_away_good", "walked_away_late", "should_have_walked", "abandoned"] as const;
-export const REP_MOVES = ["victims_position", "one_line_then_step", "why_not_how", "refuse_side_topic", "health_line", "test_open_mind",
-  "identify_all", "lock_in", "reassert", "their_words", "disengage", "answered_at_length", "debated", "conceded", "other"] as const;
 
 export interface McpDeps {
   content: () => Content;
@@ -100,16 +99,18 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
       objection: z.string().max(60).optional().describe("Objection id from the brief (objection mix: required)"),
       section: z.string().max(20).optional().describe("Seam mode: the steps practised in this rep, e.g. \"10-12\""),
       // A free string (not an enum) so a model or a client with a cached older tool list can't make a rep fail.
-      move: z.string().max(40).describe(`The move the volunteer used, one of: ${REP_MOVES.join(", ")}`),
+      move: z.string().max(40).describe(`The move the volunteer used, one of: ${repMoves(c).join(", ")}`),
       verdict: z.enum(["good", "ok", "missed"]), note: z.string().max(300).default(""),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   }, async ({ code, rep, objection, section, move, verdict, note }) => {
     const s = sessions.byCode(normCode(code) ?? "");
     if (!s) { track("log_rep", null, { bad_code: String(code).slice(0, 40) }); return text("Unknown session code.", true); }
+    const earlier = sessions.reps(s);
+    const redo = !!objection && earlier.some((r) => r.objection === objection);
     sessions.addRep(s, { rep, objection: objection ?? null, section: section ?? null, move, verdict, note: note || null });
-    track("log_rep", s.id, { rep, objection, section, move, verdict });
-    return text(`Logged rep ${rep}. Continue with the next rep (or the redo they asked for).`);
+    track("log_rep", s.id, { rep, objection, section, move, verdict, redo });
+    return text(nextAfterRep(c, s.config, [...earlier.map((r) => r.objection), objection ?? null], rep, redo));
   });
 
   // ------------------------------------------------------------------ end_session
@@ -119,21 +120,21 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
     description: "Ends and closes the session on the server, and saves the debrief results. Call it once when the volunteer says end / end session / close the session / finish / debrief, after your short spoken debrief. Saying goodbye does NOT close the session: only this tool does. If they stop without wanting feedback, call it with outcome \"abandoned\" and nothing else. Structured results only, never the transcript.",
     inputSchema: {
       code: z.string(),
-      outcome: z.enum(OUTCOMES),
-      steps_hit: z.array(stepN).optional(),
-      steps_partial: z.array(z.object({ step: stepN, note: z.string().max(300).optional() })).optional(),
-      steps_missed: z.array(z.object({ step: stepN, could_have_fitted: z.string().max(300).optional() })).optional(),
-      flags: z.array(z.object({ principle: z.string().max(10), example: z.string().max(300).optional() })).max(8).optional(),
-      objections: z.array(z.object({ id: z.string().max(60), move: z.string().max(60).optional(), verdict: z.string().max(20).optional() })).max(12).optional(),
-      fact_errors: z.array(z.object({ claim: z.string().max(300), correction: z.string().max(300) })).max(8).optional(),
+      outcome: z.enum(OUTCOMES).describe("partial: they said end partway through; abandoned: no real practice happened"),
+      steps_hit: z.array(stepN).optional().describe("Flowchart step numbers fully covered"),
+      steps_partial: z.array(z.object({ step: stepN, note: z.string().max(300).optional() })).optional().describe("Steps asked but not landed, or half done"),
+      steps_missed: z.array(z.object({ step: stepN, could_have_fitted: z.string().max(300).optional() })).optional().describe("Steps not covered, with the moment each would have fitted (quoted or paraphrased)"),
+      flags: z.array(z.object({ principle: z.string().max(10), example: z.string().max(300).optional() })).max(8).optional().describe("Up to 5: principle id (e.g. C5) and what they said"),
+      objections: z.array(z.object({ id: z.string().max(60), move: z.string().max(60).optional(), verdict: z.string().max(20).optional() })).max(20).optional().describe("Objections the character raised (ids from the brief): the move used, verdict good/ok/missed"),
+      fact_errors: z.array(z.object({ claim: z.string().max(300), correction: z.string().max(300) })).max(8).optional().describe("Factual errors the volunteer made, corrected from the facts list"),
       redos: z.array(z.object({ step: stepN.optional(), principle: z.string().max(10).optional(), note: z.string().max(300).optional() })).max(10).optional()
         .describe("Each time the volunteer retried a line (back one / redo / rewind): what changed"),
-      risk_moments: z.array(z.object({ note: z.string().max(300), turn: z.number().int().optional() })).max(6).optional(),
-      best_moment: z.string().max(300).optional(),
-      one_change: z.string().max(300).optional(),
-      summary: z.string().max(800).optional(),
-      recommended_next: z.string().max(200).optional(),
-      turn_count: z.number().int().min(0).max(1000).optional(),
+      risk_moments: z.array(z.object({ note: z.string().max(300), turn: z.number().int().optional() })).max(6).optional().describe("Emotional or threatening moments, or where walking away was right"),
+      best_moment: z.string().max(300).optional().describe("One sentence"),
+      one_change: z.string().max(300).optional().describe("One sentence: the single most useful change"),
+      summary: z.string().max(800).optional().describe("Two or three sentences"),
+      recommended_next: z.string().max(200).optional().describe("One short suggestion: a character, a section of steps, or a drill"),
+      turn_count: z.number().int().min(0).max(1000).optional().describe("Roughly how many volunteer turns"),
       avg_volunteer_turn_words: z.number().min(0).max(1000).optional(),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -168,6 +169,17 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
     ].join("\n"));
   });
 
+  // ------------------------------------------------------------------ lookup (read-only)
+  server.registerTool("lookup", {
+    title: "Look up AV's guidance",
+    description: "Search AV's own material (how AV handles each objection, timestamped moments in AV's videos, the coaching principles, the vetted facts, the flowchart) for a question the volunteer asks about technique, e.g. \"when do I tell vegetarians about dairy?\". Use it when the volunteer pauses to ask, or outside a session. Never during the roleplay itself.",
+    inputSchema: { query: z.string().min(2).max(200).describe("Key words, in AV's terms where you can, e.g. \"vegetarian dairy\", \"natural food chain\", \"troll walk away\"") },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ query }) => {
+    track("lookup", null, { query: query.slice(0, 120) });
+    return text(lookup(c, query));
+  });
+
   // ------------------------------------------------------------------ get_flowchart (read-only)
   server.registerTool("get_flowchart", {
     title: "Get AV's flowchart",
@@ -190,3 +202,29 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
 }
 
 export { describeConfig };
+
+/** What log_rep tells the AI to say next, so it never loses its place after a redo or a pause, and doesn't repeat the verdict. */
+export function nextAfterRep(c: Content, cfg: SessionConfig, logged: (string | null)[], rep: number, redo: boolean): string {
+  const mode = c.modes.get(cfg.mode);
+  const dont = "Don't repeat the verdict.";
+  if (mode?.needs === "mix") {
+    const order = cfg.order ?? c.mix.objections;
+    const pos = Math.max(-1, ...logged.map((id) => (id ? order.indexOf(id) : -1)));
+    const cur = logged.at(-1) ? order.indexOf(logged.at(-1)!) + 1 : 0;
+    const head = `Logged${cur ? ` (objection ${cur} of ${order.length}${redo ? ", a redo" : ""})` : ""}. ${dont}`;
+    const next = order[pos + 1] ? c.objections.get(order[pos + 1]) : undefined;
+    if (!next) return `${head} That was the last objection: give the short summary, then the debrief and end_session.`;
+    const st = c.flowchart.steps.find((x) => x.id === next.home_step);
+    const where = !st || st.n === 1 ? "You're at the very start, step 1." : `You're at step ${st.n}; ${c.mix.character.name} has agreed with everything up to step ${st.n - 1}.`;
+    return `${head} Unless the volunteer asks for a redo, say only: "Objection ${pos + 2} of ${order.length}. ${where}" Then, as ${c.mix.character.name}, raise ${next.label} [${next.id}] (e.g. "${next.typical_lines[0] ?? ""}") in your own words.`;
+  }
+  if (mode?.section) {
+    const a = c.flowchart.steps.find((x) => x.id === cfg.from)?.n;
+    return `Logged run ${rep}. ${dont} Say only "Run ${rep + 1}, from step ${a}." and reset the character to the start of the section (or move the section if they asked).`;
+  }
+  const d = cfg.drill ? c.drills.get(cfg.drill) : undefined;
+  if (d) return rep >= d.reps
+    ? `Logged rep ${rep} of ${d.reps}: that was the last one. ${dont} Give the short summary, then the debrief and end_session.`
+    : `Logged rep ${rep} of ${d.reps}. ${dont} Say only "Rep ${rep + 1}." and give the next variation.`;
+  return `Logged rep ${rep}. ${dont} Carry on.`;
+}

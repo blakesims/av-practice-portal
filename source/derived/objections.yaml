@@ -33,26 +33,8 @@
 #   s13_opportunities  Hold a screen, card, chapter, interview.
 #   "Foundation" in this file = s2 + s3 + s4 agreed (Blake's working definition).
 #
-# MOVES (vocabulary used in recommended_move)
-#   victims_position     Reflect the excuse back with them as the victim. "Do you feel this would be an acceptable
-#                        excuse to justify exploiting you?" (P4). Variants seen in the videos:
-#   trade_places         "Would you trade places with a cow for one day?" (v07, v09, v10, v11)
-#   difficulty_inversion "If you think it's difficult for you ... imagine how difficult it is for the victims." (v02, v07, v10, v12...)
-#   choice_contrast      "You have a choice. Do they have any choice? ... They're at your mercy." (v05, v09, v10, v11, v12, v13)
-#   one_line_then_step   One or two sentences of correction or fact, then the current or next flowchart question.
-#   defer_to_step        Say it will be covered shortly and carry on (seen once: v06@00:00).
-#   refuse_side_topic    Name it as a separate topic / not what we're here for; return to their relationship with animals.
-#   why_not_how          Decline the "how"; point to Google/ChatGPT/AV, ideally after the commitment.
-#   health_line          "The science is on our side when it comes to plant-based diets being healthy, and there are
-#                        plenty of vegan athletes/bodybuilders out there." (S25, M@32:38)
-#   character_frame      "This is not about discipline ... I'm asking you who you are." (v13, v09, v06)
-#   their_words          "These aren't my values. They're yours." Bring them back to what they agreed (P5 step 2, v07).
-#   identify_all         "Do you feel there is anything else stopping you?" (P4)
-#   test_open_mind       "If (objection) was not an issue for you, would you live vegan?" (P4)
-#   lock_in              "So there's nothing significant actually stopping you?" then reuse at s12 (v01, v05, v09, v10, v13)
-#   reassert             Ask the dodged question again. "If they dodge, do not entertain distractions. Calmly reassert
-#                        until they answer." (P2)
-#   disengage            Three strikes / trolls: walk away (S39-40, M@17:03, M@50:16, B@05:26).
+# MOVES: the vocabulary used in recommended_move is the `moves:` list below (data, so the app's log_rep
+# and the brief use the same names; content:check fails if recommended_move names a move that isn't listed).
 
 meta:
   sources_root: source/
@@ -66,6 +48,26 @@ meta:
     side_topic: "Distractions (environment, health as a benefit, human issues, hypothetical other people). Refuse and redirect, any step."
     commitment_dodge: "Hedging at s11-s12 (try, hope, think, promise, pressure, praise). Victim's position on the hedge itself."
     bad_faith: "Indifference, dodging, mockery. Count strikes; disengage."
+
+
+moves:
+  victims_position: "Reflect the excuse back with them as the victim. \"Do you feel this would be an acceptable excuse to justify exploiting you?\" (P4)"
+  trade_places: "\"Would you trade places with a cow for one day?\" (v07, v09, v10, v11)"
+  difficulty_inversion: "\"If you think it's difficult for you ... imagine how difficult it is for the victims.\" (v02, v07, v10, v12)"
+  choice_contrast: "\"You have a choice. Do they have any choice? ... They're at your mercy.\" (v05, v09, v10, v11, v12, v13)"
+  one_line_then_step: "One or two sentences of correction or fact, then the current or next flowchart question."
+  inform_then_step: "One fact they can't know (C6, from the facts list, or point at the screen), then straight back to the step's question."
+  defer_to_step: "Say it will be covered shortly and carry on (seen once: v06@00:00)."
+  refuse_side_topic: "Name it as a separate topic / not what we're here for; return to their relationship with animals."
+  why_not_how: "Decline the \"how\"; point to Google/ChatGPT/AV, ideally after the commitment."
+  health_line: "\"The science is on our side when it comes to plant-based diets being healthy, and there are plenty of vegan athletes/bodybuilders out there.\" (S25, M@32:38)"
+  character_frame: "\"This is not about discipline ... I'm asking you who you are.\" (v13, v09, v06)"
+  their_words: "\"These aren't my values. They're yours.\" Bring them back to what they agreed (P5 step 2, v07)."
+  identify_all: "\"Do you feel there is anything else stopping you?\" (P4)"
+  test_open_mind: "\"If (objection) was not an issue for you, would you live vegan?\" (P4)"
+  lock_in: "\"So there's nothing significant actually stopping you?\" then reuse at s12 (v01, v05, v09, v10, v13)"
+  reassert: "Ask the dodged question again. \"If they dodge, do not entertain distractions. Calmly reassert until they answer.\" (P2)"
+  disengage: "Three strikes / trolls: walk away (S39-40, M@17:03, M@50:16, B@05:26)."
 
 objections:
 

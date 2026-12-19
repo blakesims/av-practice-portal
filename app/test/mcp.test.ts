@@ -46,8 +46,8 @@ after(async () => {
 test("tools are listed with the right read-only hints", async () => {
   const { tools } = await client.listTools();
   const names = tools.map((t) => t.name).sort();
-  assert.deepEqual(names, ["end_session", "get_flowchart", "list_options", "log_rep", "start_session"]);
-  for (const t of tools) assert.equal(!!t.annotations?.readOnlyHint, ["list_options", "get_flowchart"].includes(t.name), t.name);
+  assert.deepEqual(names, ["end_session", "get_flowchart", "list_options", "log_rep", "lookup", "start_session"]);
+  for (const t of tools) assert.equal(!!t.annotations?.readOnlyHint, ["list_options", "get_flowchart", "lookup"].includes(t.name), t.name);
   const end = tools.find((t) => t.name === "end_session")!;
   assert.match(end.description!, /end session/);
   assert.match(end.description!, /goodbye does NOT close/);
@@ -129,6 +129,31 @@ test("a page session can be restarted from its stored config (Practise again)", 
   const v = await (await api(`/api/sessions/${code}`)).json();
   const again = await (await api("/api/sessions", { method: "POST", body: JSON.stringify(v.config) })).json();
   assert.match(again.code ?? "", /^\d{4}$/, JSON.stringify(again));
+});
+
+test("objection mix: log_rep says what comes next, keeps its place through redos, and never says rep numbers", async () => {
+  const { code } = await (await api("/api/sessions", { method: "POST", body: JSON.stringify({ mode: "objection-mix" }) })).json();
+  await call("start_session", { code });
+  const order: string[] = (await (await api(`/api/sessions/${code}`)).json()).config.order;
+  const n = order.length;
+  let r = await call("log_rep", { code, rep: 1, objection: order[0], move: "victims_position", verdict: "ok" });
+  assert.match(r.text, new RegExp(`Objection 2 of ${n}\\.`));
+  assert.match(r.text, new RegExp(`\\[${order[1]}\\]`));
+  assert.match(r.text, /Don't repeat the verdict/);
+  r = await call("log_rep", { code, rep: 2, objection: order[0], move: "choice_contrast", verdict: "good" });
+  assert.match(r.text, /a redo/);
+  assert.match(r.text, new RegExp(`Objection 2 of ${n}\\.`), "after a redo, the next one is still objection 2");
+  r = await call("log_rep", { code, rep: 3, objection: order[1], move: "victims_position", verdict: "good" });
+  assert.match(r.text, new RegExp(`Objection 3 of ${n}\\..*\\[${order[2]}\\]`));
+  const view = await (await api(`/api/sessions/${code}`)).json();
+  assert.equal(view.reps[1].redo, true);
+  assert.equal(view.reps[1].prev, "ok");
+});
+
+test("lookup answers technique questions from AV's material", async () => {
+  const r = await call("lookup", { query: "when do I tell vegetarians about dairy?" });
+  assert.equal(r.isError, false);
+  assert.match(r.text.split("\n")[1], /I'm already vegetarian/);
 });
 
 test("a wrong code is an error that tells the model what to do", async () => {
