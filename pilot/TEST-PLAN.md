@@ -29,7 +29,7 @@ On the laptop, open the portal and pick **Coached · Ray**. Keep the page open. 
 - Also try: "pause", "what step am I on?", "back one", "back in".
 
 **T3. Saving works at the end.** Say "end".
-- Pass: a short spoken debrief (under about a minute), then `/log` shows `submit_session`, and the page turns to **Debrief ready** with the flowchart coloured green (hit) and dashed (missed).
+- Pass: a short spoken debrief (under about a minute), then `/log` shows `end_session` (named `submit_session` before 19 Dec), and the page turns to **Debrief ready** with the flowchart coloured green (hit) and dashed (missed).
 - Also judge the debrief: did it name the steps you really hit or missed? Was the feedback specific and fair? (Rough score 1–5.)
 
 **T4. Chat-first linking.** Without the page: say "I want to practise AV outreach with AVPP. Full run with Mia." Claude should create a session and read or show you a `/s/1234` link.
@@ -50,7 +50,9 @@ On the laptop, open the portal and pick **Coached · Ray**. Keep the page open. 
 1. On **chatgpt.com in a browser** (adding is web only): go to https://chatgpt.com/plugins → **+** → **Add custom MCP server**.
 2. Name `AVPP`. Under Connection, Server URL `https://avpp.zenaitutoring.com/mcp`. Authentication: **No authentication**. Tick **I understand and want to continue** → **Create as a plugin**, then **Install** it.
 3. In a new chat, type `@` and pick AVPP: `@AVPP start AVPP session 1234`. Then switch to voice (or try voice straight away and see if it can reach the plugin).
-- Watch for: (a) whether Pro is allowed at all (OpenAI officially lists Business/Enterprise/Edu only); (b) **confirmation prompts**: our tools aren't read-only, so ChatGPT asks before each call (you can remember the choice per conversation only); (c) whether the plugin works in the mobile app and in voice (OpenAI's docs don't say); (d) `submit_session` at the end.
+- Watch for: (a) whether Pro is allowed at all (OpenAI officially lists Business/Enterprise/Edu only); (b) **confirmation prompts**: our tools aren't read-only, so ChatGPT asks before each call (you can remember the choice per conversation only); (c) whether the plugin works in the mobile app and in voice (OpenAI's docs don't say); (d) `end_session` at the end.
+
+**T9. Re-test after the fixes (both apps).** Run the roleplay acceptance tests from PRD §10 M1: opener answered in character; a question like "do you think animals deserve rights?" answered in character; pause / back in / question afterwards still in character; "end session" gives a debrief and `end_session` shows in `/log`; "I'm done, no feedback" gives `end_session` with abandoned.
 
 ## What the results mean
 
@@ -59,7 +61,7 @@ On the laptop, open the portal and pick **Coached · Ray**. Keep the page open. 
 | T1 or T1b passes, and T2 + T3 pass | **Go.** The core loop works. Build M1 (content) and M2 (progress) on this design. |
 | Only T1b passes | Go, but the setup flow is "type to start, then voice". Design the page and instructions around that. |
 | T2 fails (character breaks, tool calls mid-roleplay, long monologues) | Shorten and reorder the brief, retest. If it still fails on the voice model, recommend paid plans or text mode. |
-| T3 fails (no `submit_session`) | Make saving optional: the page offers "paste the debrief here", and progress never depends on the tool call. |
+| T3 fails (no `end_session`) | Make saving optional: the page offers "paste the debrief here", and progress never depends on the tool call. |
 | T4 beats T1 | Chat-first (as in the PRD). Otherwise page-first (the page sets up, the AI starts it). |
 | T5 fails | Design for two screens (laptop page + phone voice), or Android split-screen. Don't promise phone-only. |
 | T6 pause is annoying | Drop live reps; show reps only at the end. |
@@ -77,7 +79,7 @@ On the laptop, open the portal and pick **Coached · Ray**. Keep the page open. 
 | T5 phone only | | | | |
 | T6 drill reps + pause feel | | | | |
 | T7 weaker model | | | | |
-| T8 ChatGPT | | | | |
+| T8 ChatGPT | 2026-12-19 | ChatGPT app, Pro (via Plugins flow) | pass, 2 failures fixed | Voice reached the tool after one on-screen approval; spoken code 1966 linked. **Fail 1:** answered the opener as ChatGPT ("I don't feel things…") → added roleplay-state blocks at the top and bottom of the brief with a worked first reply. **Fail 2:** "end the session" just said bye; no end tool existed → renamed `submit_session` to `end_session` with the stop phrases in its description and the brief. Re-test both. |
 
 ## Running it
 

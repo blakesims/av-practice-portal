@@ -1,79 +1,75 @@
 # AV Practice Portal (AVPP): agent handover
 
-A free, open-source voice practice partner for Anonymous for the Voiceless (AV) street outreach. A volunteer connects our MCP server to their own Claude or ChatGPT. The AI then plays a member of the public at a Cube of Truth while the volunteer runs AV's flowchart, and coaches them afterwards. The full spec is [`docs/prd.md`](docs/prd.md) (PRD v0.1, 19 Dec 2026). Read it first.
+A free, open-source voice practice partner for Anonymous for the Voiceless (AV) street outreach. A volunteer sets up a session on the AVPP practice page, then says a 4-digit code to their own Claude or ChatGPT, which is connected to our MCP server. The AI plays a member of the public at a Cube of Truth while the volunteer runs AV's flowchart, and coaches them afterwards. Meanwhile the practice page shows AV's cube footage, the flowchart and, at the end, the debrief.
 
-## Status and the one rule
+**The spec is [`docs/prd.md`](docs/prd.md) (v0.2, 19 Dec 2026). Read it all, especially "What changed in v0.2", §2, §3.6, §4.1, §6 and §10.**
 
-**Source material is collected and structured. A pilot (proof of concept) is running; the real product is not built yet.**
+## Status
 
-**Pilot:** [`pilot/`](pilot/), live at https://avpp.zenaitutoring.com (connector: `/mcp`, test log: `/log`). It's a deliberately minimal Node server: 3 MCP tools (`start_session`, `log_rep`, `submit_session`), 4 scenarios, a page-first session code, a practice page that polls for state, and an event log. Its only job is to prove or disprove the load-bearing assumptions in [`pilot/TEST-PLAN.md`](pilot/TEST-PLAN.md). **Read the filled-in results table there before designing anything.** Pilot code is throwaway; carry the lessons forward, not necessarily the code.
+- **M0 (prove the hard part) is done.** The pilot in [`pilot/`](pilot/) passed in the Claude Android app and the ChatGPT app, by voice. Results and remaining tests: [`pilot/TEST-PLAN.md`](pilot/TEST-PLAN.md). Lessons: PRD §3.6.
+- **Next: build M1** (PRD §10) as a new TypeScript app in `app/`. Use the pilot as a reference that works, not as code to extend.
+- **Design check:** build the practice page from [`mockups/practice-page-v1.html`](mockups/practice-page-v1.html) and the pilot's [`pilot/public/session.html`](pilot/public/session.html). **Show Blake the practice page running, before polishing it.** He wants to review how it looks while talking to the AI. Server and content work don't need to wait for that.
 
-**Do not start building (PRD milestones M0+) until Blake has reviewed and approved a mockup of the practice page.** Mockups are in [`mockups/`](mockups/). Iterate on those first. Current version: [`mockups/practice-page-v1.html`](mockups/practice-page-v1.html) (open it in a browser; the controls at the top switch layout A/B/C and state waiting / live / debrief / objection drill).
+## How to build (for the coding agent)
 
-## Changes since PRD v0.1 (from Blake, 19 Dec 2026)
+1. Read `docs/prd.md`, this file, `pilot/TEST-PLAN.md`, and skim `pilot/server.mjs` (brief builder, roleplay state blocks, tool descriptions, stateless transport).
+2. Plan M1 in small phases and commit after each. Suggested order:
+   1. App skeleton: TypeScript, Express, MCP SDK 1.32.x, SQLite, content loader with JSON Schema validation, CI test script.
+   2. `content/` built from `source/`: flowchart (`flowcharts.yaml`), rubric (C1–C13 with the v0.2 C2 and AV language rules), modes, 8 starter characters (PRD §3.1, §5.2), objections (`source/derived/objections.yaml`), drills, video moments (`source/derived/video-moments.yaml`), facts (marked "needs organiser review").
+   3. MCP tools and the brief builder (PRD §6.2–6.4). Keep the pilot's roleplay-state blocks, opening line and end phrases word for word unless tests show a better version.
+   4. Practice page, home page, feedback (PRD §6.5, §6.7). Then the design check with Blake.
+   5. Tests: unit tests, an MCP smoke test, and the **roleplay acceptance tests** (PRD §10 M1), written as a manual checklist for Blake to run by voice in both apps.
+3. **Run it on zen next to the pilot.** Take a new port: `ports status`, then `ports add <port> "AVPP app" --category web_services --container avpp-app`. Run it as a systemd **user** service like `~/.config/systemd/user/avpp-pilot.service`. For a public test URL, add a second hostname to the existing tunnel config `~/.cloudflared/config-avpp.yml` (e.g. `avpp-next.zenaitutoring.com` → the new port), run `cloudflared tunnel route dns avpp avpp-next.zenaitutoring.com`, then `systemctl --user restart cloudflared-avpp`. Once Blake has tested and approved it, point `avpp.zenaitutoring.com` at the new app and stop the pilot.
+4. Commit finished work on `main` with clear messages. Push to `origin` (public GitHub: `blakesims/av-practice-portal`). Never commit `media/`, `pilot/data/`, `app/data/` or anything with secrets.
 
-These override the PRD where they conflict.
+## Running things on zen
 
-1. **Name.** The product is the **AV Practice Portal (AVPP)**. The PRD's "web companion" is the portal.
-2. **Practice flow.** The volunteer tells Claude/ChatGPT they want to use the connector. The AI helps them set it up, then gives them a **link to their AVPP practice page**. They practise with two tabs open:
-   - **Tab 1, AVPP practice page:** optionally shows the flowchart, optionally plays the **real Cube of Truth footage** (as it would be playing on the screens at a cube, for realism), and possibly session info.
-   - **Tab 2, their AI chat** (voice or text), connected to our MCP server, where the roleplay actually happens.
-   The volunteer starts the session whenever they want.
-3. **Cube footage is a first-class feature.** AV's official footage is listed in [`source/footage/manifest.json`](source/footage/manifest.json). The main English reel and the non-graphic supercut are downloaded on zen in `media/footage/` (gitignored). Before serving, transcode to a web size (for example `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset slow -an -movflags +faststart out.mp4`; the screens are silent, so drop audio unless AV says otherwise). Alternative with zero bandwidth: embed the public Drive file (`https://drive.google.com/file/d/<id>/preview`). Weigh this against hosting cost (PRD §12: under ~US$10/month). Offer the "No Blood" cut as a gentler option, but don't call it non-graphic: it still shows injured animals. Call it "less graphic".
-4. **Meditations** are optional extra links only ([`source/resources.md`](source/resources.md)), not part of the core product.
-5. **Objection drills are their own section.** Volunteers pick one objection (health included) and drill it over and over until they find a response that works for them. The point is not fixed wording. It's choosing the right *move* for the objection and the moment: for example, put them in the victim's position, or park it ("we'll come back to that") until the foundation is built (respect, and exploiting isn't respecting). Blake's working hypothesis is that timing decides it: park an objection raised before the foundation, address it once the foundation is built. The research in [`docs/objection-handling-research.md`](docs/objection-handling-research.md) (35-objection catalogue in [`source/derived/objections.yaml`](source/derived/objections.yaml)) tested that against AV's own material. **Finding: the move depends on the kind of objection, not the step.** Moral excuses get the victim's position at any step (the protocol puts it at step 4, inside the foundation). Practical barriers (health, cost, family) raised early get one line ("why, not how") and are drawn out properly at step 10. Health and environment are side topics at every step. The PRD's C2 ("always park until the foundation") conflicts with this; the pilot already uses the AV-based rule. The report also flags that AV gives no support for C4 or C13, and that the polite-looper character clashes with AV's "3 objections then move on". Raise these with Blake and Paul; don't resolve them silently. Drills should let the same objection be set early or late. Open design choice (in the mockup): show each rep live on the practice page (needs one quick tool call per rep, so a short pause between reps in voice) or only at the end.
-6. **Hosting:** Blake's server `zen` (repo at `~/repos/personal/av-practice-portal`), not a separate VPS for now. Use the `ports` CLI (`ports status`, then `ports add`) before taking a port.
+| What | Where / how |
+|---|---|
+| Repo | `~/repos/personal/av-practice-portal` |
+| Pilot service | `systemctl --user status avpp-pilot` (port 6120, registered with `ports`) |
+| Public tunnel | `systemctl --user status cloudflared-avpp`, config `~/.cloudflared/config-avpp.yml`, hostname `avpp.zenaitutoring.com` |
+| Pilot data | `pilot/data/` (sessions, `events.jsonl` tool-call log, `feedback.jsonl` mode 0600) |
+| Pilot evidence | https://avpp.zenaitutoring.com/log |
+| Cube footage | originals `media/footage/` (gitignored); web transcode `media/web/main-english-720.mp4` (178 MB, 720p, silent). Make more with `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset medium -an -movflags +faststart out.mp4`. Fetch more reels: `python3 scripts/fetch_sources.py --only footage --footage all` |
+| Refresh sources | `python3 scripts/fetch_sources.py [--only site\|videos\|channel\|footage] [--video <youtube-id>]` (YouTube works from zen, not from Blake's Mac) |
 
-## The seam: risks to settle before building
-
-The product spans three things we only partly control: **the AI app** (Claude or ChatGPT, often in voice), **our MCP server**, and **the AVPP page** in a browser. Each risk below sits where two of them meet. M0 should test the first four directly.
-
-1. **Does voice mode call our tools at all?** Everything depends on it, and the platforms change often. Fallback that keeps the product working: **load in text, practise in voice.** The volunteer types "start AVPP", the brief loads through a normal text tool call, then they tap voice in the same chat. The brief is already in context, so voice needs no tool calls until the end.
-2. **Linking the chat to the right page (identity).** The MCP endpoint is authless, so the server only knows who's who if the model passes the right code. Practice codes spoken in voice can be misheard ("green otter 4821"). **Recommended flip: make the page the control centre.** The volunteer picks mode, character or drill on the page (easy to do by tapping). The page shows a short spoken start code ("Say: start AVPP session 4729"). The model calls `start_session(code)` and gets exactly what the page set up. Choosing options by voice is the error-prone part; a 4-digit number is easy to say and to hear. This also links page and chat with no account.
-3. **The page can't follow the conversation live.** No tool calls during roleplay means the page only hears from the server at start and at end. So during a session the page is a reference card plus footage, not a live tracker. That's fine, but say so on the page (the mockup does). Live tracking would need a tool call every turn: slow in voice, and models forget. Middle ground: one call per rep, in drills only (a natural pause).
-4. **`submit_session` may never happen.** People close the app, voice models skip end-of-session tool calls, and the results JSON is a lot to produce in voice. Keep the schema small (outcome, steps hit/missed, top 3 flags, next practice), give the page a timeout state ("no debrief received; ask your AI to submit, or paste its debrief here"), and never make progress depend on it.
-5. **Weaker models in voice.** Claude free voice runs on a small model, and ChatGPT's realtime voice model is different from its text model. Expect worse character consistency, brief-following and self-grading. Keep the brief short and ordered (PRD §6.3), test on the weakest model first, and consider a "lite" brief.
-6. **Self-grading is unverified.** The volunteer's own model scores the volunteer, from a speech-to-text transcript, and we store what it says. It's fine for low-stakes progress, but don't present it as authoritative. The eval set (example transcripts) tells us how good it is.
-7. **Phone-only volunteers.** Many will have only a phone. If they switch to the browser for the page, the voice app may pause. Test iOS and Android in M0. Options: laptop page + phone voice (most robust), or Safari picture-in-picture for the muted footage over the voice app. Don't design assuming two screens.
-8. **Plan limits.** A 20-minute voice session on a free plan may hit usage caps. The free Claude plan allows one custom connector. ChatGPT needs a paid plan plus developer mode. Claude is the realistic primary platform.
-9. **Platform drift.** Any of this can change without notice. Keep a no-MCP fallback: the brief is plain text, so the page can offer "copy this into any AI chat" (with no progress tracking). That way a broken connector never means a broken product.
-
-The open decision for Blake: **page-first** (the page sets up the session and the AI just starts it, as in point 2) or **chat-first** (everything chosen by voice, as in the PRD). The mockup currently shows chat-first.
-
-## What's in `source/`
+## What's in `source/` and `docs/`
 
 | Path | What | Notes |
 |---|---|---|
-| `source/av-activism101/flowcharts/flowcharts.yaml` | **All three AV flowcharts, structured.** Per step: question, principle, principle text, guidance, follow-ups. Also how-to-use rules, set lines, core principles, control points, language rules, and a version-differences list | Verbatim AV wording. Build `content/flowchart/flowchart.yaml` (PRD §5.1) from this |
-| `source/av-activism101/flowcharts/README.md` | Human-readable version with Mermaid diagrams and a version comparison | |
-| `source/av-activism101/protocol/` | Outreach Protocol PDF (last updated 3 Dec 2026), `.txt` layout extract, `.pages.md` text per page, page PNGs | **Authoritative** flowchart source |
-| `source/av-activism101/slides/` | Masterclass presentation (Feb 2026), same formats, 61 pages | Do's and don'ts, language rules, older flowchart |
+| `source/av-activism101/flowcharts/flowcharts.yaml` | **All three AV flowcharts, structured** (verbatim AV wording): per step the question, principle, guidance and follow-ups; plus how-to-use rules, set lines, core principles, control points, language rules, version differences | Authoritative: Outreach Protocol, last updated 3 Dec 2026 |
+| `source/av-activism101/flowcharts/README.md` | Readable version with Mermaid diagrams | |
+| `source/av-activism101/protocol/`, `slides/` | Protocol PDF and Masterclass slides (Feb 2026) with text extracts and page images | Slides: do's and don'ts, language rules, older flowchart |
 | `source/av-activism101/core-principles/` | 9 principle slides + text | |
-| `source/av-activism101/page-data.json` | Structured data behind the Activism 101 page | Every link, title, video id |
-| `source/videos/` | 17 videos: Masterclass (70 min), Volunteer Briefing, 15 real outreach examples. Each has `transcript.md` (timestamped, chapters, description), `transcript.txt`, raw `captions.en.json3`, `metadata.json` | YouTube captions. `>` marks a speaker change where YouTube detected one. No speaker names |
-| `source/channel-catalog.md` | Titles and links of all 301 videos on AV's YouTube channel | More example conversations if needed |
+| `source/videos/` | 17 videos (Masterclass 70 min, Volunteer Briefing, 15 real examples): timestamped `transcript.md`, raw `captions.en.json3`, `metadata.json` | Auto-captions, no speaker names; `>` marks some speaker changes |
+| `source/derived/objections.yaml` | 35 objections: kind, typical lines, AV move, timing rule, guidance with citations, drill setup, coach checks | From `docs/objection-handling-research.md` |
+| `source/derived/video-moments.yaml` / `.md` | Timestamped moments in the videos (link to the second), tagged by step, objection, principle | For "watch how it's done" links (PRD §5.6) |
 | `source/footage/manifest.json` | Every official footage file (Drive id, group, size, duration) | |
-| `source/resources.md` | Every other link from the page | |
+| `source/channel-catalog.md`, `source/resources.md` | All 301 AV channel videos; every other link (meditations: optional links only) | |
+| `docs/objection-handling-research.md` | How AV handles objections, with evidence | Basis of PRD §4.1 and C2 |
 
-Refresh or extend: `python3 scripts/fetch_sources.py [--only site|videos|channel|footage] [--video <youtube-id>]`. YouTube only works from zen (it's blocked on Blake's Mac).
+## Findings to keep in mind
 
-## Findings the builder must know
+- **Three flowchart versions are in circulation.** Use the Dec 2026 protocol. The example videos and the Masterclass use older orders: use them for tone, objections and real reactions, not for step order.
+- **AV language rules:** the coach and the outreacher role never say "meat-eater", "omnivore", "carnivore", "carnism", "vegan journey", "baby steps", "plant based", or "it" for an animal. Say "you are responsible for this".
+- **Objections:** the move depends on the kind of objection, not the step (PRD §4.1, C2). C4, C13 and the polite looper have no AV source. They're flagged for Paul; don't drop them or change them silently.
+- **Footage:** blurred until the volunteer taps play, muted. The "No Blood" reel is "less graphic", not "non-graphic".
+- **Video 07** ("MMA Athlete…") is dead on AV's page. The re-upload is `v_ibq2BZhl4`.
 
-- **Three versions of the non-vegan flowchart are in circulation.** The protocol PDF (Dec 2026, 13 steps) is authoritative. The PNG (Nov 2026) swaps steps 9 and 10. The Masterclass slides and video (Feb 2026) use an older 10-step order. The PRD §5.1 "observed sequence" also has 9/10 swapped relative to the authoritative version.
-- **The example videos predate the current protocol.** Use them for tone, objections, pacing and real public reactions, not for step order.
-- **AV language rules** (slides, Do's and Don'ts): never say "meat-eater", "omnivore", "carnivore", "carnism", "vegan journey", "baby steps", "plant based", or "it" for an animal. Say "you are responsible for this", not "you are contributing to this". The PRD's sample character YAML uses "Omnivore". That's fine as hidden character data, but the coach and outreacher role must not use these terms, and they belong in the coaching rubric.
-- **AV's own walk-away rule:** after 3 objections with no real listening, move on (control point "Who you say it to"). This should anchor PRD C12 and Walk-away mode.
-- **Health and environment:** AV says not to raise them, and to engage only if the person raises a genuine concern, with a set line (see `language_rules` in `flowcharts.yaml`). This fits the PRD's C9.
-- **Video 07** ("MMA Athlete...") is dead on the AV page's link. The script uses the re-upload `v_ibq2BZhl4` instead.
+## Risks at the seam (AI app ↔ MCP server ↔ practice page)
 
-## Suggested first tasks after mockup approval
+The pilot settled the first four. These stay relevant:
+1. **Voice calls our tools:** proven on Claude Android and ChatGPT. Fallback if a platform changes: type the start line, then switch to voice.
+2. **Linking chat to page:** proven with a spoken 4-digit code (page-first).
+3. **The page can't follow the conversation live:** by design. It shows "live" between `start_session` and `end_session`, plus drill reps via `log_rep`.
+4. **The session must be closed:** use `end_session` with the stop phrases in its description, a timeout state on the page, and progress that never depends on it.
+5. **Models fall back to being an assistant** (seen in ChatGPT): roleplay-state blocks at the top and bottom of the brief, with a worked example. Re-test on every brief change.
+6. **Weaker models in voice** (free Claude plan): not yet tested. Measure the brief size and keep it under about 6k tokens.
+7. **Self-grading is unverified.** Don't present debriefs as authoritative. A future eval set: speaker-label the 15 example transcripts and tag the steps.
+8. **Phone-only volunteers:** test T5 in `pilot/TEST-PLAN.md`. Don't assume two screens.
+9. **Platform drift:** keep a no-MCP fallback ("copy this brief into any AI chat").
 
-1. **Eval set (PRD §12):** speaker-label the 15 example transcripts (outreacher vs. public), tag which flowchart step each outreacher turn hits, and note the objections. That gives real conversations to test the debrief's step detection against.
-2. Build `content/` (PRD §5) from `source/`: flowchart from `flowcharts.yaml`, rubric C1–C13 plus AV's language rules, and characters seeded from the objections heard in the examples.
-3. Then M0 (PRD §10): a minimal MCP `start_session` and a voice test on Claude and ChatGPT.
+## Open questions
 
-## Open questions (also PRD §11)
-
-- Licence for code vs. AV content (needs Paul). Until it's decided there's no LICENSE file.
-- Volunteer-support and cube-safety links: Activism 101 has neither (PRD §8 wants both).
-- Footage: should we host a transcoded copy, or embed from Drive? And does AV want the footage shown on a public site at all, or behind the practice page only?
+See PRD §11. The most urgent: licence (needs Paul); Paul's view on C2/C4/C13 and on showing the footage on the portal; the domain; and volunteer-support and safety links.

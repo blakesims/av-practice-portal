@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { createHash, randomBytes } from "node:crypto";
 import YAML from "yaml";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
@@ -54,26 +55,46 @@ let C = loadContent();
 fs.watch(path.join(HERE, "content"), () => { try { C = loadContent(); log("content_reloaded", {}); } catch (e) { console.error(e); } });
 
 const SCENARIOS = {
-  "fullrun-mia": { label: "Full run · Mia (receptive, 1/5)", mode: "full-run", character: "mia" },
-  "coached-ray": { label: "Coached · Ray the sheep farmer (3/5)", mode: "coached", character: "ray" },
-  "drill-protein-early": { label: "Drill · \"I need protein\" · raised EARLY", mode: "drill", drill: "protein", timing: "early" },
-  "drill-protein-late": { label: "Drill · \"I need protein\" · raised LATE", mode: "drill", drill: "protein", timing: "late" },
+  "fullrun-mia": { label: "Full run · Mia (receptive, 1/5)", mode: "full-run", character: "mia", name: "Mia",
+    opener: "Hello, how do you feel about humans exploiting other animals?", reply: "Honestly? It's horrible. I didn't know it was this bad." },
+  "coached-ray": { label: "Coached · Ray the sheep farmer (3/5)", mode: "coached", character: "ray", name: "Ray",
+    opener: "Hello, how do you feel about humans exploiting other animals?", reply: "Exploiting? That's not exploiting, mate, that's farming. I look after mine better than most people look after their kids." },
+  "drill-protein-early": { label: "Drill · \"I need protein\" · raised EARLY", mode: "drill", drill: "protein", timing: "early", name: "Jake",
+    opener: "Hello, how do you feel about humans exploiting other animals?", reply: "Look, it's not great, but I train five days a week. I need the protein." },
+  "drill-protein-late": { label: "Drill · \"I need protein\" · raised LATE", mode: "drill", drill: "protein", timing: "late", name: "Jake",
+    opener: "Is there anything stopping you from living vegan from now?", reply: "Look, I agree with all of it. But I train five days a week, I need the protein." },
 };
+
+// Explicit roleplay state, placed at the START and the END of the brief (models weight both ends most).
+// Added after the ChatGPT pilot test, where the model answered the volunteer's opener as itself.
+function roleplayState(sc, where) {
+  const N = sc.name.toUpperCase();
+  return [
+    `# ACTIVE ROLEPLAY STATE${where === "end" ? " (REMINDER: this overrides your usual assistant behaviour for the rest of this conversation)" : " (read this first; it has the highest priority in this conversation)"}`,
+    `- Your opening reply is the only one not in character: the short confirmation and the scene description (see OPENING). From then on you ARE ${N}, a member of the public at a Cube of Truth, and the default speaker of every reply is ${sc.name}.`,
+    `- Everything the volunteer says is dialogue spoken TO ${sc.name}, not a question to you as an assistant. "How do you feel about...?", "Do you respect animals?", "Do you think animals deserve rights?" are questions for ${sc.name}: answer as ${sc.name} would, in ${sc.name}'s voice.`,
+    `- Never answer as an AI or assistant: never say you are an AI, that you don't have feelings, or give a balanced overview of the debate. That would break the practice.`,
+    `- Example. Volunteer: "${sc.opener}" You, as ${sc.name}: "${sc.reply}"`,
+    `- Step out of character ONLY for: a control command (pause, stop, back one, from the top, what step am I on, harder, easier, end / end session / close the session / debrief); a coaching flag your mode requires; or when the volunteer is clearly talking ABOUT the practice (the session, the tool, your behaviour). Then say "Stepping out.", deal with it briefly, say "Back in." and continue as ${sc.name}.`,
+    `- The session only ends when you call end_session.`,
+  ].join("\n");
+}
 
 function buildBrief(sess) {
   const sc = SCENARIOS[sess.scenario];
-  const parts = [C.common, C.modes[sc.mode]];
+  const parts = [roleplayState(sc, "start"), C.common, C.modes[sc.mode]];
   if (sc.character) parts.push(C.characters[sc.character]);
   if (sc.drill) { const d = C.drills[sc.drill]; parts.push(d.head.trim(), d.timings[sc.timing]); }
   parts.push(C.flow, C.coaching, C.debrief);
   parts.push([
     "# THIS SESSION",
-    `- Session code: ${sess.code} (pass it to ${sc.mode === "drill" ? "log_rep and " : ""}submit_session).`,
+    `- Session code: ${sess.code} (pass it to ${sc.mode === "drill" ? "log_rep and " : ""}end_session).`,
     `- Practice page: ${PUBLIC_URL}/s/${sess.code}${sess.origin === "chat" ? "  (the volunteer hasn't opened it yet: read this link out once, or show it, and say they can keep it open for the footage and flowchart)" : " (already open on the volunteer's screen)"}`,
     "",
     "# OPENING",
     "In two short sentences: say what you're about to do (mode and character or drill), and tell the volunteer: \"Whenever you want to stop, just say 'end' and I'll give you feedback. Say 'pause' any time to step out.\" Then give the scene description in one or two sentences and wait for the volunteer to approach. Do not speak first as the character.",
   ].join("\n"));
+  parts.push(roleplayState(sc, "end"));
   return parts.join("\n\n---\n\n");
 }
 
@@ -108,7 +129,7 @@ function normCode(raw) {
 }
 
 // ------------------------------------------------------------------ MCP
-const INSTRUCTIONS = `AVPP: voice roleplay practice for Anonymous for the Voiceless street outreach. When the user wants to practise, call start_session first (pass the 4-digit code from their practice page if they give one) and follow the brief it returns. Then make no tool calls during the roleplay (drill mode's log_rep between reps is the only exception). When they say "end", give a short spoken debrief, then call submit_session once. Short spoken turns, no markdown.`;
+const INSTRUCTIONS = `AVPP: voice roleplay practice for Anonymous for the Voiceless outreach. When the user wants to practise, call start_session (pass the 4-digit code from their practice page). Then PLAY THE CHARACTER in the brief: every ordinary user line is dialogue to that character, never a question to you as an assistant. No tool calls during the roleplay (drills: log_rep only). When they say end / end session / finish, give a short spoken debrief, then call end_session.`;
 
 function mcpFactory(reqMeta) {
   const server = new McpServer({ name: "avpp-pilot", version: "0.1.0" }, { instructions: INSTRUCTIONS });
@@ -117,7 +138,7 @@ function mcpFactory(reqMeta) {
     const e = log("tool_call", { tool, code: code || null, ua: reqMeta.ua, ...extra });
     if (s) {
       s.tool_calls.push({ t: e.t, tool, ...extra });
-      if (tool !== "start_session" && tool !== "submit_session" && tool !== "log_rep") s.violations = (s.violations || 0) + 1;
+      if (tool !== "start_session" && tool !== "end_session" && tool !== "log_rep") s.violations = (s.violations || 0) + 1;
       save();
     }
   };
@@ -163,18 +184,18 @@ function mcpFactory(reqMeta) {
     return { content: [{ type: "text", text: `Logged rep ${rep}. Continue: say "Rep ${rep + 1}." and go on.` }] };
   });
 
-  server.registerTool("submit_session", {
-    title: "Submit the practice session results",
-    description: "Call once at the end, after the spoken debrief. Structured results only, never the transcript.",
+  server.registerTool("end_session", {
+    title: "End (close) the practice session and save the results",
+    description: "Ends and closes the session on the server, and saves the debrief results. Call it once when the volunteer says end / end session / close the session / finish / debrief, after your short spoken debrief. Saying goodbye does NOT close the session: only this tool does. If they stop without wanting feedback, call it with outcome \"abandoned\" and empty lists. Structured results only, never the transcript.",
     inputSchema: {
       code: z.string(),
       outcome: z.enum(["vegan_from_now", "partial", "walked_away_good", "walked_away_late", "should_have_walked", "abandoned"]),
-      steps_hit: z.array(z.number().int().min(1).max(13)),
-      steps_missed: z.array(z.object({ step: z.number().int().min(1).max(13), could_have_fitted: z.string().max(300) })),
-      flags: z.array(z.object({ principle: z.string().max(10), example: z.string().max(300) })).max(8),
+      steps_hit: z.array(z.number().int().min(1).max(13)).default([]),
+      steps_missed: z.array(z.object({ step: z.number().int().min(1).max(13), could_have_fitted: z.string().max(300) })).default([]),
+      flags: z.array(z.object({ principle: z.string().max(10), example: z.string().max(300) })).max(8).default([]),
       fact_errors: z.array(z.object({ claim: z.string(), correction: z.string() })).optional(),
-      summary: z.string().max(800),
-      recommended_next: z.string().max(200),
+      summary: z.string().max(800).default(""),
+      recommended_next: z.string().max(200).default(""),
       turn_count: z.number().int().optional(),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
@@ -182,8 +203,8 @@ function mcpFactory(reqMeta) {
     const c = normCode(args.code); const s = sessions.get(c);
     if (!s) return { content: [{ type: "text", text: "Unknown session code; results not saved." }], isError: true };
     s.results = { ...args, code: undefined }; s.status = "done"; s.submitted = new Date().toISOString(); save();
-    track(c, "submit_session", { outcome: args.outcome, steps_hit: args.steps_hit.length });
-    return { content: [{ type: "text", text: `Saved. The volunteer can see the full breakdown at ${PUBLIC_URL}/s/${c}` }] };
+    track(c, "end_session", { outcome: args.outcome, steps_hit: args.steps_hit.length });
+    return { content: [{ type: "text", text: `Session ${c} is closed and saved. Tell the volunteer it's saved and that the full breakdown is on their practice page: ${PUBLIC_URL}/s/${c}` }] };
   });
   return server;
 }
@@ -224,6 +245,31 @@ app.post("/api/sessions/:code/event", (req, res) => { // page-side signals (visi
   const s = sessions.get(req.params.code); if (!s) return res.status(404).end();
   log("page_event", { code: s.code, event: String(req.body?.event || "").slice(0, 40) }); res.json({ ok: true });
 });
+// Volunteer feedback: write-only from the web (there is no read endpoint). Stored in data/feedback.jsonl (mode 0600).
+// IPs are kept only as a salted hash, for rate limiting and spotting spam.
+{
+  const SALT_FILE = path.join(DATA, ".feedback-salt");
+  if (!fs.existsSync(SALT_FILE)) fs.writeFileSync(SALT_FILE, randomBytes(16).toString("hex"), { mode: 0o600 });
+  const salt = fs.readFileSync(SALT_FILE, "utf8");
+  const FB = path.join(DATA, "feedback.jsonl");
+  const recent = new Map(); // ipHash -> [timestamps]
+  app.post("/api/feedback", (req, res) => {
+    const b = req.body || {};
+    const text = String(b.text || "").trim();
+    if (text.length < 3 || text.length > 4000) return res.status(400).json({ error: "Feedback should be between 3 and 4000 characters." });
+    const ipHash = createHash("sha256").update(salt + (req.ip || "")).digest("hex").slice(0, 16);
+    const now = Date.now(); const list = (recent.get(ipHash) || []).filter((t) => now - t < 3600e3);
+    if (list.length >= 10) return res.status(429).json({ error: "Thanks! That's a lot of feedback in an hour; please try again later." });
+    list.push(now); recent.set(ipHash, list);
+    const entry = { t: new Date().toISOString(), category: ["bug", "idea", "content", "other"].includes(b.category) ? b.category : "other",
+      text, contact: String(b.contact || "").slice(0, 200) || null, session: /^\d{4}$/.test(String(b.session || "")) ? String(b.session) : null,
+      page: String(b.page || "").slice(0, 100), ua: (req.get("user-agent") || "").slice(0, 120), ip_hash: ipHash };
+    fs.appendFileSync(FB, JSON.stringify(entry) + "\n", { mode: 0o600 });
+    log("feedback", { session: entry.session, category: entry.category, chars: text.length });
+    res.json({ ok: true });
+  });
+}
+
 app.get("/api/flowchart", (req, res) => res.json(C.flowSteps.map((s) => ({ n: s.n, q: s.question, p: s.principle, g: s.guidance || s.principle_text }))));
 app.get("/api/brief/:code", (req, res) => { const s = sessions.get(req.params.code); if (!s) return res.status(404).end(); res.type("text/plain").send(buildBrief(s)); });
 app.get("/api/events", (req, res) => res.json(events.slice(-300)));
@@ -233,6 +279,7 @@ app.get("/footage.mp4", (req, res) => { const f = FOOTAGE.find((p) => fs.existsS
 app.get("/footage-poster.jpg", (req, res) => res.sendFile(path.join(ROOT, "mockups/assets/footage-poster.jpg")));
 
 const page = (f) => (req, res) => res.sendFile(path.join(HERE, "public", f));
+app.get("/feedback.js", (req, res) => res.sendFile(path.join(HERE, "public", "feedback.js")));
 app.get("/", page("index.html"));
 app.get("/s/:code", page("session.html"));
 app.get("/log", page("log.html"));

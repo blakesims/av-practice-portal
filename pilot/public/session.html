@@ -100,7 +100,7 @@ function render(){
   const tl=[["Page created",fmt(S.created)],["start_session",S.started?`${fmt(S.started)} (${secs(S.created,S.started)} after page)`:"not yet"],
     ["Brief size",S.brief_tokens_est?`~${S.brief_tokens_est} tokens`:"–"],
     ["Tool calls",String((S.tool_calls||[]).length)+((S.violations)?` · ⚠ ${S.violations} unexpected`:"")],
-    ["submit_session",S.submitted?`${fmt(S.submitted)} (${secs(S.started,S.submitted)} session)`:"not yet"]];
+    ["end_session",S.submitted?`${fmt(S.submitted)} (${secs(S.started,S.submitted)} session)`:"not yet"]];
   $("timeline").innerHTML=tl.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
   if(S.reps?.length){ $("p-reps").classList.remove("hidden"); $("repcount").textContent=S.reps.length+" logged";
     $("reps").innerHTML=S.reps.map(r=>`<div class="rep"><span class="v ${r.verdict}">Rep ${r.rep} · ${r.verdict}</span> · ${esc(r.move).replaceAll("_"," ")}<br><span class="muted">${esc(r.note)}</span></div>`).join(""); }
@@ -118,4 +118,5 @@ async function poll(){
 }
 fetch("/api/flowchart").then(r=>r.json()).then(f=>{FLOW=f; poll();});
 </script>
+<script src="/feedback.js"></script>
 </body></html>

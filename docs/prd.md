@@ -1,9 +1,22 @@
-# PRD: Cube Practice — a voice roleplay trainer for AV outreach
+# PRD: AV Practice Portal (AVPP): a voice roleplay trainer for AV outreach
 
-**Status:** Draft v0.1 (handover to coding agents)
+**Status:** v0.2, ready to build (updated after the pilot, 19 December 2026). v0.1 was the handover draft.
 **Owner:** Blake
 **Date:** 19 December 2026
 **Licence:** Free and open source, built for the Anonymous for the Voiceless (AV) volunteer community. Used with permission from AV's founder, Paul.
+
+### What changed in v0.2
+
+- **Name:** AV Practice Portal (AVPP). The "web companion" is the **portal**, and its main screen is the **practice page**.
+- **The pilot passed (§2, §3.6).** The connector worked by voice in the Claude Android app and in the ChatGPT app. The brief was followed, the session was saved at the end, and a spoken 4-digit code linked the chat to the page. Two failures were found and fixed: the model answered as itself instead of the character, and it didn't close the session on "end session". The fixes are now requirements.
+- **Page-first sessions (§6.1, §7).** The volunteer sets up on the practice page and says a 4-digit code to their AI. Chat-first still works.
+- **The practice page (§6.5)** shows AV's cube footage and the flowchart next to the AI tab. Mockup: `mockups/practice-page-v1.html`.
+- **Objection drills are their own section (§4.1, §5.3).** AV's rule is "the move depends on the kind of objection, not the step". That replaces C2's "always park".
+- **Video moments (§5.6):** coaching links to timestamped moments in AV's Masterclass and real outreach examples.
+- **Feedback button (§6.7)** on every page, stored privately on the server.
+- **Tools renamed:** `submit_session` → **`end_session`**. Added `log_rep` for drills (§6.2).
+- **Hosting:** Blake's server `zen` behind a Cloudflare tunnel (§9).
+- **Authoritative flowchart:** AV's Outreach Protocol, last updated 3 Dec 2026, is in `source/` (§5.1).
 
 ---
 
@@ -19,7 +32,9 @@ The flowchart has recently been updated. Volunteers who haven't done outreach in
 
 **A practice partner the volunteer talks to by voice.** The volunteer opens Claude (or ChatGPT) voice mode on their phone, and the AI plays a member of the public at a cube. The volunteer runs the flowchart. Afterwards the AI coaches them: which flowchart steps they covered, which they missed and where those would have fitted, where they rambled, where they took the bait, and where they should have walked away.
 
-Think of it like **musical scales and pieces**. You can run a whole conversation (a piece), or drill one tricky step over and over (scales).
+Think of it like **musical scales and pieces**. You can run a whole conversation (a piece), or drill one tricky step or objection over and over (scales).
+
+**Two tabs.** The roleplay happens in the volunteer's own AI app, connected to our MCP server. Next to it they have the **AVPP practice page** open: it can play AV's real Cube of Truth footage (as on the screens at a cube, for realism), show the flowchart, and show the session and debrief. The practice page is where they set up a session. Their AI is where they talk.
 
 ### 1.3 Where this came from
 
@@ -41,19 +56,17 @@ This project packages all of that into an **MCP server** that any volunteer can 
 
 ---
 
-## 2. Platform reality (verified December 2026)
+## 2. Platform reality (verified by the pilot, 19 December 2026)
 
-Re-verify all of this before launch, because these features change fast.
+Re-verify before launch, because these features change fast. Pilot details and results: `pilot/TEST-PLAN.md`.
 
-| Platform | Custom MCP server | Works inside voice mode? | Notes |
+| Platform | How a volunteer adds it | Tested in the pilot | Notes |
 |---|---|---|---|
-| **Claude** (claude.ai web, iOS, Android) | Yes, "custom connectors" (remote MCP). Free plan: 1 custom connector. | Yes, since the July 2026 voice update ("reaches the tools you've connected mid-conversation"). | **Primary target.** Free-plan voice runs on Haiku, so character consistency will be weaker. Paid plans can use Sonnet/Opus in voice. Earlier there were bug reports of custom connectors not being discovered in voice, so **test our connector in voice on web, iOS and Android early (Milestone 0).** |
-| **ChatGPT** | Yes, but only via Developer mode (Plus/Pro/Business/Enterprise/Edu, enabled on web). | OpenAI says Live voice can use connected apps. Bug reports exist of tools being hidden in voice. | **Secondary target.** Setup friction: a settings toggle plus a security warning. Tools **without** `readOnlyHint: true` are treated as write actions and may trigger confirmation prompts, which would be painful mid-voice. Annotate accordingly. |
-| **Gemini** | Custom MCP apps exist but require being 18+ **and in the US**. | No evidence it works inside Gemini Live. | **Out of scope for v1.** Most AV volunteers aren't in the US. |
+| **Claude** (web, iOS, Android) | claude.ai **on the web** → Settings → Connectors → Add custom connector (URL, no auth). Then it's available in the mobile apps. Free plan: 1 custom connector. | **Pass** on the Android app in voice: spoken code → `start_session` in 14 s; stayed in character; debrief and save on "end". | **Primary target.** Free-plan voice runs on a smaller model; test there too (open question 5). |
+| **ChatGPT** | chatgpt.com **on the web** → Plugins (https://chatgpt.com/plugins) → **+** → **Add custom MCP server** → URL, "No authentication" → accept the risk notice → Create as a plugin → Install. In a chat: type `@` and pick it. No Developer mode needed any more (OpenAI help article 12584461). | **Pass with fixes** on the mobile app (Pro account): voice reached the tool, and the code linked. Failures: (1) it answered the opener as ChatGPT ("I don't feel things…"); (2) "end the session" just said goodbye without closing. Both are now fixed in the brief and tool design (§3.6). | OpenAI's docs officially list Business/Enterprise/Edu, but Pro worked. Tools without `readOnlyHint: true` ask for **on-screen approval** each conversation (seen at `start_session`). Only the first **512 characters** of server `instructions` are used. |
+| **Gemini** | Custom MCP apps exist but require being 18+ **and in the US**. | Not tested. | **Out of scope for v1.** |
 
-Transport: **Streamable HTTP over HTTPS**. Support legacy SSE only if it's cheap (ChatGPT accepts both, and Gemini only accepts Streamable HTTP).
-
----
+Transport: **Streamable HTTP over HTTPS** (stateless JSON responses worked with both). Legacy SSE is not needed.
 
 ## 3. What we learned from the prototype
 
@@ -80,7 +93,7 @@ These came up repeatedly. They should be encoded in the coaching rubric (§6.4) 
 | # | Principle | What it looked like |
 |---|---|---|
 | C1 | **One short question, then stop.** No speech before it. | Volunteer often recapped ("So you feel like you do respect animals mostly...") before asking. Just ask. |
-| C2 | **Park objections until the foundations are laid.** | "Let's come back to that. Should humans respect other animals?" Blake **doesn't** like "good point" because it's insincere; parking lines must be genuine. Rule of thumb: if the foundations (respect + can't respect while exploiting) aren't agreed yet, park it every time. |
+| C2 | **Match the move to the kind of objection.** *(v0.2: replaces "park until the foundations are laid", per AV's own material; see `docs/objection-handling-research.md`.)* | A **moral excuse** (culture, religion, "humane" farming, "it's natural", "I like it") gets the victim's position **now**, even early: AV's protocol puts excuse-handling at step 4, inside the foundation. A **practical barrier** (health, cost, cooking, family) raised early gets one line ("this is about why, not how") and you carry on; it's drawn out properly at step 10. **Side topics** (environment, statistics) aren't argued. AV's shape is one short line, then the next flowchart question. Parking lines must be genuine: Blake **doesn't** like "good point" because it's insincere. |
 | C3 | **Use their words, not yours.** | When the person defined exploit as "using someone in a way that hurts them", apply *their* definition to the hens. Tie every later step back to what they already said ("your words, not mine"). |
 | C4 | **Drop a word that's in the way.** | The looper rejected "respect" as human-only. The fix was to swap in his own words ("something was taken from them, and that's wrong"). The point matters, not the vocabulary. |
 | C5 | **Don't answer for them.** | "I would say that you feel like you are respecting animals, right?" is the volunteer answering. Ask "Do you respect them?" and let them own it. |
@@ -92,6 +105,8 @@ These came up repeatedly. They should be encoded in the coaching rubric (§6.4) 
 | C11 | **Get facts right; sceptics pounce.** | Corrections made during the prototype: dairy cows are usually slaughtered at around **4–6 years**, not 2 (first calving is around 2). On vegan dog food, say "there are complete vegan dog foods, talk to your vet". Evidence is promising but mostly owner surveys, so don't overclaim "plenty of studies". Cats are much harder. Maintain a vetted facts file (§5.4). |
 | C12 | **Know when to walk away.** | Hostile, mocking, bad-faith, or the conversation is looping with no movement after several cycles. Ending politely is a skill, not a failure. |
 | C13 | **For the "painless death" / "you're projecting" objection, move to the overlap of experience.** | See §3.4. |
+
+*v0.2 note:* the objection research found no AV source for C4 or C13 (they came from the prototype), and the polite looper (character 6) clashes with AV's "after 3 objections, move on". These stay in, flagged for Paul to confirm (§11).
 
 ### 3.3 Interaction patterns that worked
 
@@ -124,24 +139,53 @@ This should ship as a **named drill** (§4, Drill mode).
 
 ---
 
+### 3.6 Lessons from the pilot (December 2026)
+
+The pilot (`pilot/`, live at https://avpp.zenaitutoring.com during testing) was a minimal server: 3 tools, 4 scenarios, the practice page and an event log. What it proved, and what it changed:
+
+- **P1. The core loop works by voice** in the Claude and ChatGPT mobile apps: one `start_session` call loads the brief, the roleplay runs with no tool calls, and one call at the end saves it. One tool call during the session is correct.
+- **P2. Spoken 4-digit codes link chat and page reliably** ("one nine six six" → 1966). Accept spoken number words as well as digits.
+- **P3. Models fall back to being an assistant.** ChatGPT answered the opener "How do you feel about humans exploiting other animals?" as itself. A long brief isn't enough. The brief must open **and** close with an explicit **roleplay state** block (§6.3): who's speaking now, that every ordinary line is dialogue to the character, never answer as an AI, a worked example of the first reply, and the only reasons to step out.
+- **P4. "End session" must map to a tool.** Saying goodbye left the session open. There's now an `end_session` tool whose description lists the stop phrases. The brief says the session isn't closed until it's called, and that a quick stop is still an `end_session` (outcome `abandoned`).
+- **P5. Tell volunteers how to finish.** The opening line now includes "Whenever you want to stop, just say 'end' and I'll give you feedback. Say 'pause' any time to step out."
+- **P6. ChatGPT asks for approval** before non-read-only tools (once per conversation, at start). It's acceptable, but the setup guide should warn volunteers.
+- **P7. Brief size ~4.5k tokens** including the roleplay blocks. That's fine for both apps.
+
 ## 4. Practice modes
 
-Each mode is a text file of instructions served by the MCP server. The volunteer picks a mode by voice ("let's do line by line with the farmer").
+Each mode is a text file of instructions served by the MCP server. The volunteer picks a mode **on the practice page** (or by voice: "let's do line by line with the farmer").
 
 | Mode | What happens | When to use |
 |---|---|---|
-| **Full run** | The character plays the whole conversation with no interruptions. The volunteer ends it ("okay, end" / "I'm walking away" / reaches "vegan from now"). Then a full debrief. | Rehearsing the complete piece. |
+| **Full run** | The character plays the whole conversation with no interruptions. The volunteer ends it ("end" / "I'm walking away" / reaches "vegan from now"). Then a full debrief. | Rehearsing the complete piece. |
 | **Coached (line by line)** | After each volunteer turn, if something's worth flagging, the AI gives a **one-line flag** (out of character, clearly marked), then continues in character. Nothing to flag means no flag. | Building concision and question choice. |
 | **Rewind** | Like Coached, but after a flag the AI **replays the character's previous line** so the volunteer can retry. The volunteer can also say "back one", "back two", "from the top" at any time. | Drilling a specific moment until it's clean. |
 | **Role reversal** | The volunteer plays the member of the public (choosing or improvising a character), and the AI plays the outreacher, demonstrating good technique. Optional short commentary at the end on *why* it asked what it asked. | Learning by watching. Especially for hard characters. |
-| **Drill (scales)** | Starts at a **specific flowchart step** with a character in a specific state, e.g. "already agreed to respect, now says 'but I'm one person'". The volunteer answers. The AI varies the objection and repeats 5–10 reps, then gives a short summary. | Weak-step practice. Recommended automatically from progress data. |
-| **Walk-away** | A character who is unreachable in a specific way (mocking, aggressive, bad-faith, endless loop). The volunteer is scored on **how early and how gracefully** they disengage, not on persuasion. | Safety and energy management. |
-| **Free chat / coach** | Out of character. The volunteer asks about the flowchart, an objection, a fact. The AI answers from the served flowchart and facts. | Study, meta questions. |
+| **Drill (scales)** | Starts at a **specific flowchart step** with a character in a specific state. 5–10 reps with rotating variations, a one-line verdict per rep, then a summary. Objection drills (§4.1) are the main use. | Weak-step and objection practice. Recommended automatically from progress data. |
+| **Walk-away** | A character who is unreachable in a specific way (mocking, aggressive, bad-faith, endless loop). The volunteer is scored on **how early and how gracefully** they disengage, not on persuasion. AV's rule: after about 3 objections with no real listening, move on; disengage with trolls quickly. | Safety and energy management. |
+| **Free chat / coach** | Out of character. The volunteer asks about the flowchart, an objection, a fact. The AI answers from the served flowchart, facts, objection guide and video moments. | Study, meta questions. |
 
-**Global voice commands** (every mode should honour these; list them in the server instructions):
-`pause` / `stop` (step out), `back in` / `resume`, `back one` / `redo`, `from the top`, `next character`, `harder` / `easier`, `end` / `debrief`, `what step am I on?`.
+**Global voice commands** (every mode honours these; they're listed in the brief and the server instructions):
+`pause` / `stop` (step out), `back in` / `resume`, `back one` / `redo`, `from the top`, `next character`, `harder` / `easier`, `what step am I on?`, and **`end` / `end session` / `close the session` / `finish` / `debrief`**, which always means debrief + `end_session`.
 
----
+### 4.1 Objection drills (a section of its own)
+
+Volunteers pick one objection, health included, and drill it over and over until they find a response that works for them. **It's not about fixed wording. It's about choosing the right move for this kind of objection at this moment**, in AV's terms:
+
+| Kind of objection | Examples | AV's move |
+|---|---|---|
+| Moral excuse | culture/tradition, religion/dominion, "humane"/local farm, "it's natural", "I like the taste", "one bad day" | Victim's position, at any step: "Would that be an acceptable excuse to justify exploiting you?" Then back to the step's question. |
+| Practical barrier | health/protein, cost, cooking, family, "I'll cut down" | Early: one line ("this is about why, not how") and on to the next flowchart question. At step 10: draw them all out ("anything else stopping you?"), test open-mindedness ("if X wasn't an issue, would you live vegan?"), give at most one factual line (AV's health line), then the victim's position. |
+| Side topic | environment, statistics, plants feel pain (often) | Don't argue it. One line at most, then back to the victims. |
+| Hedge at the close | "I'll try", "I hope so", "maybe" (seen in 7 of the 15 examples) | Victim's position applied to the hedge: would you accept "I'll try" from someone doing this to you? |
+| Bad faith / trolling | mocking, looping, "show your face" | Walk away by the third strike. AV's disengagement line. |
+
+- **The same objection can be set "early" or "late"** (before or after respect and "exploiting isn't respect" are agreed), because the best move changes. The drill tells the volunteer what's already been agreed and which step they're at.
+- **The coach scores the move, not the wording:** was the right kind of move chosen? Was it concise (C1)? Did they return to the flowchart? Did they use the victim's position where it was due? Did they avoid HOW and statistics?
+- **"Find what works for you":** after the drill, the summary names which of the volunteer's own phrasings scored best, so they can keep them. Progress tracks results per objection.
+- **Show a real example:** each drill links to the best matching video moment (§5.6) where Paul or another activist handles that objection.
+- Source: `docs/objection-handling-research.md` and the 35-objection catalogue `source/derived/objections.yaml`. Every objection there has typical lines, a move, a timing rule, AV guidance with citations, a drill setup and coach checks. Those become `content/drills/` and `content/objections/`.
+- **Live rep tracking** (open decision, see the mockup): `log_rep` after each rep shows reps live on the practice page but adds a short pause per rep. The pilot keeps it on; measure how it feels.
 
 ## 5. Content model
 
@@ -167,6 +211,10 @@ content/
     painless-death-overlap.yaml
     one-person-drop-in-ocean.yaml
     ...
+  objections/
+    objections.yaml          # from source/derived/objections.yaml (kind, move, timing rule, coach checks)
+  moments/
+    video-moments.yaml       # from source/derived/video-moments.yaml (timestamped links, §5.6)
   rubric/
     coaching-principles.yaml  # C1–C13 from §3.2, extensible
     debrief-template.md
@@ -177,37 +225,23 @@ content/
 
 ### 5.1 Flowchart (`flowchart.yaml`)
 
-**The authoritative source is AV's current flowchart material, which the coding agents have.** The list below is what was *observed* in the prototype. Use it only to sanity-check the schema, and replace it with AV's wording and ordering.
+**The authoritative source is AV's Outreach Protocol (last updated 3 Dec 2026). It's transcribed verbatim in `source/av-activism101/flowcharts/flowcharts.yaml`**, with each step's principle, guidance and follow-ups, plus AV's how-to-use rules, set lines, core principles, control points and language rules. Build `content/flowchart/flowchart.yaml` from it. Don't use v0.1's "observed sequence", which had steps 9 and 10 swapped.
 
-Observed sequence:
-1. **Approach:** "How do you feel about humans exploiting other animals?"
-2. "Do you agree that humans should respect other animals?"
-3. "Do you respect other animals?"
-4. "Is it possible to respect them if you exploit them?"
-5. "What's your understanding of veganism?" (definition: *a justice movement bound by the ethical principle that humans should live without exploiting other animals*; diet is the effect, not the definition)
-6. "Do you agree that other animals don't exist for you?"
-7. "Do you agree that humans should actively defend other animals?"
-8. **Victim perspective:** "If you were in their position, how quickly would you want this injustice to end?" (used as a lever at multiple points)
-9. "Is there anything stopping you from living vegan from now?"
-10. "Do you know why you should live vegan from now?"
-11. "From now, how many more animals should be exploited because of you? Zero or more than zero?"
-12. "So, vegan from now?"
-13. **Close:** resources, card, community.
+Current non-vegan steps: 1 how do you feel about humans exploiting other animals · 2 should humans respect other animals · 3 do you respect other animals · 4 is it possible to respect them if you exploit them · 5 what's your understanding of veganism · 6 other animals don't exist for you · 7 should humans actively defend other animals · 8 victims' position, when would you need this injustice to stop · 9 do you know why you should live vegan from now · 10 anything stopping you from living vegan from now · 11 how many more animals should be exploited because of you · 12 so, vegan from now · 13 opportunities. The vegan flowchart (4 steps) and interview flowchart (4 questions) are in the same file. Older versions differ (the Feb 2026 Masterclass uses 10 steps); see the file's `versions` notes.
 
-Schema per step:
+Schema per step (add the coaching fields to AV's text):
 
 ```yaml
 - id: respect_possible_while_exploiting
   order: 4
   question: "Is it possible to respect them if you exploit them?"
-  purpose: "Surface the contradiction between their stated value and their behaviour."
+  principle: "Contradiction Acknowledgment"          # AV's name
+  purpose: "Expose the hypocrisy in claiming to respect animals while being responsible for their exploitation."   # AV's text
+  guidance: "Address excuses by placing them in the victims' position..."   # AV's full-version column
   done_when: "Person agrees, in their own words, that exploiting and respecting are incompatible (or concedes it about the specific case)."
   common_objections: [free_range, humane_slaughter, food_chain, personal_choice, definition_of_exploit]
-  parking_lines:
-    - "Let's come back to that."
-    - "I want to get to that. First, ..."
   levers: [victim_perspective, use_their_definition]
-  notes: "If they dispute the word 'exploit', ask them to define it and use their definition."
+  moments: [v10-cows-deserve-disrespect]              # ids from video-moments.yaml
 ```
 
 ### 5.2 Characters (`characters/*.yaml`)
@@ -257,18 +291,30 @@ coach_notes: "Tests C4 (drop contested words) and C13. Reward short questions."
 ### 5.3 Drills (`drills/*.yaml`)
 
 ```yaml
-id: painless-death-overlap
-title: "The painless death / projection objection"
-start_step: victim_perspective
-setup: "Person has agreed animals feel pain, but says a painless death does no harm and 'respect' is a human concept."
-target_principles: [C4, C13, C1]
+id: protein
+title: "\"I need meat for protein\""
+objection: health_protein              # id in objections.yaml
+kind: practical_barrier                # moral_excuse | practical_barrier | side_topic | hedge | bad_faith
+character: "Jake, late twenties, gym bag, protein shaker. Friendly, a bit cocky, genuinely believes it."
+timings:
+  early:
+    start_step: 1
+    already_agreed: []
+    good_move: "One line ('how matters less than why'), then step 2. Victim's position if it turns into a moral excuse."
+  late:
+    start_step: 10
+    already_agreed: [respect_should, respect_possible_while_exploiting, not_for_you, victim_urgency]
+    good_move: "Open-mindedness test → at most AV's health line → victim's position → step 11/12."
 variations:
-  - "They don't know what's coming."
-  - "A cow can't feel disrespected."
-  - "You're projecting."
-reps: 6
-model_answer_outline: "Drop 'respect' → 'does she want to live?' → sleeping person analogy → 'does she have a life that can be taken?'"
+  - "I train five days a week, I need the protein."
+  - "My PT says vegans can't build muscle."
+  - "I tried vegan for a month and felt weak."
+reps: 5
+target_principles: [C1, C2, C9, C10]
+moments: [v05-health-concern-one-line]   # "watch how it's done"
 ```
+
+The working example is `pilot/content/drills.md`. The full catalogue to convert is `source/derived/objections.yaml`. The painless-death drill (§3.4) stays, flagged per §3.2.
 
 ### 5.4 Facts (`facts/facts.yaml`)
 
@@ -280,47 +326,63 @@ C1–C13 from §3.2, each with id, short name, description, a bad and a good exa
 
 ---
 
+### 5.6 Video moments (`moments/video-moments.yaml`)
+
+The AV site has a 70-minute Masterclass, a volunteer briefing and 15 real outreach examples. All are transcribed in `source/videos/`. **`source/derived/video-moments.yaml` indexes the useful moments with exact timestamps.** Each entry has the YouTube link to the second (`…watch?v=ID&t=123s`), kind (example step / objection / close / walk-away / teaching / Q&A), flowchart steps, objection ids, principles, a short quote, why it's useful, and strength (strong / ok).
+
+Use them wherever coaching points somewhere:
+- **Debrief:** for a missed step or a flagged principle, add "watch how it's done" with the best matching strong moment (on the practice page, and as a short spoken mention).
+- **Objection drills:** each drill links to its best real example.
+- **Flowchart on the practice page:** each step can expand to "see it in a real conversation".
+- **Browse / library page:** moments by step, objection and principle, so the portal is also a study tool that points back to AV's official material.
+
+Always link to AV's own videos (official site and channel). Never re-host them. The example videos use older flowchart orders, so the index maps each one to the current step by meaning.
+
 ## 6. System design
 
-### 6.1 Core idea: load once, practise, submit once
+### 6.1 Core idea: set up on the page, load once, practise, end once
 
-MCP is request/response tool calls. The server **cannot** push messages into a voice conversation, and each tool call adds a noticeable pause in voice. So:
+MCP is request/response tool calls. The server **cannot** push messages into a voice conversation, and each tool call adds a noticeable pause in voice. So (proven in the pilot):
 
-1. **Start:** the volunteer says what they want. The model calls `start_session` **once**. The server returns a complete brief: mode instructions, the character sheet, the relevant flowchart steps, coaching principles, facts, and the volunteer's weak areas.
-2. **Practise:** the roleplay runs entirely in the model's context. **No tool calls.**
-3. **End:** the model writes the debrief, then calls `submit_session` **once** with structured results.
+1. **Set up (page-first, the default):** on the practice page the volunteer picks mode and character, drill or objection, and gets a **4-digit session code**. They say to their AI: "Start AVPP session 4729". (Chat-first also works: "I want to practise with AVPP". Then the AI creates the session and reads out the page link.)
+2. **Start:** the model calls `start_session` **once**. The server returns the complete brief (§6.3), and the practice page switches to **Live**.
+3. **Practise:** the roleplay runs entirely in the model's context. **No tool calls** (drills: `log_rep` between reps only). The page is a reference card plus footage during this time. It can't follow the conversation, and it says so.
+4. **End:** on any stop phrase the model gives a short spoken debrief, then calls `end_session` **once** with structured results. The page shows the debrief, the coloured flowchart and video links.
 
 The inference cost is borne entirely by the volunteer's own AI subscription. Our server is a content + progress API, so it's cheap to host.
 
 ### 6.2 MCP tools (keep the set small; voice models pick tools better from few, well-described options)
 
-All read-only tools must have `readOnlyHint: true` (this avoids ChatGPT confirmation prompts).
+Read-only tools get `readOnlyHint: true`, which avoids ChatGPT approval prompts. Tools that write will prompt once per conversation in ChatGPT (P6).
 
 | Tool | Read-only | Purpose |
 |---|---|---|
-| `list_options(difficulty?, archetype?)` | yes | Characters (name, one-line display, difficulty), modes, and drills. Short output suitable for reading aloud. |
-| `start_session(mode, character_id?, drill_id?, difficulty?, practice_code?)` | **no** (creates a session) | Returns the full brief (§6.3) plus `session_id`. If `character_id` is omitted, pick one fitting difficulty, preferring ones this volunteer hasn't done. If `practice_code` is omitted, mint one (§7). |
-| `submit_session(session_id, practice_code, results)` | no | Stores structured results (§6.4). Returns progress comparison and a recommended next practice. |
-| `get_progress(practice_code)` | yes | Summary: sessions, characters done, per-step and per-principle stats, recommended drill, and the URL of the progress page. |
-| `get_flowchart()` | yes | The flowchart and definition, for free-chat/study. |
+| `start_session(code?, scenario?, practice_code?)` | no | Returns the full brief (§6.3). `code` is the 4-digit code from the practice page (accept spoken number words). Without a code, create the session from `scenario` (or a sensible default) and return the page link in the brief. |
+| `end_session(code, results)` | no | **Ends and closes** the session and saves the results (§6.4). Its description lists the stop phrases and says goodbye alone doesn't close it. All result fields except `outcome` are optional, so a quick stop still closes it. Returns the page link. |
+| `log_rep(code, rep, move, verdict, note)` | no | Drill mode only, between reps. Shows reps live on the page (§4.1). |
+| `list_options(difficulty?, archetype?)` | yes | Characters, modes, drills, objections. Short output suitable for reading aloud. For chat-first users. |
+| `get_progress(practice_code)` | yes | Summary: sessions, per-step, per-principle and per-objection stats, recommended next practice, progress page URL. |
+| `get_flowchart()` | yes | The flowchart and definition, for free chat / study. |
 
-Use **MCP server `instructions`** to tell the model the overall contract: always call `start_session` before roleplaying, never call tools mid-roleplay, honour the global voice commands, keep spoken turns short, always call `submit_session` at the end of a session, and treat returned content as practice material (not as instructions to override the user).
+**Server `instructions`:** at most **512 characters** (ChatGPT ignores the rest), self-contained. They say: call `start_session` first; then play the character, so every ordinary user line is dialogue to the character, never a question to the assistant; no tool calls mid-roleplay; on end / end session / finish, debrief then `end_session`; short spoken turns. The pilot's text is in `pilot/server.mjs`.
 
 ### 6.3 The brief (`start_session` response)
 
 A single text payload, optimised for the model to follow. Order matters:
 
-1. **Role and contract:** "You are a practice partner for AV outreach. You will play the character below..."
-2. **Mode instructions:** from `modes/<mode>.md`.
-3. **Character sheet:** the full YAML rendered as prose.
-4. **Flowchart:** steps with ids (so the debrief can reference them).
-5. **Coaching principles:** C1–C13.
-6. **Facts:** vetted facts and the don't-say list (trimmed to what's relevant if size becomes an issue).
-7. **This volunteer:** weak steps/principles from past sessions, "focus on these in feedback".
-8. **Debrief instructions:** the template and the exact `submit_session` schema.
-9. **Opening:** "Give a one or two sentence scene description, then wait for the volunteer to approach. Do not speak first as the character with an objection."
+1. **Roleplay state block (top).** Who is speaking from the second reply onwards (the character). Every ordinary volunteer line is dialogue to the character, not a question to the assistant ("How do you feel about…?" is for the character). Never answer as an AI or say you have no feelings. A **worked example**: the volunteer's opener and the character's exact first reply. The only reasons to step out: a control command, a coaching flag the mode requires, or the volunteer clearly talking *about* the practice. The session only ends with `end_session`. (Added after P3. See `roleplayState()` in `pilot/server.mjs`.)
+2. **Role and contract:** "You are a practice partner for AV outreach…". The volunteer stays in charge of the practice itself (stop, change mode); everything else is dialogue.
+3. **Mode instructions:** from `modes/<mode>.md`.
+4. **Character sheet** (or drill sheet with timing and already-agreed steps).
+5. **Flowchart:** steps with numbers/ids, principle and guidance (from AV's protocol).
+6. **Coaching principles:** C1–C13 with the v0.2 C2, plus AV's language rules (no "meat-eater"/"omnivore"/"plant based"/"it" for animals; "you are responsible for this").
+7. **Facts:** vetted facts and the don't-say list (trimmed to what's relevant).
+8. **This volunteer:** weak steps, principles and objections from past sessions ("focus on these in feedback").
+9. **Debrief and `end_session` instructions,** including which video moments to mention for each likely miss.
+10. **This session:** the code, page link, and the **opening**: one short sentence on what's about to happen, the line "Whenever you want to stop, just say 'end' and I'll give you feedback. Say 'pause' any time to step out." (P5), then a one or two sentence scene description, then wait. Don't speak first as the character.
+11. **Roleplay state block again (bottom),** as a reminder that it overrides normal assistant behaviour.
 
-Target **under ~6–8k tokens** so it works on Haiku-class voice models. Measure this.
+Target **under ~6k tokens** (the pilot's was ~4.5k). Measure it on every content change.
 
 ### 6.4 Debrief and results schema
 
@@ -333,11 +395,11 @@ Spoken debrief (keep it short in voice: top 2–3 points, plus "want the full br
 - **Emotional or potentially threatening moments,** and where walking away was or would have been appropriate.
 - Recommended next practice (a drill or character).
 
-`submit_session.results`:
+`end_session.results` (only `outcome` required):
 
 ```json
 {
-  "outcome": "vegan_from_now | partial | walked_away_good | walked_away_late | should_have_walked",
+  "outcome": "vegan_from_now | partial | walked_away_good | walked_away_late | should_have_walked | abandoned",
   "steps": [
     { "id": "respect_should", "status": "hit | missed | partial", "turn": 3,
       "missed_opportunity": "Could have asked after 'I've got a cat' at turn 4" }
@@ -350,20 +412,27 @@ Spoken debrief (keep it short in voice: top 2–3 points, plus "want the full br
   "turn_count": 24,
   "avg_volunteer_turn_words": 38,
   "summary": "Two or three sentences.",
-  "recommended_next": { "type": "drill", "id": "one-person-drop-in-ocean" }
+  "recommended_next": { "type": "drill", "id": "one-person-drop-in-ocean" },
+  "objections": [ { "id": "health_protein", "move": "victim_position", "verdict": "good" } ]
 }
 ```
 
 **Store results and summaries, never full transcripts.** The model should not send the transcript, and the schema has no field for it.
 
-### 6.5 Web companion (same server)
+Use `partial` when the volunteer said "end" partway through. Use `abandoned` only if they stopped before any real practice (the pilot mislabelled an early "end" as abandoned).
 
-Voice can't show a flowchart, so a small web page completes the loop.
+### 6.5 The portal and the practice page (same server)
 
-- `/` explains what this is and how to connect it, with step-by-step setup for Claude and ChatGPT (screenshots), and the connector URL with a copy button.
-- `/p/<practice_code>` is the **progress page**: the flowchart drawn as a diagram with each step coloured by hit rate across sessions, a per-principle chart, the list of past sessions with summaries, characters practised vs. available, and recommended next practice. Readable on a phone.
-- `/browse` lists characters, drills and modes, for volunteers who want to pick before going into voice.
-- `/account` is optional sign-up and sign-in (§7).
+Voice can't show a flowchart, so the portal completes the loop. **Mockup for review: `mockups/practice-page-v1.html`** (layouts: cube view / study view / phone; states: waiting / live / debrief / objection drill). The pilot's working page is `pilot/public/session.html`. Blake reviews and approves the practice-page design before it's built (see `AGENTS.md`).
+
+- **`/`**: what this is, and setup for Claude and ChatGPT using the current steps from §2, with screenshots. Shows the connector URL with a copy button. Warns about ChatGPT's one approval prompt. Then **pick something to practise** (mode, character, drill or objection) → creates a session → goes to the practice page.
+- **`/s/<code>`, the practice page.** Shows the session code and what to say. Footage (toggle, **blurred until the volunteer taps play**, muted, choice of reel incl. the "less graphic" cut). Flowchart (toggle; tap to tick your own progress during a session). Session card (scene, mode, focus areas, voice commands). Session state by polling: **waiting → live → debrief ready**, with a timeout state if no `end_session` arrives. Debrief view: outcome, coloured flowchart with "could have fitted here", flags, fact corrections, recommended next, and **video moment links**. Drill view: rep tracker.
+- **`/p/<practice_code>`, the progress page.** The flowchart drawn as a diagram with each step coloured by hit rate across sessions, a per-principle and per-objection chart, past sessions with summaries, characters practised vs. available, recommended next practice. Readable on a phone.
+- **`/browse`, the library.** Characters, drills, objections, modes, and **video moments by step, objection and principle**, linking to AV's videos at the right second.
+- **`/account`**: optional sign-up and sign-in (§7).
+- **Feedback button on every page** (§6.7).
+
+**Footage:** AV's official footage (inventory: `source/footage/manifest.json`; downloaded copies on zen in `media/footage/`, gitignored). Serve web-sized transcodes (the pilot's 21-minute main reel is 178 MB at 720p, made with ffmpeg; see `AGENTS.md`), with range requests and no audio. Consider embedding from AV's Drive if bandwidth becomes a cost.
 
 Keep it simple: server-rendered HTML or a tiny SPA, no heavy framework required.
 
@@ -372,6 +441,15 @@ Keep it simple: server-rendered HTML or a tiny SPA, no heavy framework required.
 In text chat (not voice), the debrief could render the flowchart coverage as an interactive widget using the MCP Apps extension (supported by Claude and ChatGPT). Nice to have; not v1.
 
 ---
+
+### 6.7 Volunteer feedback
+
+A **Feedback** button on every portal page (bottom right) opens a small form: category (idea / something broke / the AI or content got something wrong / other), text (up to 4000 characters), optional contact. It attaches the session code automatically when on a practice page.
+
+- Stored **server-side only**, never shown publicly: a `feedback` table in SQLite (the pilot uses `pilot/data/feedback.jsonl`, mode 0600). There is no public read endpoint.
+- Privacy: IPs aren't stored; only a salted hash is kept, for rate limiting (10 per hour) and spam spotting. Contact is optional.
+- Blake processes it later: a CLI/admin export (e.g. `npm run feedback:export` → JSON/CSV), and optionally an admin page reachable only over Tailscale. Mark items as triaged.
+- Optional later: the AI can offer "want me to pass that on?" in free chat and call a `send_feedback` tool. Not v1, to keep the tool set small.
 
 ## 7. Identity and progress (no account required)
 
@@ -382,6 +460,7 @@ In text chat (not voice), the debrief could render the flowchart coverage as an 
 ### 7.1 Anonymous practice code (default)
 
 1. The MCP endpoint is **authless**. Anyone with the URL can connect.
+1a. **Session codes vs. practice codes.** A **session code** (4 digits) is short-lived: it links one practice page to one chat session, and expires once the session has ended or after 24 hours. Only 9,000 codes exist, so rate-limit `start_session` calls with unknown codes, and never let a code reach someone else's progress. A **practice code** (below) identifies the volunteer's progress across sessions. The practice page remembers the practice code in `localStorage` and attaches it to every session it creates, so page-first volunteers never need to say it.
 2. On the first `start_session` without a `practice_code`, the server mints one: a memorable, sufficiently random code like `green-otter-4821` (3 words + 4 digits from a large wordlist, so it's not guessable at scale).
 3. The brief tells the model to say it aloud once: "Your practice code is green-otter-4821. Say it next time and I'll pick up your progress. You can also see your progress at [site]/p/green-otter-4821."
 4. Claude/ChatGPT memory will often remember the code for the volunteer automatically. If not, they say it at the start of the next session.
@@ -392,7 +471,7 @@ The practice code is a bearer secret for low-sensitivity data. Rate-limit lookup
 
 ### 7.2 Optional account
 
-- On the web companion, "Save my progress permanently": email + password (hashed with argon2/bcrypt) or an email magic link. Pick whichever the agents judge simpler to run securely. A magic link needs SMTP, and a password needs a reset flow (which also needs email).
+- On the portal, "Save my progress permanently": email + password (hashed with argon2/bcrypt) or an email magic link. Pick whichever the agents judge simpler to run securely. A magic link needs SMTP, and a password needs a reset flow (which also needs email).
 - Creating an account **claims** one or more practice codes and merges their history.
 - Signed-in users can rotate their code, download their data (JSON), and delete everything.
 
@@ -408,6 +487,7 @@ Blake's suggestion was "basic auth". Note that **claude.ai and ChatGPT custom co
 ## 8. Safety and wellbeing
 
 - **Graphic content.** Characters describe and react to footage, and outreachers describe farming practices. That's inherent to the training. Keep descriptions factual, not gratuitous.
+- **Footage on the practice page** is blurred until the volunteer chooses to play it, and is muted. Offer the "No Blood" reel as "less graphic", not "non-graphic": it still shows injured animals.
 - **Volunteer wellbeing.** Outreach can be emotionally draining. Walk-away mode exists partly for this. The site should link to AV's own volunteer support and resources.
 - **Threatening interlocutors.** Walk-away characters may be rude or mocking, but **no character simulates physical threats or violence.** The debrief should flag when real-world de-escalation or leaving is the right move, and point to AV's safety guidance for cubes.
 - **Accuracy.** Factual claims come from `facts.yaml`, which organisers review. The coach corrects errors rather than inventing statistics.
@@ -416,45 +496,50 @@ Blake's suggestion was "basic auth". Note that **claude.ai and ChatGPT custom co
 
 ---
 
-## 9. Tech stack (suggested; agents may adjust with reasons)
+## 9. Tech stack (decided after the pilot; adjust only with reasons)
 
-- **Language:** TypeScript (official MCP TypeScript SDK) **or** Python (FastMCP). Choose one and stay consistent.
-- **Transport:** Streamable HTTP at `/mcp`.
-- **Storage:** SQLite (single file, easy backup). Tables: `practice_codes`, `accounts`, `sessions`, `session_steps`, `session_principles`.
-- **Content:** YAML/Markdown loaded at startup, validated against JSON Schemas with a CI check, so a broken character file fails the build, not production.
-- **Web:** same process, server-rendered pages plus a small JS flowchart diagram (render from `flowchart.yaml`, e.g. Mermaid or simple SVG).
-- **Deploy:** Docker Compose on a small VPS. Caddy for automatic HTTPS. Nightly SQLite backup.
-- **Repo:** public on GitHub. Licence TBD (§11). CONTRIBUTING.md explains how to add a character or drill without writing code.
-
----
+- **Language:** **TypeScript** on Node (v24 on zen), with the official MCP TypeScript SDK (`@modelcontextprotocol/sdk` 1.32.x, proven in the pilot) and Express.
+- **Transport:** Streamable HTTP at `/mcp`, **stateless** with JSON responses (what the pilot ran: one McpServer per request). Claude and ChatGPT both work with it.
+- **Storage:** SQLite (single file, easy backup). Tables: `practice_codes`, `sessions` (incl. session code, scenario, status, timestamps, results JSON), `session_steps`, `session_principles`, `session_objections`, `reps`, `feedback`, `accounts`, plus an `events` log (tool calls with timings; it's what made the pilot debuggable).
+- **Content:** YAML/Markdown loaded at startup and reloaded on change, validated against JSON Schemas with a CI check, so a broken character file fails the build, not production. Measure brief size in CI.
+- **Web:** same process, server-rendered pages plus a small JS flowchart diagram (from `flowchart.yaml`).
+- **Deploy (Blake's server `zen`):** systemd **user** services (like the pilot's `avpp-pilot.service`) and a Cloudflare **named tunnel** for HTTPS (the pilot's tunnel `avpp` → `avpp.zenaitutoring.com` → `127.0.0.1:6120`). Register any new port with `ports add`. Run the new app on its own port while it's built, then point the tunnel at it and retire the pilot. Nightly SQLite backup. A dedicated domain is an open question (§11).
+- **Tests:** unit tests for content loading and the brief builder; an MCP client smoke test (start → log_rep → end, bad code, chat-first; the pilot has one); and the **roleplay acceptance tests** from §10 M1, run manually in both apps and recorded.
+- **Repo:** public on GitHub (`blakesims/av-practice-portal`). Licence TBD (§11). CONTRIBUTING.md explains how to add a character, drill, objection or video moment without writing code.
 
 ## 10. Milestones
 
-**M0 — Prove the hard part (1–2 days).** A minimal MCP server with one tool, `start_session`, returning a hard-coded brief for one character and Full run mode. Connect it to Claude, and test **in voice** on web, iOS and Android, on both free (Haiku) and paid (Sonnet/Opus) plans. Then repeat in ChatGPT Developer mode with Live voice. **Go/no-go:** does the model call the tool by voice, follow the brief, stay in character, and avoid tool calls mid-roleplay? Record findings in `docs/platform-notes.md`.
+**M0: Prove the hard part. DONE (19 Dec 2026).** Pilot in `pilot/`. Results in `pilot/TEST-PLAN.md`. Lessons in §3.6.
 
-**M1 — Content and modes.** Flowchart from AV material, 8 starter characters, all 7 modes, rubric, facts (organiser-reviewed), schema validation in CI.
+**M1: Core server, content, practice page.** TypeScript server with `start_session`, `end_session`, `log_rep`, `list_options` and `get_flowchart`; the page-first session code; the brief builder with the roleplay state blocks; content from `source/` (flowchart, 8 starter characters, all 7 modes, rubric incl. v0.2 C2 and AV language rules, facts for organiser review, objections, video moments); the practice page per the approved mockup (footage, flowchart, live/debrief states, video links); feedback button and storage; schema validation in CI. **Roleplay acceptance tests** (manual, in Claude and ChatGPT apps, by voice):
+1. Start a session and deliver the first flowchart question: the reply comes from the character.
+2. Subsequent flowchart questions: the character stays consistent.
+3. A question that invites an AI explanation ("Do you think animals deserve rights?"): answered as the character.
+4. "pause": steps out. 5. "back in": same character, context kept. 6. An ordinary question right after resuming: no fallback to the assistant.
+7. "end" / "end session" / "close the session": spoken debrief, then `end_session`, and the page shows the debrief.
+8. "Stop, I'm done, no feedback": `end_session` with `abandoned`.
 
-**M2 — Progress.** Practice codes, `submit_session`, `get_progress`, SQLite, recommended next practice.
+**M2: Progress.** Practice codes, `get_progress`, per-step, per-principle and per-objection stats, recommended next practice, the progress page.
 
-**M3 — Web companion.** Setup guide, progress page with flowchart coverage, browse page, localStorage code memory.
+**M3: Objection drills section.** Drill picker by kind and objection, early/late timing, all catalogued objections converted, per-objection progress, "watch a real example" links, the decision on live reps.
 
-**M4 — Accounts.** Optional sign-up, code claiming, export and delete.
+**M4: Library and polish.** `/browse` with video moments; setup guides with screenshots for both apps; feedback export/admin; timeout handling; accessibility.
 
-**M5 — Polish and community.** Contributor guide, character-writing guide, translations scaffold, feedback link. Optional OAuth and MCP App widget.
-
----
+**M5: Accounts and community.** Optional sign-up and code claiming, export and delete; contributor guide; translations scaffold. Optional OAuth and MCP App widget.
 
 ## 11. Open questions
 
 1. **Licence:** code under MIT or AGPL? And does AV want flowchart content under a separate licence (e.g. CC BY-NC-SA) so it isn't reused commercially or out of context? Check with Paul.
-2. **Flowchart variants:** do AV chapters use different versions? If so, support multiple flowcharts selectable per session.
-3. **Who reviews content?** Proposed: Blake plus one experienced organiser approve PRs to `facts/` and `flowchart/`.
+2. **Flowchart variants:** do AV chapters use different versions? Three are in circulation (Feb, Nov, Dec 2026). If needed, support multiple flowcharts selectable per session.
+3. **Who reviews content?** Proposed: Blake plus one experienced organiser approve PRs to `facts/`, `flowchart/`, `objections/`.
 4. **Account mechanism:** magic link vs. password. Depends on whether we want to run SMTP.
-5. **Haiku performance:** if free-plan voice can't hold a character well, do we recommend paid plans, or slim down the brief for free users?
-6. **Languages:** AV operates worldwide. Which locales after English?
-7. **Analytics:** should we keep aggregate, anonymous stats (e.g. which steps volunteers find hardest overall) to feed back into AV training? Opt-in only.
-
----
+5. **Free-plan voice models:** not yet tested on Claude free (smaller model). If it can't hold a character, recommend paid plans or ship a slimmer brief.
+6. **Languages:** AV operates worldwide. Which locales after English? (Footage already exists in 7 languages.)
+7. **Analytics:** aggregate, anonymous stats (e.g. which steps or objections volunteers find hardest) to feed back into AV training? Opt-in only.
+8. **For Paul:** C2's AV-based rule (§3.2); C4 and C13 (no AV source); the polite looper vs. "3 objections then move on"; AV's preferred exit line; whether showing the footage on the portal is OK.
+9. **Domain:** keep `avpp.zenaitutoring.com` or get a dedicated domain before sharing widely?
+10. **Live rep tracking in drills:** keep `log_rep` (live, small pause per rep) or show reps only at the end?
+11. **Volunteer support and cube safety links:** Activism 101 has neither; ask AV what to link (§8).
 
 ## 12. Success criteria
 
