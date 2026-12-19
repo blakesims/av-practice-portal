@@ -1,0 +1,21 @@
+# Videos linked from Activism 101
+
+| # | Section | Title | Duration | Uploaded | Captions | Folder |
+|---|---|---|---|---|---|---|
+| 00a | masterclass | [Outreach Masterclass](https://www.youtube.com/watch?v=1K6dCArEcR0) | 1:09:57 | 20260406 | auto:en-orig | [00a-outreach-masterclass](00a-outreach-masterclass/transcript.md) |
+| 00b | briefing | [Volunteer Briefing](https://www.youtube.com/watch?v=GH12MRpIAuM) | 11:18 | 20260408 | manual:en | [00b-volunteer-briefing](00b-volunteer-briefing/transcript.md) |
+| 01 | example | [How to Break Through Human Supremacist Conditioning](https://www.youtube.com/watch?v=n9Y1GStXSvE) | 9:25 | 20260416 | auto:en-orig | [01-how-to-break-through-human-supremacist-conditioning](01-how-to-break-through-human-supremacist-conditioning/transcript.md) |
+| 02 | example | [How to Create a Vegan Activist in 5 Minutes](https://www.youtube.com/watch?v=96vQWcSxxIQ) | 4:15 | 20260416 | auto:en-orig | [02-how-to-create-a-vegan-activist-in-5-minutes](02-how-to-create-a-vegan-activist-in-5-minutes/transcript.md) |
+| 03 | example | [When They Don't Show Empathy](https://www.youtube.com/watch?v=3WhCqcHo9_c) | 1:53 | 20260416 | auto:en-orig | [03-when-they-don-t-show-empathy](03-when-they-don-t-show-empathy/transcript.md) |
+| 04 | example | [3 Strikes and You're Out](https://www.youtube.com/watch?v=04Kg7uGze8k) | 57 | 20260416 | auto:en-orig | [04-3-strikes-and-you-re-out](04-3-strikes-and-you-re-out/transcript.md) |
+| 05 | example | [How to Address Health Concerns as a Vegan Activist](https://www.youtube.com/watch?v=T3iJk7RHr-U) | 9:28 | 20260416 | auto:en-orig | [05-how-to-address-health-concerns-as-a-vegan-activist](05-how-to-address-health-concerns-as-a-vegan-activist/transcript.md) |
+| 06 | example | [Use Google Translate to Create New Vegan Activists](https://www.youtube.com/watch?v=Ine5HQx0K5I) | 7:58 | 20260416 | auto:en-orig | [06-use-google-translate-to-create-new-vegan-activists](06-use-google-translate-to-create-new-vegan-activists/transcript.md) |
+| 07 | example | [MMA Athlete Goes Vegan After Rigorous Outreach](https://www.youtube.com/watch?v=v_ibq2BZhl4) | 8:12 | 20260811 | auto:en-orig | [07-mma-athlete-goes-vegan-after-rigorous-outreach](07-mma-athlete-goes-vegan-after-rigorous-outreach/transcript.md) |
+| 08 | example | [Lots of Green Flags](https://www.youtube.com/watch?v=WlTIVVIz5Wc) | 5:06 | 20260416 | auto:en-orig | [08-lots-of-green-flags](08-lots-of-green-flags/transcript.md) |
+| 09 | example | [Family Become Vegan and Jump In the Cube](https://www.youtube.com/watch?v=k0TaLieYOeM) | 8:32 | 20260416 | auto:en-orig | [09-family-become-vegan-and-jump-in-the-cube](09-family-become-vegan-and-jump-in-the-cube/transcript.md) |
+| 10 | example | [The Importance of Being Assertive](https://www.youtube.com/watch?v=G-3y-CG4OQU) | 5:20 | 20260416 | auto:en-orig | [10-the-importance-of-being-assertive](10-the-importance-of-being-assertive/transcript.md) |
+| 11 | example | [Focus On Exploitation - the Root of This Injustice](https://www.youtube.com/watch?v=SRo0vqlehZY) | 12:08 | 20260416 | auto:en-orig | [11-focus-on-exploitation-the-root-of-this-injustice](11-focus-on-exploitation-the-root-of-this-injustice/transcript.md) |
+| 12 | example | [The Power of Using The Flowchart To Create Vegan Activists](https://www.youtube.com/watch?v=bZPq7_Q0DYI) | 6:16 | 20260416 | auto:en-orig | [12-the-power-of-using-the-flowchart-to-create-vegan-activists](12-the-power-of-using-the-flowchart-to-create-vegan-activists/transcript.md) |
+| 13 | example | [This Is What a Reachable Person Looks Like](https://www.youtube.com/watch?v=_KMv-F21f_g) | 7:54 | 20260414 | auto:en-orig | [13-this-is-what-a-reachable-person-looks-like](13-this-is-what-a-reachable-person-looks-like/transcript.md) |
+| 14 | example | [2 Indian Girls & Their Parents Declare to Fight for Animals](https://www.youtube.com/watch?v=ktjeFRo-y-c) | 6:02 | 20250811 | auto:en-orig | [14-2-indian-girls-their-parents-declare-to-fight-for-animals](14-2-indian-girls-their-parents-declare-to-fight-for-animals/transcript.md) |
+| 15 | example | [Activating a Silent Vegan](https://www.youtube.com/watch?v=RFoW9uzQky8) | 2:32 | 20260501 | auto:en-orig | [15-activating-a-silent-vegan](15-activating-a-silent-vegan/transcript.md) |

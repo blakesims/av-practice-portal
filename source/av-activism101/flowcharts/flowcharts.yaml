@@ -1,0 +1,301 @@
+# AV outreach flowcharts, transcribed into structured form.
+#
+# Authoritative source: AV OUTREACH PROTOCOL (protocol/av-outreach-protocol-2026-12-25.pdf,
+# footer "LAST UPDATED: DECEMBER 3RD 2026"). Wording is AV's, copied verbatim; nothing invented.
+# `principle` and `principle_text` come from the protocol's "PRINCIPLES" page; `guidance` from
+# the "FULL VERSION" page (right-hand column). Older versions and their differences are listed
+# under `versions` at the bottom of each flowchart. Images of the originals are next to this file.
+#
+# This is SOURCE material. The app's own content/flowchart/flowchart.yaml (PRD §5.1) should be
+# built from this, adding ids, done_when, objections, levers and so on.
+
+source:
+  page: https://cubeoftruth.com/en/activism101
+  protocol_pdf: protocol/av-outreach-protocol-2026-12-25.pdf
+  last_updated: 2026-12-03
+  transcribed_on: 2026-12-19
+
+flowcharts:
+
+  - id: nonvegan
+    title: "Flowchart directed at non-vegans"
+    use_when: "Talking with a member of the public who is not vegan."
+    steps:
+      - n: 1
+        question: "Hello, how do you feel about humans exploiting other animals?"
+        principle: "Qualify and Explain"
+        principle_text: >-
+          Begin by assessing their mindset about animal exploitation. Determine if they are open to
+          honest reflection or if they're defensive about the ethical inconsistency of their views
+          and choices.
+        guidance: >-
+          We are showing the symptoms of human supremacy, other animals being exploited for human
+          purposes. Just so we're on the same page, exploitation means using someone for your purposes.
+      - n: 2
+        question: "Do you agree that humans should respect other animals?"
+        principle: "Establish Position"
+        principle_text: >-
+          Set a foundation of mutual understanding and gain a clear stance on their values around
+          respecting animals. This way, you can repeatedly bring the conversation back to their own
+          stated beliefs, pointing out conflicts between their words and actions.
+      - n: 3
+        question: "Do you respect other animals?"
+        principle: "Put Them in the Hot Seat"
+        principle_text: >-
+          At this point we have established where they stand conceptually on the human species
+          respecting other animals, so now it's time to put them in the hot seat.
+      - n: 4
+        question: "Is it possible to respect them if you exploit them?"
+        principle: "Contradiction Acknowledgment"
+        principle_text: >-
+          Expose the hypocrisy in claiming to respect animals while being responsible for their
+          exploitation. The strength of this principle lies in making this contradiction unmistakably
+          clear, forcing them to confront the gap between their views and their actions.
+        guidance: >-
+          Address excuses by placing them in the victims' position. Do you feel this would be an
+          acceptable excuse to justify exploiting you?
+      - n: 5
+        question: "What's your understanding of veganism?"
+        principle: "Set Foundation"
+        principle_text: >-
+          Define veganism as a justice movement: rejecting animal exploitation (not just a dietary,
+          identity or lifestyle choice). Educate them on the true meaning to prevent and dismantle
+          misconceptions.
+        guidance: >-
+          Veganism is a justice movement bound by the principle that humans should live without
+          exploiting other animals. It's about abolition, not welfare. That means you stop viewing
+          other animals as existing for your purposes and create a world of freedom and respect for them.
+      - n: 6
+        question: "Do you agree that other animals don't exist for you?"
+        principle: "Dismantling Human Supremacism"
+        principle_text: "Ensuring that they agree on this point is paramount to the outreach process succeeding."
+      - n: 7
+        question: "Do you agree that humans should actively defend other animals?"
+        principle: "Call To Action"
+        principle_text: >-
+          AV is about creating vegan activists who are the most effective at creating vegan activists.
+          Passive vegans do not push the vegan movement forward, vegans are the only ones that animals
+          have to rely on.
+      - n: 8
+        question: "If you were in your victims' position, when would you need this injustice to stop?"
+        principle: "Victims' Position & Urgency"
+        principle_text: >-
+          Help them empathise + understand the severity and urgency of this issue by imagining the
+          situation from the victims' perspective. Almost any argument/objection can be dealt with
+          sufficiently by asking if the given argument/objection would be acceptable if they were the victim.
+      - n: 9
+        question: "Do you know why you should live vegan from now?"
+        principle: "Ethical Importance"
+        principle_text: >-
+          This is where we strengthen the perspective of why it's important to take a stance against
+          the world's largest and longest-standing injustice.
+        guidance: >-
+          Because this is a matter of justice. You'd be one more human who represents their freedom and
+          their respect, and you'd stop lying about respecting other animals.
+      - n: 10
+        question: "Do you feel that there is anything stopping you from living vegan from now?"
+        principle: "Address Objections"
+        principle_text: >-
+          Encourage them to share any barriers they may feel about living vegan, allowing space for them
+          to voice concerns, insecurities or misconceptions. Then, focus on challenging the validity of
+          the excuse itself, keeping the conversation on track and removing any attempt to deflect from
+          accountability.
+        follow_ups:
+          identify_all_objections: "Do you feel there is anything else stopping you?"
+          testing_open_mindedness: "If (objection) was not an issue for you, would you live vegan?"
+      - n: 11
+        question: "From now, how many more animals should be exploited because of you?"
+        principle: "Power of Choice"
+        principle_text: >-
+          Here we show that the power of their choice in this moment either leads to more victims or not.
+          For every individual victim there is an injustice, and there is usually more than one victim
+          involved in someone's choice to not live vegan.
+      - n: 12
+        question: "So, vegan from now?"
+        principle: "Commitment"
+        principle_text: >-
+          True accountability requires an honest commitment to live vegan from this moment. Address any
+          remaining excuses by helping them empathize with the victims. This is the step where you will
+          need to use all 3 core principles and most of your energy because this is most likely the point
+          when the person you're interacting with needs the most amount of pressure and accountability applied.
+        guidance: >-
+          This is not food for thought, it's a call to action. As we have established, there is no
+          acceptable reason for you not to live vegan as of right now. For as long as you are not vegan,
+          this will be happening because of you. You have to use all 3 core principles and most of your
+          energy in this step.
+      - n: 13
+        question: "Opportunities"
+        principle: "Opportunities"
+        principle_text: >-
+          This is the moment where you capitalize on the work you have done, and you ensure that you set
+          the person up for success as an activist in this justice movement. Make sure that you push them
+          to take action on all of the suggested opportunities. Otherwise, there will be missed
+          opportunities for other animals.
+        guidance: >-
+          Stand for the animals with us and hold a screen for as long as you can. If they agree, connect
+          them with an organiser. Give them a card and ask them to scan the code to join a nearby chapter
+          or open one. On their phone, help them to find their own chapter and get in touch. Short interview.
+
+    how_to_use:   # protocol p.1
+      why_this_matters: >-
+        The flow is not a script to recite. It is a tool to guide. Reading it word for word might get you
+        through, but it will not unleash its full power. These questions act like a mirror: people see
+        their own contradictions instead of you spelling them out. Use it well, and you will save words,
+        expose contradictions, and lead people to the only honest endgame: they become a vegan activist.
+        This flow exists to hold them accountable and lead them to the realization that they are being
+        hypocritical and must act immediately.
+      rules:
+        - "Cover every step."
+        - "The order can shift with the conversation, but do not skip any questions."
+        - "Make it yours. Do not sound robotic. Use your natural voice and style."
+        - "Understand the purpose. Know what each question is designed to expose."
+        - "Do not let go. If they dodge, do not entertain distractions. Calmly reassert until they answer."
+        - "Stay concise. Short, sharp questions land harder than explanations."
+      tips_for_new_activists:
+        - "Silence. After asking, pause. Let the weight of the question sit."
+        - "No debating, no tangents."
+        - "Focus on exploitation - not abuse, harm, killing or suffering."
+      remember:
+        - "There's always only one entity that's in control of the conversation. Make sure it's you."
+        - "Speak up for victims in the same way that you would want to be spoken for."
+        - "Check in with the person you're speaking with throughout the conversation: \"Does that makes sense?\" \"Do you understand the term exploitation?\" \"Do you understand what I mean?\""
+        - "Flowchart is not a script and you shouldn't sound like a robot. Use your best judgement and common sense on how to manoeuvre through the steps."
+        - "Focus on WHY instead of HOW."
+        - "Don't pander and speak boldly."
+      set_lines:
+        denying_handshakes: "Out of respect for your victims, I am not going to shake your hand!"
+        disengagement_statement: "Remember, if you are not vegan, you are responsible for the exploitation of animals!"
+        giving_out_cards: "ONLY give out cards, if contradiction is acknowledged."
+
+    versions:
+      - source: "protocol PDF, last updated 2026-12-03"
+        status: authoritative
+      - source: "flowcharts/short-nonvegan-flowchart-2026-11-07.png"
+        differences:
+          - "Steps 9 and 10 are swapped: 9 = 'Do you feel that there is anything stopping you from living vegan from now?', 10 = 'Do you know why you should live vegan from now?'"
+          - "Step 5 definition ends '...create a world of freedom, justice, and respect for them.'"
+      - source: "slides/av-masterclass-presentation-2026-02-17.pdf (also what the Masterclass video teaches)"
+        differences:
+          - "Older 10-step version: 1 how do you feel about humans exploiting other animals; 2 should humans respect other animals; 3 can you truly respect somebody if you use them for your purposes; 4 do you know what the definition of veganism is; 5 do you know the biggest advantage of living vegan; 6 victim's position, how fast would you need this injustice to end; 7 anything preventing you from living vegan now; 8 how many more animals should be exploited because of you, zero or more; 9 so, vegan from now on; 10 do you agree that we should actively defend other animals (like we are doing)."
+          - "No separate 'Do you respect other animals?' or 'Do you agree other animals don't exist for you?' steps; 'defend' comes last as the call to action."
+          - "Definition there: 'the ethical principle that humans should live without exploiting other animals'; the 2026-12 version calls veganism 'a justice movement bound by the principle...'."
+      - note: >-
+          The 15 outreach example videos were filmed 2025-2026 and follow older versions. Use them for tone,
+          objections and technique, not as the reference step order.
+
+  - id: vegan
+    title: "Flowchart directed at vegans"
+    use_when: "The person says they are already vegan (aim: turn them into an activist)."
+    steps:
+      - n: 1
+        question: "What's your understanding of veganism?"
+        principle: "Clarify Definition"
+        guidance: >-
+          Clearly state the correct definition: The ethical principle that humans should live without
+          exploiting other animals. Principle of Foundation — establish veganism as a principle of
+          justice, not practice.
+      - n: 2
+        question: "Do you feel that it's okay for others to not live vegan?"
+        principle: "Justice Isn't Optional"
+        guidance: >-
+          Establish urgency and severity by imagining the victims' position. Principle of Consistency —
+          exploitation cannot be "okay" for some and wrong for others.
+      - n: 3
+        question: "Do you agree that you should speak up for other animals? (Like we are doing?) Would you like to join us now?"
+        principle: "Moral Obligation"
+        guidance: >-
+          Their only hope is vegans since animals are not able to speak up for themselves. Principle of
+          Responsibility — affirm the duty to actively defend those denied freedom.
+      - n: 4
+        question: "Opportunities"
+        principle: "Opportunities"
+        guidance: >-
+          Stand for the animals with us and hold a screen for as long as you can. If they agree, connect
+          them with an organiser. Give them a card and ask them to scan the code to join a nearby chapter
+          or open one. On their phone, help them to find their own chapter and get in touch. Short
+          interview regardless of whether they want to stand in the Cube or not.
+    versions:
+      - source: "flowcharts/short-vegan-flowchart-2026-11-07.png"
+        differences:
+          - "Only 3 numbered steps; no 'Opportunities' step. Step 2 reads 'Do you feel like it's okay...'."
+      - source: "slides/av-masterclass-presentation-2026-02-17.pdf"
+        differences:
+          - "Older 6-step version: 1 starter ('You're vegan? We've got 5 questions for vegans, are you open to that?'); 2 definition; 3 'Do you agree that veganism is not only about your consumer choices?'; 4 okay for others to not live vegan; 5 deserve to be actively defended; 6 'Are you able to join us now?' (yes -> organiser for briefing; not now -> info, join in future)."
+
+  - id: interview
+    title: "Flowchart for interviews"
+    use_when: "Short filmed interview with someone who has just committed (step 13 / step 4)."
+    steps:
+      - {n: 1, question: "How does it feel to no longer exploit other animals?"}
+      - {n: 2, question: "How does it feel to take a stand for other animals?"}
+      - {n: 3, question: "How will you continue to speak up for other animals?"}
+      - {n: 4, question: "What's your message to people who are still not vegan?"}
+    versions:
+      - source: "flowcharts/interview-flowchart-2026-11-15.png"
+        differences:
+          - "Step 4 reads 'What's your message to people who are not living vegan?'"
+
+core_principles:   # protocol "3 CORE PRINCIPLES" page; see ../core-principles/core-principles.md for the slide set
+  - name: "Holding non-vegans accountable"
+    text: >-
+      In our society today, ample information exists on the subjugation of animals, and it is widely
+      recognised that non-vegans exploit other animals to death. However, what is lacking is accountability.
+      Our task is to confront people with the contradiction between claiming that other animals deserve our
+      respect and acting in ways that undermine that ethical principle.
+  - name: "Being a medium of truth"
+    text: >-
+      Being a medium of truth means you're not the point. The truth comes first, not you. You're not there to
+      perform. You're not there to win. You're not there to be liked. You're there to transmit something
+      that's true whether or not the person in front of you listens. Their victims are individuals. Those
+      individuals are exploited. In almost every case they're brutalised. It's happening because of them.
+      Your job is to carry that across without softening it, without dressing it up, and without letting
+      your own discomfort edit it. The truth doesn't need you to make it easier to hear. It needs you to get
+      out of the way. Out of this, a tool arrives on its own. If you're actually carrying the victim's
+      reality instead of managing the listener's comfort, you'll find yourself thinking from the victim's
+      position instead of the victimiser's. We've found this to be the most effective thing we have for
+      addressing the failures, in non-vegans and in vegans, to see how serious this is and how urgent it is.
+      Speak for them the same way you'd want to be spoken for if you were in their position. That's it. It
+      corrects the instinct to be nonchalant. It corrects the instinct to mock the people who defend them.
+      It corrects the instinct to reach for a justification, or to sit there quietly while someone else
+      makes one. So whenever you catch yourself anywhere near something that sounds like a justification
+      for their exploitation, think and speak from the victim's position. From there it's obvious. You'd
+      need to be respected. You'd need to be free.
+  - name: "Call to action"
+    text: >-
+      It is not enough for people to simply agree with the principle of veganism; they must take immediate
+      action against animal exploitation. Only through decisive action will they understand that merely
+      *thinking* about veganism or *trying* it is insufficient. They need to make a firm choice to respect
+      other animals as individuals, and act accordingly. If they were the one being heinously exploited,
+      they would also need this principle.
+
+control_points:
+  - name: "What you say"
+    points: ["Stick to tried and true principles", "Avoid distractions", "Control the conversation"]
+    text: "Stay focused: justice for animals. Don't get dragged into side topics. Distractions are endless, but the truth is simple. Guide the conversation - don't let others guide it."
+  - name: "How you say it"
+    points: ["Assertiveness", "Honesty", "Appropriately represent the victims"]
+    text: "Speak clearly and truthfully. Don't sugarcoat reality - it's the largest and most atrocious injustice on earth - and the victims need your voice. Be respectfully firm, and always speak in the same way you would want to be spoken for if you were the victim."
+  - name: "Who you say it to"
+    points: ["Focus on the reachable people"]
+    text: "Focus on those who are open to listening. Not every outreach interaction is worth your energy. After addressing 3 objections, if they aren't listening and don't seem to care about how sound your rebuttals are, you're most likely wasting your time. There are plenty of people who are willing to act, spend your time with them."
+  - name: "How long you say it"
+    points: ["Disengage with trolls quickly", "Don't waste your time", "This isn't complicated"]
+    text: "Don't get stuck with trolls - your time matters. Veganism isn't complicated; it's about justice. Over-explaining implies that the issue is complicated. Respect animals? Act like it. Say what needs to be said, and move on if the conversation goes nowhere."
+
+# From the Masterclass slides (2026-02-17), "Do's & Don'ts". Relevant to the coaching rubric.
+language_rules:
+  unacceptable_terms: ["Meat-eater", "Omnivore", "Carnivore", "Carnism", "Vegan journey", "Baby steps", "Plant based", "\"It\" when referring to animals"]
+  say_instead:
+    - bad: "You are supporting / contributing to this."
+      good: ["You are responsible for this.", "This is happening because of you."]
+  health_questions: >-
+    Only entertain these arguments when the bystander brings them up, and when you can sense that they are
+    being genuine in their concern. E.g. "The science is on our side when it comes to plant-based diets
+    being healthy, and there are plenty of vegan athletes/bodybuilders out there."
+  other_donts:
+    - "Don't talk health and environment."
+    - "Statistics/factoids: keep them minimal."
+    - "Avoid dog comparisons; place the bystander in the victims' position instead."
+    - "Don't pander."
+    - "Focus on WHY, not HOW."
+    - "Vegetarians are non-vegans and should be outreached like anyone else."
