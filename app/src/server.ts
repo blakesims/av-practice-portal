@@ -222,7 +222,7 @@ app.get("/footage-poster.jpg", (_req, res) => { res.sendFile(path.join(ROOT, "mo
 // ------------------------------------------------------------------ pages
 const PUB = path.join(APP, "public");
 const page = (f: string) => (_req: express.Request, res: express.Response) => { res.sendFile(path.join(PUB, f)); };
-app.use("/assets", express.static(path.join(PUB, "assets"), { maxAge: "1h" }));
+app.use("/assets", express.static(path.join(PUB, "assets"), { maxAge: 0 }));
 app.get("/", page("index.html"));
 app.get("/s/:code", page("session.html"));
 app.get("/log", page("log.html"));

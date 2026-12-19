@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVPP practice page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/avpp.css">
+</head>
+<body class="L-cube">
+<div class="topbar">
+  <a class="logo" href="/">AV<span>PP</span></a>
+  <span id="status" class="status"><span class="led"></span><span id="stxt">Loading…</span></span>
+  <span class="spacer"></span>
+  <span class="code-chip" id="chip"></span>
+  <span class="seg layout-seg" id="layout"><button data-v="cube" class="on" title="Footage first, as at a cube">Cube view</button><button data-v="study" title="Flowchart first, for learning the steps">Study view</button></span>
+  <button class="icon-btn on" id="tg-foot">Footage</button>
+  <button class="icon-btn on" id="tg-flow">Flowchart</button>
+</div>
+<div class="body">
+  <div class="panel footage blurred" id="footage">
+    <video id="vid" poster="/footage-poster.jpg" muted loop playsinline preload="none"></video>
+    <span class="tag">Cube footage · muted</span>
+    <div class="unblur">
+      <div style="font-weight:700;font-size:16px">Cube of Truth footage</div>
+      <div style="font-size:13px;color:#bbb;max-width:420px">Real farm and slaughterhouse footage, as shown on the screens at a cube. It's graphic. Muted, as at a cube.</div>
+      <button class="btn" id="play">Play footage</button>
+    </div>
+    <div class="scrim"><select id="reel" aria-label="Choose a reel"></select><span class="spacer"></span><button class="icon-btn" id="blur">Blur</button></div>
+  </div>
+  <div class="panel railp"><h3>Flowchart <span class="r" id="railhint"></span></h3><div class="rail" id="rail"></div></div>
+  <div class="panel flowp"><h3><span id="flowtitle">Flowchart</span> <span class="r" id="flowhint"></span></h3><div class="tick-hint" id="tickhint"></div><ol class="steps" id="steps"></ol></div>
+  <div class="panel sess" id="sess"><div class="pad mut">Loading…</div></div>
+</div>
+<script src="/assets/session.js"></script>
+<script src="/assets/feedback.js"></script>
+</body></html>

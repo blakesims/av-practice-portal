@@ -1,0 +1,15 @@
+[Unit]
+Description=AVPP app (AV Practice Portal M1: MCP + practice page) on :6121
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/blake/repos/personal/av-practice-portal/app
+Environment=PORT=6121
+Environment=PUBLIC_URL=https://avpp-next.zenaitutoring.com
+ExecStart=/usr/bin/node src/server.ts
+Restart=always
+RestartSec=3s
+
+[Install]
+WantedBy=default.target

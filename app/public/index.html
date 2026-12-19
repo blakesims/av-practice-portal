@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AV Practice Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/avpp.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <a class="logo" href="/">AV<span>PP</span></a>
+    <h1>Practise <span>Cube of Truth</span> outreach by voice.</h1>
+    <p>A free practice partner for Anonymous for the Voiceless volunteers. Your own Claude or ChatGPT plays a member of the public at a cube while you run AV's flowchart, then coaches you.</p>
+    <p class="mut small">This page shows AV's real cube footage and the flowchart while you talk.</p>
+  </div>
+  <div class="how">
+    <div><span class="n">1</span><b>Pick something to practise</b>A conversation with a character, or one objection, drilled over and over.</div>
+    <div><span class="n">2</span><b>Say the code to your AI</b>“Start AVPP session 4729”, in voice or text. First time? <a href="#setup">Add the connector</a>.</div>
+    <div><span class="n">3</span><b>Talk, then get coached</b>Say “end” for a debrief. Your practice page shows which steps you hit and missed.</div>
+  </div>
+
+  <h2>What do you want to practise?</h2>
+  <div class="tabs" id="tabs"><button data-t="talk" class="on">A conversation</button><button data-t="drill">An objection</button><button data-t="study">Study</button></div>
+
+  <section id="t-talk">
+    <div class="kindh">Mode</div>
+    <div class="tabs" id="modes"></div>
+    <div class="mut small" id="modesum" style="margin:-4px 0 10px"></div>
+    <div class="kindh">Who you'll talk to</div>
+    <div class="grid" id="chars"></div>
+  </section>
+  <section id="t-drill" class="hidden">
+    <p class="mut small" style="margin-top:0">It's not about fixed wording: it's choosing the right move for the kind of objection, at that moment. The same objection can come <b>early</b> (before they've agreed animals deserve respect) or <b>late</b> (after), and the best move changes.</p>
+    <div id="drills"></div>
+  </section>
+  <section id="t-study" class="hidden">
+    <div class="grid"><button class="card" id="study"><b>Free chat with a coach</b><small>Out of character. Ask about the flowchart, a step, an objection or a fact.</small></button></div>
+  </section>
+
+  <div class="go">
+    <button class="btn" id="start" disabled>Start practice</button>
+    <span class="seg hidden" id="timing"><button data-v="early">Raised early</button><button data-v="late" class="on">Raised late</button></span>
+    <span class="sum" id="sum">Pick a character or an objection.</span>
+  </div>
+
+  <h2 id="setup">First time? Add AVPP to your AI (2 minutes)</h2>
+  <p class="mut small" style="margin-top:0">Connectors are added once, on the website, then they work in the phone app too. No account with us needed.</p>
+  <div class="copy"><span>Connector URL:</span> <code id="mcpurl"></code> <button class="icon-btn" id="copyurl">Copy</button></div>
+  <details class="setup" open><summary>Claude (web, iPhone, Android)</summary><ol>
+    <li>On <b>claude.ai in a browser</b>: Settings → Connectors → <b>Add custom connector</b>.</li>
+    <li>Name <code>AVPP</code>, the URL above, no authentication. (The free plan allows one custom connector.)</li>
+    <li>In a new chat, check AVPP is switched on in the tools menu. Then open the Claude app on your phone, start a chat and tap voice.</li>
+  </ol></details>
+  <details class="setup"><summary>ChatGPT</summary><ol>
+    <li>On <b>chatgpt.com in a browser</b>, open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a> → <b>+</b> → <b>Add custom MCP server</b>.</li>
+    <li>Name <code>AVPP</code>, Server URL above, Authentication: <b>No authentication</b>. Tick “I understand and want to continue” → <b>Create as a plugin</b> → <b>Install</b>.</li>
+    <li>In a chat, type <code>@</code> and pick AVPP, then say the start line. ChatGPT asks you to <b>approve</b> AVPP once per conversation, when the session starts: tap allow.</li>
+  </ol></details>
+  <details class="setup"><summary>No connector? Any AI chat works</summary>
+    <p>On your practice page, use “copy the brief” and paste it into any AI chat. You won't get the live page or saved results, but the roleplay and coaching work the same.</p>
+    <p>You can also skip this page entirely: tell your connected AI “I want to practise AV outreach with AVPP”. It will set up a session and give you the practice page link.</p>
+  </details>
+
+  <footer>
+    <p>AVPP is free and open source (<a href="https://github.com/blakesims/av-practice-portal" target="_blank" rel="noopener">GitHub</a>), built for the AV volunteer community. The flowchart, guidance and videos belong to <a href="https://www.anonymousforthevoiceless.org" target="_blank" rel="noopener">Anonymous for the Voiceless</a> and are used with permission. Flowchart: AV Outreach Protocol, <span id="pdate"></span>.</p>
+    <p><b>Privacy.</b> No account and no personal data needed. We store what you set up and the debrief your AI sends at the end (outcome, steps, coaching notes), never a transcript. Feedback goes privately to the team. IP addresses aren't stored.</p>
+    <p>The AI's coaching is its own assessment. It can be wrong; AV's training and your organisers come first.</p>
+  </footer>
+</div>
+<script src="/assets/home.js"></script>
+<script src="/assets/feedback.js"></script>
+</body></html>
