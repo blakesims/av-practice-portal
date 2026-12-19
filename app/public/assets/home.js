@@ -55,7 +55,7 @@ function summary() {
   if (d) for (const b of $("timing").children) { b.classList.toggle("on", b.dataset.v === timing); b.disabled = !d.timings.includes(b.dataset.v); }
   $("start").disabled = !cfg;
   let s = "Pick a character or an objection.";
-  if (cfg?.character) { const c = O.characters.find((x) => x.id === cfg.character); s = `${O.modes.find((m) => m.id === mode).title} with ${c.name}, ${c.display.toLowerCase()}.`; }
+  if (cfg?.character) { const c = O.characters.find((x) => x.id === cfg.character); s = `${O.modes.find((m) => m.id === mode).title} with ${c.name}, ${c.display.charAt(0).toLowerCase() + c.display.slice(1)}.`; }
   if (d) s = `Drill: ${d.title}, raised ${timing}.`;
   if (cfg?.mode === "free-chat") s = "Free chat with a coach.";
   $("sum").textContent = s;

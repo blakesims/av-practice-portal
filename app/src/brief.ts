@@ -68,7 +68,7 @@ export function describeConfig(c: Content, cfg: SessionConfig): string {
   }
   if (mode.needs === "character") {
     const ch = c.characters.get(cfg.character ?? "");
-    return `${mode.title} with ${ch ? `${ch.name}, ${ch.display.toLowerCase()} (${ch.difficulty}/5)` : cfg.character}`;
+    return `${mode.title} with ${ch ? `${ch.name}, ${ch.display.charAt(0).toLowerCase() + ch.display.slice(1)} (${ch.difficulty}/5)` : cfg.character}`;
   }
   return mode.title;
 }
