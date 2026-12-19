@@ -1,0 +1,2712 @@
+# Timestamped index of teaching moments in the AV training videos, for the Cube Practice coach
+# ("watch how Paul handles this"). Compiled 2026-12-19.
+#
+# - Sources: source/videos/<folder>/ (transcript.md, captions.en.json3, metadata.json).
+# - start_s = time of the first caption word of the moment in captions.en.json3, minus 2 s of lead-in.
+#   end_s is approximate. url opens YouTube at start_s.
+# - Every quote was checked by script against the json3 caption words between start and end
+#   (case and punctuation ignored). Captions are YouTube auto-captions (00b is manual) with no speaker
+#   labels; who said what is inferred from context.
+# - steps = CURRENT protocol step numbers (AV Outreach Protocol, 2026-12-03), mapped by meaning. The example
+#   videos use older orders: old "possible to respect if using" = 4, "not your property" = 6,
+#   "biggest advantage" = 9, "victim's position / how fast" = 8, "anything stopping" = 10, "how many" = 11,
+#   "vegan from now" = 12, "defend" (asked after the commitment in the videos) = 7, card/chapter/cube = 13.
+# - objections = ids from out/objections.yaml. principles = AV core principles and control points
+#   (accountability, medium_of_truth, victims_position, call_to_action, what_you_say, how_you_say_it,
+#   who_you_say_it_to, how_long_you_say_it) and PRD §3.2 ids C1-C13.
+# - kind: example_step | example_objection | example_close | example_walkaway | teaching | qa.
+#   strength: strong = clean model example for a new volunteer; ok = useful but longer, messier or riskier.
+
+moments:
+- id: m-definition-should
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "02:37"
+  start_s: 157
+  end_s: 206
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=157s
+  kind: teaching
+  steps: [5]
+  objections: [veganism_is_just_diet]
+  principles: [what_you_say]
+  what_happens: Paul gives AV's modern wording of the definition and explains that 'should' makes veganism a justice
+    movement, not a suggestion or a diet.
+  quote: The ethical principle is that humans should live without exploiting other animals.
+  why_useful: The exact step 5 definition, with the reason behind each word, so you can say it without notes.
+  strength: strong
+  caveats: [Masterclass definition says 'ethical principle'; the Dec 2026 protocol says 'a justice movement bound
+      by the principle']
+- id: m-health-environment-separate
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "04:03"
+  start_s: 243
+  end_s: 356
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=243s
+  kind: teaching
+  steps: [9]
+  objections: [environment, health_as_benefit]
+  principles: [what_you_say, C9]
+  what_happens: Paul explains why health and environment arguments are separate causes, and why the environment
+    argument quietly centres humans.
+  quote: Veganism has nothing to do with human health, which is another way of saying human rights.
+  why_useful: Explains why you never sell veganism on health or the planet, even when the person brings it up.
+  strength: strong
+  caveats: []
+- id: m-core-accountability
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "09:46"
+  start_s: 586
+  end_s: 682
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=586s
+  kind: teaching
+  steps: [2, 3, 4]
+  objections: [already_know]
+  principles: [accountability]
+  what_happens: 'Core principle 1: people already have the information; what is missing is someone holding them
+    accountable for the gap between ''animals deserve respect'' and what they do.'
+  quote: Holding people accountable is what's missing in society.
+  why_useful: 'The reason steps 2 to 4 exist: you are confronting a contradiction, not educating.'
+  strength: strong
+  caveats: []
+- id: m-core-victims-position
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "11:27"
+  start_s: 687
+  end_s: 747
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=687s
+  kind: teaching
+  steps: [8]
+  objections: [culture_tradition, health_protein_general]
+  principles: [victims_position, C10]
+  what_happens: 'Core principle 2: excuses like ''we''ve always done this'' or ''I need it for nutrition'' only
+    work from the victimiser''s side; put them in the victim''s place, as often as needed.'
+  quote: it's very easy to justify everything from the victimizer's point of view.
+  why_useful: The one tool that answers almost any excuse, and permission to use it several times in one conversation.
+  strength: strong
+  caveats: []
+- id: m-core-call-to-action
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "12:29"
+  start_s: 749
+  end_s: 822
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=749s
+  kind: teaching
+  steps: [12]
+  objections: [difficulty_big_step, cut_down_reduce]
+  principles: [call_to_action]
+  what_happens: 'Core principle 3: change is a set of small daily choices (grocery store, menu, ChatGPT), so ''it
+    takes time'' is gaslighting; thousands go vegan on the spot.'
+  quote: This is not just food for thought. So you need to change right now.
+  why_useful: 'What to believe going into step 12: ''now'' is realistic, so don''t accept ''later''.'
+  strength: strong
+  caveats: []
+- id: m-avoid-distractions
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "14:18"
+  start_s: 858
+  end_s: 925
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=858s
+  kind: teaching
+  steps: []
+  objections: [plants_feel_pain, natural_food_chain, culture_tradition, health_protein_general]
+  principles: [what_you_say, C2]
+  what_happens: 'Control point ''what you say'': stick to the three principles, treat the common excuses as distractions,
+    and keep control of the conversation because it is never neutral.'
+  quote: But plants have feelings, too. Nutrition though, circle of life, we've always done this. These are all
+    distractions.
+  why_useful: A one-line list of the distractions you should not debate, and the rule that you, not they, steer.
+  strength: strong
+  caveats: []
+- id: m-reading-the-room
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "15:27"
+  start_s: 927
+  end_s: 1013
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=927s
+  kind: teaching
+  steps: [1]
+  objections: []
+  principles: [how_you_say_it]
+  what_happens: 'Control point ''how you say it'': read the room (open with what you see if they look upset), speak
+    confidently, and speak the way you''d want to be represented as the victim.'
+  quote: I can see that you are upset. I can see that you're sad from watching this footage.
+  why_useful: Shows an alternative opener for step 1 when someone is visibly upset, and the tone AV expects.
+  strength: strong
+  caveats: []
+- id: m-three-strikes
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "16:54"
+  start_s: 1014
+  end_s: 1094
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1014s
+  kind: teaching
+  steps: []
+  objections: [indifference_dodge, troll_mockery]
+  principles: [who_you_say_it_to, C12]
+  what_happens: 'Control point ''who you say it to'': the three-strikes rule, and why walking away tells them at
+    least one vegan would not put up with it.'
+  quote: So if they give you three excuses and you address the excuses successfully and they still don't listen
+  why_useful: 'The rule for when to stop: three excuses answered well and still no movement means walk away.'
+  strength: strong
+  caveats: []
+- id: m-how-long
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "18:12"
+  start_s: 1092
+  end_s: 1142
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1092s
+  kind: teaching
+  steps: [13]
+  objections: []
+  principles: [how_long_you_say_it, C1]
+  what_happens: 'Control point ''how long you say it'': long conversations imply the issue is complicated; once
+    they agree, get them to join and move on.'
+  quote: So get to the point and move on.
+  why_useful: Why short answers beat long explanations, even with a receptive person.
+  strength: strong
+  caveats: []
+- id: m-why-not-how
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "28:02"
+  start_s: 1682
+  end_s: 1739
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1682s
+  kind: teaching
+  steps: [10]
+  objections: [health_protein_general, difficulty_big_step]
+  principles: [C9, how_long_you_say_it]
+  what_happens: Ask questions rather than make statements, and focus on why, not how; the how is on Google and ChatGPT.
+  quote: I focused on why more than how. Because people already know how to be vegan
+  why_useful: The principle behind 'I'm here for the why, not the how' when someone asks about nutrients.
+  strength: strong
+  caveats: []
+- id: m-vegetarians
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "28:55"
+  start_s: 1735
+  end_s: 1835
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1735s
+  kind: teaching
+  steps: [1, 5]
+  objections: [vegetarian_already]
+  principles: [what_you_say]
+  what_happens: 'How to respond to ''Don''t worry, I''m vegetarian'': vegetarian is a diet, not an ethical principle,
+    no closer to vegan than paleo.'
+  quote: Oh, you're exactly who we need to talk to.
+  why_useful: A ready reply when someone opens with 'I'm vegetarian, I'm on your side'.
+  strength: strong
+  caveats: []
+- id: m-pandering
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "31:12"
+  start_s: 1872
+  end_s: 1934
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1872s
+  kind: teaching
+  steps: [3]
+  objections: []
+  principles: [C5, C8, how_you_say_it]
+  what_happens: Don't say 'you're a smart, compassionate person' or 'you don't want to disrespect animals'; ask
+    'Do you respect animals or not?' and let them answer.
+  quote: So, ask them the question, Do you respect animals or not? Let them show you who they are.
+  why_useful: 'The clearest statement of step 3: ask, don''t answer for them or flatter them.'
+  strength: strong
+  caveats: []
+- id: m-lip-service
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "32:09"
+  start_s: 1929
+  end_s: 1954
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1929s
+  kind: teaching
+  steps: [12]
+  objections: [lip_service_support]
+  principles: [call_to_action]
+  what_happens: '''I respect what you''re doing'' and ''I support you'' without changing is pandering and lip service.'
+  quote: When people say they support you, but they're not willing to change. That's pandering.
+  why_useful: Helps you recognise praise as a dodge at step 12 instead of a win.
+  strength: strong
+  caveats: []
+- id: m-health-line
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "32:32"
+  start_s: 1952
+  end_s: 1993
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1952s
+  kind: teaching
+  steps: [10]
+  objections: [health_protein_general]
+  principles: [C9, C11]
+  what_happens: 'AV''s one-line answer to a genuine health question, plus ''you''re talking to a vegan'', then stop:
+    no back-and-forth over studies.'
+  quote: The science is on our side when it comes to plant-based diets, being healthy, and there are plenty of vegan
+    athletes
+  why_useful: The exact health line to use, and the rule to keep it to one line.
+  strength: strong
+  caveats: []
+- id: m-unacceptable-terms
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "33:11"
+  start_s: 1991
+  end_s: 2109
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=1991s
+  kind: teaching
+  steps: []
+  objections: [cut_down_reduce]
+  principles: [what_you_say]
+  what_happens: 'Words to avoid: carnism, carnivore, meat eater, omnivore, baby steps, plant-based, ''it'' for animals,
+    ''owner''.'
+  quote: If you're not a baby, then you don't need to be taking baby steps.
+  why_useful: The vocabulary list the coach checks against.
+  strength: ok
+  caveats: []
+- id: m-let-them-go
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "38:18"
+  start_s: 2298
+  end_s: 2322
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=2298s
+  kind: teaching
+  steps: [13]
+  objections: []
+  principles: [who_you_say_it_to, C12]
+  what_happens: If someone is closed or says 'I've got to catch my train', give them a card, say what you can and
+    let them go.
+  quote: That's fine. Let them go. Don't chase after them.
+  why_useful: Shows that letting a closed person go quickly is correct, not a failure.
+  strength: strong
+  caveats: []
+- id: m-responsible-not-supporting
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "38:40"
+  start_s: 2320
+  end_s: 2356
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=2320s
+  kind: teaching
+  steps: [4, 11]
+  objections: []
+  principles: [accountability, what_you_say]
+  what_happens: Say 'you are responsible for this' or 'this is happening because of you', not 'you're supporting
+    / contributing to this'.
+  quote: Stop saying you're contributing to this or you're supporting this
+  why_useful: A one-word fix that makes the accountability land.
+  strength: strong
+  caveats: []
+- id: m-qa-good-person
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "41:43"
+  start_s: 2503
+  end_s: 2554
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=2503s
+  kind: qa
+  steps: [12]
+  objections: [already_know]
+  principles: [accountability, C8]
+  what_happens: Asked how to stay optimistic without pandering, Paul suggests 'you seem like a good person, but
+    unless you change...' and the question 'what kind of person does it make you?'
+  quote: What kind of person does it make you to understand everything and still not change?
+  why_useful: A question for someone who agrees with everything but won't commit.
+  strength: strong
+  caveats: []
+- id: m-qa-too-aggressive
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "44:49"
+  start_s: 2689
+  end_s: 2783
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=2689s
+  kind: qa
+  steps: []
+  objections: []
+  principles: [medium_of_truth, how_you_say_it, who_you_say_it_to]
+  what_happens: A new activist worries the flowchart is too aggressive; Paul says the flowchart is direct, not aggressive,
+    the discomfort is the truth, and three strikes protects activists' mental health.
+  quote: I think that the truth itself is uncomfortable to hear and we shouldn't shy away from saying the truth
+  why_useful: 'Useful if you worry you''re being too harsh: direct is not aggressive.'
+  strength: strong
+  caveats: []
+- id: m-qa-no-handshake
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "48:36"
+  start_s: 2916
+  end_s: 2944
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=2916s
+  kind: qa
+  steps: [12]
+  objections: [ill_try_hope_think]
+  principles: [call_to_action]
+  what_happens: AV now expects a clear declaration; 'I'll think about it / I'll try / maybe' gets no handshake.
+  quote: Can I get a handshake? No, I will not shake your hand out of respect for your victims.
+  why_useful: 'Shows the handshake rule: no handshake for anything less than ''vegan from now''.'
+  strength: strong
+  caveats: []
+- id: m-qa-how-to-walk-away
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "50:12"
+  start_s: 3012
+  end_s: 3027
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=3012s
+  kind: qa
+  steps: []
+  objections: [troll_mockery, indifference_dodge]
+  principles: [C12, how_long_you_say_it]
+  what_happens: 'How to leave a troll: literally walk away; nothing witty needed, or ''You''re wasting my time.'''
+  quote: Just walking away is the statement.
+  why_useful: The whole exit move in one sentence.
+  strength: strong
+  caveats: []
+- id: m-qa-religion
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "50:40"
+  start_s: 3040
+  end_s: 3094
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=3040s
+  kind: qa
+  steps: [4, 8]
+  objections: [religion_dominion, culture_tradition]
+  principles: [victims_position, C10]
+  what_happens: For religious justifications, Paul uses the victim's position framed as his own belief, and avoids
+    scripture entirely.
+  quote: What if it was my belief that you exist for me to use on special holidays or for any other reason?
+  why_useful: Shows how to answer 'my religion allows it' without a theology debate.
+  strength: strong
+  caveats: []
+- id: m-qa-halal
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "52:10"
+  start_s: 3130
+  end_s: 3150
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=3130s
+  kind: qa
+  steps: [4, 8]
+  objections: [humane_killing_halal, religion_dominion]
+  principles: [victims_position]
+  what_happens: Paul admits his sharper religious lines 'very rarely' work; the victim's position works, e.g. on
+    'halal is kind'.
+  quote: Would you find that acceptable if I kill you in a halal way?
+  why_useful: Shows the one-line answer to 'we kill them kindly'.
+  strength: strong
+  caveats: []
+- id: m-qa-staying-calm
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "53:03"
+  start_s: 3183
+  end_s: 3255
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=3183s
+  kind: qa
+  steps: []
+  objections: [troll_mockery]
+  principles: [how_you_say_it, medium_of_truth]
+  what_happens: 'How Paul stays calm with trolls: speak as you''d want to be spoken for as the victim, and channel
+    anger into effectiveness.'
+  quote: If I was in their position, I would want people who defend me to be poised and composed in total control.
+  why_useful: An anchor for when you feel triggered mid-conversation.
+  strength: strong
+  caveats: []
+- id: m-qa-free-range-eggs
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "1:00:37"
+  start_s: 3637
+  end_s: 3802
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=3637s
+  kind: qa
+  steps: [4, 6]
+  objections: [backyard_gifted_eggs, humane_farming_small_farm]
+  principles: [victims_position]
+  what_happens: 'Answer to a colleague''s gifted free-range eggs: the issue is being property; such edge cases show
+    they have nothing to stand on; and don''t make it about paying.'
+  quote: even if a slave or someone who was viewed as property of someone else's is treated better than other slaves,
+    they're still viewed as slaves.
+  why_useful: Ready answer for 'my hens are free and happy' or 'the eggs were a gift'.
+  strength: strong
+  caveats: []
+- id: m-qa-power-away
+  video: 00a-outreach-masterclass
+  youtube_id: 1K6dCArEcR0
+  title: AV Outreach Masterclass — 2025
+  start: "1:04:58"
+  start_s: 3898
+  end_s: 3980
+  url: https://www.youtube.com/watch?v=1K6dCArEcR0&t=3898s
+  kind: qa
+  steps: []
+  objections: [troll_mockery]
+  principles: [how_long_you_say_it, medium_of_truth, C12]
+  what_happens: Paul describes repeating a parting shot to a rude pair and says once is enough; it's not personal,
+    they are reacting to the truth.
+  quote: If you're going to say something like what I said to those people, say it and move on.
+  why_useful: Explains why you say a parting line once at most and then go straight back to outreach.
+  strength: strong
+  caveats: []
+- id: b-four-controls
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "01:06"
+  start_s: 66
+  end_s: 79
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=66s
+  kind: teaching
+  steps: []
+  objections: []
+  principles: [what_you_say, how_you_say_it, who_you_say_it_to, how_long_you_say_it]
+  what_happens: 'The four control points: what you say, how you say it, who you say it to, how long you say it.'
+  quote: There are exactly four things that you can control.
+  why_useful: The quickest overview of the four things the coach grades you on.
+  strength: strong
+  caveats: []
+- id: b-core-accountability
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "01:17"
+  start_s: 77
+  end_s: 120
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=77s
+  kind: teaching
+  steps: [2, 3, 4]
+  objections: [already_know]
+  principles: [accountability]
+  what_happens: 'Core principle 1 in 40 seconds: accountability, not awareness; most people will try to deflect,
+    and inactive vegans need it too.'
+  quote: we are not here to give people education and make them aware. We are here to hold non-vegans and vegans
+    accountable.
+  why_useful: Short version of why you hold the person to their own words.
+  strength: strong
+  caveats: []
+- id: b-victims-position-plants
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "01:58"
+  start_s: 118
+  end_s: 134
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=118s
+  kind: teaching
+  steps: [8]
+  objections: [plants_feel_pain]
+  principles: [victims_position, C10]
+  what_happens: 'Core principle 2: whatever the excuse, reflect it back with them as the victim; example with ''plants
+    have feelings''.'
+  quote: plants have feelings. How would you feel if I use that excuse in order to exploit you? It's that simple.
+  why_useful: A 14-second recipe for answering any excuse.
+  strength: strong
+  caveats: []
+- id: b-call-to-action
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "02:17"
+  start_s: 137
+  end_s: 153
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=137s
+  kind: teaching
+  steps: [12]
+  objections: [ill_try_hope_think, lip_service_support]
+  principles: [call_to_action, C3]
+  what_happens: 'Core principle 3: if they say ''thanks for something to consider'', remind them they already agreed
+    nothing valid stops them and that, as the victim, they''d need immediate action.'
+  quote: when people say, Thank you for giving me something to consider, make sure you remind them
+  why_useful: What to say when someone thanks you for 'food for thought' instead of committing.
+  strength: strong
+  caveats: []
+- id: b-control-and-check-in
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "02:36"
+  start_s: 156
+  end_s: 196
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=156s
+  kind: teaching
+  steps: []
+  objections: []
+  principles: [how_you_say_it, what_you_say]
+  what_happens: Stay in control of the conversation (it's never neutral) and check in after each point.
+  quote: Do you agree with that? Does that make sense? Do you understand what I'm saying?
+  why_useful: The check-in questions that keep the person with you at every step.
+  strength: strong
+  caveats: []
+- id: b-three-strikes
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "03:14"
+  start_s: 194
+  end_s: 222
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=194s
+  kind: teaching
+  steps: []
+  objections: [indifference_dodge]
+  principles: [who_you_say_it_to, C12]
+  what_happens: Focus on reachable people; three excuses answered and still not caring means you're wasting your
+    time.
+  quote: after three excuses that they've given you, if you've successfully addressed them and they're still not
+    caring about your responses
+  why_useful: The three-strikes rule in one breath.
+  strength: strong
+  caveats: []
+- id: b-keep-it-short
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "03:40"
+  start_s: 220
+  end_s: 242
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=220s
+  kind: teaching
+  steps: []
+  objections: []
+  principles: [how_long_you_say_it, C1]
+  what_happens: Keep it short even with receptive people; long arguments imply justice is up for debate.
+  quote: do not get dragged into long argumentative back and forth
+  why_useful: Why short, sharp replies are the standard.
+  strength: strong
+  caveats: []
+- id: b-exploitation-not-killing
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "04:29"
+  start_s: 269
+  end_s: 302
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=269s
+  kind: teaching
+  steps: [1]
+  objections: [backyard_gifted_eggs, companies_responsible]
+  principles: [what_you_say]
+  what_happens: 'How to explain the screens and frame step 1: talk about exploitation, not industries, paying, abuse
+    or killing.'
+  quote: Not abuse, not suffering, not killing. Killing is like the seventh worst thing that happens to animals.
+    Exploitation covers everything.
+  why_useful: Why every step uses the word exploitation.
+  strength: strong
+  caveats: []
+- id: b-approach-direct
+  video: 00b-volunteer-briefing
+  youtube_id: GH12MRpIAuM
+  title: Anonymous for the Voiceless - Volunteer Briefing
+  start: "08:33"
+  start_s: 513
+  end_s: 545
+  url: https://www.youtube.com/watch?v=GH12MRpIAuM&t=513s
+  kind: teaching
+  steps: [1]
+  objections: []
+  principles: [how_you_say_it, how_long_you_say_it]
+  what_happens: Approach quickly and open with the step 1 question straight away, no small talk.
+  quote: just go, Hi, hello. How do you feel about humans exploiting other animals? Get straight to the point.
+  why_useful: Shows how fast step 1 should come.
+  strength: strong
+  caveats: []
+- id: v01-park-reducing-opener
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "00:00"
+  start_s: 0
+  end_s: 15
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=0s
+  kind: example_step
+  steps: [1, 2, 4]
+  objections: [cut_down_reduce]
+  principles: [C2, how_long_you_say_it]
+  what_happens: He opens with 'I'll have a couple of days without meat'; Paul doesn't comment and goes straight
+    to the respect and contradiction questions.
+  quote: So you agree that humans should respect other animals?
+  why_useful: Shows parking a 'cutting down' opener without comment and landing step 2 and the contradiction in
+    under 15 seconds.
+  strength: strong
+  caveats: ['older step order: says ''using'' rather than ''exploiting'' at step 1']
+- id: v01-definition-property
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "00:14"
+  start_s: 14
+  end_s: 40
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=14s
+  kind: example_step
+  steps: [5, 6]
+  objections: []
+  principles: [what_you_say]
+  what_happens: Definition, what it means in practice, then 'do you agree they are not your property?' and 'so you
+    already agree with veganism'.
+  quote: So do you agree that they do not exist as your property or your slaves or your objects?
+  why_useful: A clean step 5 into step 6.
+  strength: strong
+  caveats: []
+- id: v01-biggest-advantage
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "00:39"
+  start_s: 39
+  end_s: 64
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=39s
+  kind: example_step
+  steps: [9]
+  objections: []
+  principles: [accountability]
+  what_happens: 'Older ''biggest advantage'' step: one more human for justice, and you''ll stop being a hypocrite.'
+  quote: For the victims, they'll have one more human animal who represents justice for them.
+  why_useful: The content of step 9 (why live vegan from now) in Paul's words.
+  strength: ok
+  caveats: ['older step order: ''biggest advantage'' wording for current step 9']
+- id: v01-doing-less-urgency
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "01:08"
+  start_s: 68
+  end_s: 97
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=68s
+  kind: example_objection
+  steps: [8]
+  objections: [cut_down_reduce]
+  principles: [victims_position, C10]
+  what_happens: 'After he agrees it should end immediately, Paul returns to his earlier ''days without meat'': as
+    a victim you''d only accept it stopping, not happening less.'
+  quote: you wouldn't accept me doing this less to you.
+  why_useful: Shows answering 'I'm cutting down' once urgency is agreed, using the victim's position.
+  strength: strong
+  caveats: []
+- id: v01-lock-nothing-stopping
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "01:38"
+  start_s: 98
+  end_s: 130
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=98s
+  kind: example_step
+  steps: [10, 11]
+  objections: []
+  principles: [C3]
+  what_happens: 'He answers vaguely; Paul pins it down: nothing significant stops you, only yourself; then ''how
+    many more animals, zero or more?'''
+  quote: But do you agree that there's nothing significant that's actually stopping you from being vegan?
+  why_useful: Shows the lock-in at step 10 that makes step 12 hard to dodge later.
+  strength: strong
+  caveats: []
+- id: v01-ill-try
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "02:10"
+  start_s: 130
+  end_s: 159
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=130s
+  kind: example_objection
+  steps: [12]
+  objections: [ill_try_hope_think]
+  principles: [victims_position, C10]
+  what_happens: '''I can try'' is met with the victim''s position, then ''trying fits a diet or fitness regime,
+    this is an injustice''.'
+  quote: would you accept I'll try from your victimizers, or would you only accept them saying I'll stop?
+  why_useful: The standard reply to 'I'll try' at step 12.
+  strength: strong
+  caveats: []
+- id: v01-be-who-you-are
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "02:40"
+  start_s: 160
+  end_s: 206
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=160s
+  kind: example_objection
+  steps: [12]
+  objections: [pressure_dont_tell_me, difficulty_big_step]
+  principles: [C3, victims_position]
+  what_happens: 'He feels ''put on the spot''; Paul: you already say you respect animals, just choose the vegan
+    option, and imagine how hard it is for the victims.'
+  quote: I'm not asking you to change who you are. I'm asking you to be who you are.
+  why_useful: Shows turning 'you're putting me on the spot' into their own values plus the difficulty inversion.
+  strength: strong
+  caveats: []
+- id: v01-not-a-promise-to-me
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "03:27"
+  start_s: 207
+  end_s: 253
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=207s
+  kind: example_objection
+  steps: [12]
+  objections: [no_promises, lip_service_support]
+  principles: [call_to_action, medium_of_truth]
+  what_happens: He says he could just say 'vegan from now' and walk off; Paul says the promise is between him and
+    his victims, and he must decide now before the world talks him out of it.
+  quote: this is not a promise that you're making to me. Forget about me.
+  why_useful: Shows taking yourself out of the commitment so it isn't about pleasing the activist.
+  strength: strong
+  caveats: []
+- id: v01-nothing-compares
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "04:57"
+  start_s: 297
+  end_s: 350
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=297s
+  kind: example_objection
+  steps: [12]
+  objections: [discipline_addiction_tried]
+  principles: [accountability]
+  what_happens: He says everyone fails to do things they should; Paul separates personal discipline (only hurts
+    you) from injustice.
+  quote: But there is nothing that even compares to this in terms of morality.
+  why_useful: Shows separating self-discipline from an injustice to others.
+  strength: ok
+  caveats: [long exchange; uses a 'kicking children' comparison]
+- id: v01-humans-vs-animals
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "06:43"
+  start_s: 403
+  end_s: 434
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=403s
+  kind: example_objection
+  steps: [9]
+  objections: [humans_more_important, human_issues_whataboutism]
+  principles: [what_you_say]
+  what_happens: He poses 'save a billion humans or a trillion animals?'; Paul refuses the hypothetical and says
+    it reduces the seriousness.
+  quote: Yeah, but no one's asking you to make that decision. And by saying that, you're reducing the seriousness
+    of this.
+  why_useful: Shows refusing a humans-versus-animals hypothetical in one line.
+  strength: strong
+  caveats: ['follows a long statistics exchange with crosstalk (05:51-06:44)']
+- id: v01-handshake-defend
+  video: 01-how-to-break-through-human-supremacist-conditioning
+  youtube_id: n9Y1GStXSvE
+  title: How to Break Through Human Supremacist Conditioning
+  start: "07:32"
+  start_s: 452
+  end_s: 493
+  url: https://www.youtube.com/watch?v=n9Y1GStXSvE&t=452s
+  kind: example_close
+  steps: [12, 7]
+  objections: []
+  principles: [call_to_action]
+  what_happens: Commitment and handshake, then straight to 'deserve to be actively defended' and 'don't be a passive
+    consumer of vegan products'.
+  quote: do you also agree that they deserve to be actively defended like what we are doing, speaking up for them?
+  why_useful: Shows the handshake and the move from vegan to activist.
+  strength: strong
+  caveats: ['older step order: defend comes after the commitment, current protocol has it at step 7']
+- id: v02-is-that-respect
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "00:00"
+  start_s: 0
+  end_s: 19
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=0s
+  kind: example_step
+  steps: [1, 2, 4]
+  objections: []
+  principles: [C1, C6]
+  what_happens: When he asks 'what do you mean?' at the contradiction question, Paul rephrases with skin and flesh
+    and gets 'that's disrespect'.
+  quote: Like if you're using animals, if you're using them for their skin or their flesh, is that respect?
+  why_useful: Shows rephrasing step 4 concretely instead of explaining.
+  strength: strong
+  caveats: []
+- id: v02-definition-objects
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "00:17"
+  start_s: 17
+  end_s: 45
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=17s
+  kind: example_step
+  steps: [5, 6]
+  objections: []
+  principles: [what_you_say]
+  what_happens: Definition and meaning in two sentences, then the 'not your objects' question.
+  quote: Do you agree that they're not your objects or your slaves or your resources?
+  why_useful: A 25-second model of steps 5 and 6.
+  strength: strong
+  caveats: []
+- id: v02-work-buddies
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "01:41"
+  start_s: 101
+  end_s: 135
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=101s
+  kind: example_objection
+  steps: [11, 10]
+  objections: [family_social]
+  principles: [C3]
+  what_happens: 'He agrees on zero, then says eating out with work buddies makes it hard; Paul: it''s possible,
+    it''s a choice, so nothing is stopping you?'
+  quote: It is possible, but it's a choice you have to make.
+  why_useful: Shows answering a social barrier in one line and closing step 10.
+  strength: strong
+  caveats: ['older step order: ''how many'' asked before ''anything stopping''']
+- id: v02-ill-try
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "02:14"
+  start_s: 134
+  end_s: 152
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=134s
+  kind: example_objection
+  steps: [12]
+  objections: [ill_try_hope_think]
+  principles: [victims_position, C10]
+  what_happens: '''I try'' gets ''nothing''s stopping you'' plus the victim''s position; he answers that as a victim
+    he''d want it to stop.'
+  quote: would you accept humans saying, I'll try?
+  why_useful: A 20-second version of the 'I'll try' reply.
+  strength: strong
+  caveats: []
+- id: v02-act-that-way
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "02:34"
+  start_s: 154
+  end_s: 175
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=154s
+  kind: example_objection
+  steps: [12, 3]
+  objections: [ill_try_hope_think]
+  principles: [C3]
+  what_happens: He says yes but slides back to 'later I try'; Paul asks 'Do you respect animals or not?' and 'is
+    that too much to ask?', then gets the commitment.
+  quote: so I'm only asking you to act that way.
+  why_useful: Shows using their own 'I respect animals' to close.
+  strength: strong
+  caveats: []
+- id: v02-difficulty-after-commit
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "02:49"
+  start_s: 169
+  end_s: 205
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=169s
+  kind: example_close
+  steps: [12]
+  objections: [difficulty_big_step]
+  principles: [victims_position]
+  what_happens: 'After the handshake Paul prepares him for hard moments: you have privilege and choice, they''re
+    at your mercy.'
+  quote: in those moments, imagine how difficult it is for the animals.
+  why_useful: Shows bracing a new vegan against relapse right after the commitment.
+  strength: strong
+  caveats: []
+- id: v02-defend-voice
+  video: 02-how-to-create-a-vegan-activist-in-5-minutes
+  youtube_id: 96vQWcSxxIQ
+  title: How to Create a Vegan Activist in 5 Minutes
+  start: "03:23"
+  start_s: 203
+  end_s: 234
+  url: https://www.youtube.com/watch?v=96vQWcSxxIQ&t=203s
+  kind: example_close
+  steps: [7, 13]
+  objections: []
+  principles: [call_to_action]
+  what_happens: Defend question, 'use your voice', then where do you live and the local Swiss chapters.
+  quote: please don't be a passive consumer of vegan products and services.
+  why_useful: Short model of defend plus opportunities.
+  strength: strong
+  caveats: ['older step order: defend after commitment']
+- id: v03-reassert-step1
+  video: 03-when-they-don-t-show-empathy
+  youtube_id: 3WhCqcHo9_c
+  title: When They Don't Show Empathy
+  start: "00:00"
+  start_s: 0
+  end_s: 12
+  url: https://www.youtube.com/watch?v=3WhCqcHo9_c&t=0s
+  kind: example_objection
+  steps: [1]
+  objections: [indifference_dodge]
+  principles: [what_you_say]
+  what_happens: He answers 'I'm eating meat as well'; Paul points out he didn't answer and asks again.
+  quote: Yeah, that's why I'm asking you this question, but you didn't answer it.
+  why_useful: Shows calmly reasserting a dodged question.
+  strength: strong
+  caveats: []
+- id: v03-no-empathy-victims-position
+  video: 03-when-they-don-t-show-empathy
+  youtube_id: 3WhCqcHo9_c
+  title: When They Don't Show Empathy
+  start: "00:08"
+  start_s: 8
+  end_s: 24
+  url: https://www.youtube.com/watch?v=3WhCqcHo9_c&t=8s
+  kind: example_objection
+  steps: [1, 8]
+  objections: [indifference_dodge]
+  principles: [victims_position, C10]
+  what_happens: '''I don''t know how I feel'' is met straight away with the victim''s position.'
+  quote: since you're unable to show empathy, what if you were in their situation?
+  why_useful: Shows using the victim's position as early as step 1 when they show no empathy.
+  strength: strong
+  caveats: []
+- id: v03-diversion
+  video: 03-when-they-don-t-show-empathy
+  youtube_id: 3WhCqcHo9_c
+  title: When They Don't Show Empathy
+  start: "00:25"
+  start_s: 25
+  end_s: 56
+  url: https://www.youtube.com/watch?v=3WhCqcHo9_c&t=25s
+  kind: example_objection
+  steps: [1]
+  objections: [human_issues_whataboutism]
+  principles: [what_you_say]
+  what_happens: He says 'it's currently also happening' (to humans, apparently); Paul names it a diversion, asks
+    him to focus on his victims, and asks again until he says 'bad'.
+  quote: Oh, so then that's a diversion tactic that you're trying to use.
+  why_useful: Shows naming a deflection and asking the question again.
+  strength: strong
+  caveats: [what he means by 'currently also happening' is unclear in the captions]
+- id: v03-respect-everything
+  video: 03-when-they-don-t-show-empathy
+  youtube_id: 3WhCqcHo9_c
+  title: When They Don't Show Empathy
+  start: "00:53"
+  start_s: 53
+  end_s: 65
+  url: https://www.youtube.com/watch?v=3WhCqcHo9_c&t=53s
+  kind: example_objection
+  steps: [2]
+  objections: [human_issues_whataboutism]
+  principles: [what_you_say]
+  what_happens: '''Humans should respect everything'' is accepted in one word and narrowed back to animals.'
+  quote: Yes, but I'm here to only talk about your relationship with other animals on this planet.
+  why_useful: Shows keeping step 2 on animals without arguing.
+  strength: strong
+  caveats: []
+- id: v03-walk-away
+  video: 03-when-they-don-t-show-empathy
+  youtube_id: 3WhCqcHo9_c
+  title: When They Don't Show Empathy
+  start: "01:03"
+  start_s: 63
+  end_s: 113
+  url: https://www.youtube.com/watch?v=3WhCqcHo9_c&t=63s
+  kind: example_walkaway
+  steps: [4]
+  objections: [indifference_dodge]
+  principles: [who_you_say_it_to, C12]
+  what_happens: He answers questions with questions and 'I don't know'; Paul defines exploitation once, asks twice
+    more, then walks away.
+  quote: All right, I'm going to walk away.
+  why_useful: 'A model walk-away: fair chances, then out without arguing.'
+  strength: strong
+  caveats: []
+- id: v04-every-culture
+  video: 04-3-strikes-and-you-re-out
+  youtube_id: 04Kg7uGze8k
+  title: 3 Strikes and You're Out
+  start: "00:00"
+  start_s: 0
+  end_s: 15
+  url: https://www.youtube.com/watch?v=04Kg7uGze8k&t=0s
+  kind: example_objection
+  steps: [1]
+  objections: [culture_tradition]
+  principles: [what_you_say]
+  what_happens: '''In my culture we''ve always done this'' is answered in one line, then the step 1 question again.'
+  quote: Every culture exploits animals. Your culture is not different.
+  why_useful: Shows neutralising 'my culture' in one sentence.
+  strength: strong
+  caveats: []
+- id: v04-victim-victimizer
+  video: 04-3-strikes-and-you-re-out
+  youtube_id: 04Kg7uGze8k
+  title: 3 Strikes and You're Out
+  start: "00:11"
+  start_s: 11
+  end_s: 40
+  url: https://www.youtube.com/watch?v=04Kg7uGze8k&t=11s
+  kind: example_objection
+  steps: [1, 8]
+  objections: [indifference_dodge]
+  principles: [accountability, victims_position]
+  what_happens: He 'sees reality differently'; Paul names the roles (victim, victimiser) and asks how he'd see it
+    as the victim.
+  quote: they are the victims. And if you're not vegan, you're the victimizer.
+  why_useful: Shows answering 'different perspective' by naming who is the victim.
+  strength: ok
+  caveats: []
+- id: v04-just-a-game
+  video: 04-3-strikes-and-you-re-out
+  youtube_id: 04Kg7uGze8k
+  title: 3 Strikes and You're Out
+  start: "00:36"
+  start_s: 36
+  end_s: 57
+  url: https://www.youtube.com/watch?v=04Kg7uGze8k&t=36s
+  kind: example_walkaway
+  steps: [8]
+  objections: [troll_mockery, indifference_dodge]
+  principles: [C12, who_you_say_it_to]
+  what_happens: 'Third strike: ''reality is just a game''; one victim''s-position question, ''still just a game'',
+    and Paul ends it.'
+  quote: So, if I do that to you, that's just a game?
+  why_useful: Shows three strikes in under a minute.
+  strength: strong
+  caveats: [the walk-away itself is off camera; the clip ends]
+- id: v05-definition-practice
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "00:24"
+  start_s: 24
+  end_s: 50
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=24s
+  kind: example_objection
+  steps: [5, 6]
+  objections: [veganism_is_just_diet]
+  principles: [what_you_say]
+  what_happens: She defines veganism as not using anything from animals; Paul calls that the practice and gives
+    the principle, then 'not human property'.
+  quote: So, that's part of the practice or the action, but the definition is that it's an ethical principle
+  why_useful: Shows correcting a 'practice' definition without making them wrong.
+  strength: strong
+  caveats: []
+- id: v05-health-condition
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "01:41"
+  start_s: 101
+  end_s: 151
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=101s
+  kind: example_objection
+  steps: [10]
+  objections: [health_condition_specific]
+  principles: [C9]
+  what_happens: She names gastric issues and says only cow meat works; Paul asks a couple of probing questions.
+  quote: Have you ever done a plant-based diet for extended periods of time?
+  why_useful: Shows how a specific health claim sounds; compare with the shorter answer at 03:01.
+  strength: ok
+  caveats: ['Paul spends time on ''how'' questions here, which C9 warns against']
+- id: v05-organic-slaves
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "02:35"
+  start_s: 155
+  end_s: 181
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=155s
+  kind: example_objection
+  steps: [10, 4]
+  objections: [humane_farming_small_farm]
+  principles: [victims_position, C10]
+  what_happens: She mentions buying organic; Paul answers in one line, then asks if she'd accept what happens on
+    a small farm happening to her.
+  quote: Some slaves are treated better than other slaves, but they're still slaves at the end of the day.
+  why_useful: The standard one-liner for 'organic / proper treatment', then the victim's position.
+  strength: strong
+  caveats: []
+- id: v05-autoimmune-others
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "03:04"
+  start_s: 184
+  end_s: 215
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=184s
+  kind: example_objection
+  steps: [10]
+  objections: [hypothetical_others, health_condition_specific]
+  principles: [C9, C11]
+  what_happens: She cites people who can only eat cow meat; Paul gives the health line and 'surely one of the many
+    plant-based diets would work'.
+  quote: The science is on our side in terms of plant-based diets being adequate for all stages of life
+  why_useful: Shows the health line used on a 'people I know' case without debating it.
+  strength: strong
+  caveats: []
+- id: v05-obligation-why-not-how
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "03:35"
+  start_s: 215
+  end_s: 239
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=215s
+  kind: example_objection
+  steps: [10]
+  objections: [health_condition_specific]
+  principles: [C9, C3]
+  what_happens: Paul gets her to agree she has an obligation to figure out a plant-based diet, then says the how
+    matters less than the why.
+  quote: So, how to be vegan is not as important as why you need to be vegan.
+  why_useful: Shows moving a health worry from 'can I?' to 'I must work it out'.
+  strength: strong
+  caveats: []
+- id: v05-love-vs-respect
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "05:06"
+  start_s: 306
+  end_s: 324
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=306s
+  kind: example_objection
+  steps: [3]
+  objections: []
+  principles: [victims_position, what_you_say]
+  what_happens: 'She says she loves animals; Paul: love isn''t needed, respect is; if someone hates you they still
+    can''t exploit you.'
+  quote: You can hate them, but still you should respect them.
+  why_useful: Shows answering 'I'm an animal lover' by moving from love to respect.
+  strength: ok
+  caveats: [no catalogue id for 'I love animals']
+- id: v05-choice-imagine
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "05:22"
+  start_s: 322
+  end_s: 364
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=322s
+  kind: example_objection
+  steps: [10, 12]
+  objections: [health_condition_specific, difficulty_big_step]
+  principles: [victims_position, C10]
+  what_happens: Choice contrast, then 'if it's hard to watch, imagine living it' and 'if figuring out your diet
+    is hard, imagine their position'.
+  quote: You have a choice. Do they have any choice?
+  why_useful: Shows the choice contrast and the difficulty inversion together.
+  strength: strong
+  caveats: []
+- id: v05-lock-and-commit
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "06:03"
+  start_s: 363
+  end_s: 382
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=363s
+  kind: example_step
+  steps: [11, 10, 12]
+  objections: []
+  principles: [C3]
+  what_happens: Paul restates her two agreements (zero, nothing significant stopping her) and asks for the commitment;
+    she says yes.
+  quote: And there's nothing significant enough that stops you from being vegan. So, vegan from now?
+  why_useful: Shows closing by restating what they already agreed.
+  strength: strong
+  caveats: []
+- id: v05-one-person
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "06:20"
+  start_s: 380
+  end_s: 415
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=380s
+  kind: example_objection
+  steps: [7]
+  objections: [one_person_no_difference]
+  principles: [call_to_action]
+  what_happens: Talk turns to 'I'm only one person'; Paul answers with his own story and the one-line reply.
+  quote: if you don't change, you're one more person that makes sure nothing will change.
+  why_useful: The one-line answer to 'what difference can one person make?'
+  strength: strong
+  caveats: ['raised by her as what other people say, not as her own objection; speakers overlap']
+- id: v05-silent-vegan
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "06:54"
+  start_s: 414
+  end_s: 438
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=414s
+  kind: example_close
+  steps: [7]
+  objections: []
+  principles: [call_to_action]
+  what_happens: Defend question and 'speak up for them the way you'd want to be spoken up for'.
+  quote: Good, then don't be a silent vegan.
+  why_useful: Standard defend wording.
+  strength: strong
+  caveats: ['older step order: defend after commitment']
+- id: v05-card-call-to-action
+  video: 05-how-to-address-health-concerns-as-a-vegan-activist
+  youtube_id: T3iJk7RHr-U
+  title: How to Address Health Concerns as a Vegan Activist
+  start: "08:18"
+  start_s: 498
+  end_s: 556
+  url: https://www.youtube.com/watch?v=T3iJk7RHr-U&t=498s
+  kind: example_close
+  steps: [13]
+  objections: [already_know]
+  principles: [call_to_action]
+  what_happens: Card, local chapters and training; then Paul explains it's a call to action, not awareness, and
+    now her job is to change others.
+  quote: It's not just about awareness raising. This is about a call to action.
+  why_useful: Shows handing over the card with a clear task attached.
+  strength: ok
+  caveats: [fairly long]
+- id: v06-vegetarian-defer
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "00:07"
+  start_s: 7
+  end_s: 22
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=7s
+  kind: example_objection
+  steps: [1, 5]
+  objections: [vegetarian_already]
+  principles: [C2]
+  what_happens: '''I''m vegetarian'' gets one line and ''which I will explain in a moment'', then straight on to
+    step 2.'
+  quote: Vegetarian is a diet, and what we are promoting here is not a diet.
+  why_useful: Shows parking 'I'm vegetarian' until the definition step.
+  strength: strong
+  caveats: [conversation via translation app]
+- id: v06-respect-contradiction
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "00:22"
+  start_s: 22
+  end_s: 35
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=22s
+  kind: example_step
+  steps: [2, 4]
+  objections: []
+  principles: [what_you_say]
+  what_happens: Steps 2 and 4 with the full list (flesh, breast milk, eggs, any purpose), which covers a vegetarian
+    too.
+  quote: Is it possible to truly respect animals if you are exploiting them for their flesh, their breast milk,
+    their eggs, or for any other purpose?
+  why_useful: The step 4 wording that closes the vegetarian loophole.
+  strength: strong
+  caveats: []
+- id: v06-expensive
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "00:59"
+  start_s: 59
+  end_s: 102
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=59s
+  kind: example_objection
+  steps: [10]
+  objections: [cost_expensive]
+  principles: [victims_position]
+  what_happens: '''More expensive in Turkey'' gets one factual line (rice, beans, potatoes) then ''imagine living
+    like a cow, a chicken...''.'
+  quote: the most impoverished civilizations in the world are able to live on plant-based diets.
+  why_useful: Shows the cost objection answered with one fact and the difficulty inversion.
+  strength: strong
+  caveats: []
+- id: v06-not-discipline
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "01:44"
+  start_s: 104
+  end_s: 135
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=104s
+  kind: example_objection
+  steps: [10]
+  objections: [discipline_addiction_tried]
+  principles: [what_you_say]
+  what_happens: 'He says it''s ''a matter of discipline''; Paul corrects: this isn''t quitting sugar, it''s not
+    being responsible for exploitation.'
+  quote: Justice is not about discipline. Justice is about ethics.
+  why_useful: Shows reframing 'discipline' as values.
+  strength: strong
+  caveats: []
+- id: v06-religion-steps-excuse
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "02:19"
+  start_s: 139
+  end_s: 183
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=139s
+  kind: example_objection
+  steps: [8]
+  objections: [religion_dominion, culture_tradition, cut_down_reduce, family_social]
+  principles: [victims_position, C10]
+  what_happens: He lists religion, culture, family and 'vegetarian first, steps slowly'; Paul skips all of it and
+    asks two victim's-position questions, then contrasts their choice with the animals'.
+  quote: would there be any acceptable excuse for not changing right now?
+  why_useful: Shows answering a pile of excuses with one victim's-position question instead of each one.
+  strength: strong
+  caveats: [conversation via translation app]
+- id: v06-defend
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "04:18"
+  start_s: 258
+  end_s: 303
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=258s
+  kind: example_close
+  steps: [7]
+  objections: []
+  principles: [call_to_action]
+  what_happens: He agrees they deserve defending; Paul asks him to speak up and help end human supremacy.
+  quote: So, please don't be a passive vegan who stays silent.
+  why_useful: Defend step via translation.
+  strength: ok
+  caveats: ['older step order: defend after commitment']
+- id: v06-debrief-knowledge-action
+  video: 06-use-google-translate-to-create-new-vegan-activists
+  youtube_id: Ine5HQx0K5I
+  title: Use Google Translate to Create New Vegan Activists
+  start: "06:05"
+  start_s: 365
+  end_s: 386
+  url: https://www.youtube.com/watch?v=Ine5HQx0K5I&t=365s
+  kind: teaching
+  steps: [12]
+  objections: [already_know]
+  principles: [call_to_action]
+  what_happens: 'Paul''s debrief: they said they already knew everything, he called that out, and the translation
+    app worked.'
+  quote: Knowledge without action is pointless.
+  why_useful: One-line answer to 'I already know all this'.
+  strength: ok
+  caveats: []
+- id: v07-small-step
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "00:23"
+  start_s: 23
+  end_s: 37
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=23s
+  kind: example_objection
+  steps: [12, 10]
+  objections: [difficulty_big_step]
+  principles: [what_you_say]
+  what_happens: Paul joins a colleague's conversation at the commitment; 'it's a big step' gets 'isn't it a small
+    step in the supermarket?'
+  quote: isn't it a small step in the supermarket to get different products?
+  why_useful: The one-line answer to 'it's a big step'.
+  strength: strong
+  caveats: [joins mid-conversation; earlier steps were done by a colleague]
+- id: v07-athlete-health
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "00:35"
+  start_s: 35
+  end_s: 55
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=35s
+  kind: example_objection
+  steps: [10]
+  objections: [health_protein_general]
+  principles: [C9, C11]
+  what_happens: Competitive athlete worried about nutrition; Paul gives the health line in two sentences and moves
+    on.
+  quote: But there's many vegan athletes and bodybuilders that exist all over the world.
+  why_useful: Shows a protein or nutrition worry handled in under 20 seconds.
+  strength: strong
+  caveats: []
+- id: v07-trade-places-lip-service
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "00:53"
+  start_s: 53
+  end_s: 74
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=53s
+  kind: example_objection
+  steps: [8, 12]
+  objections: [difficulty_big_step, lip_service_support]
+  principles: [victims_position, C10]
+  what_happens: Difficulty inversion, 'trade places with a cow for one day, even on the best farm?', and 'I'm with
+    you' called out as lip service.
+  quote: Would you trade places with a cow for one day?
+  why_useful: Shows trade-places and calling out 'I'm with you'.
+  strength: strong
+  caveats: []
+- id: v07-promise
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "01:13"
+  start_s: 73
+  end_s: 93
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=73s
+  kind: example_objection
+  steps: [12]
+  objections: [no_promises]
+  principles: [call_to_action]
+  what_happens: '''I don''t like to make promises'' gets ''you''ve never made a promise?'' and ''isn''t justice
+    important enough?'''
+  quote: Well, don't you think this is important enough for you to make a promise about? We're talking about justice.
+  why_useful: Two short questions that take apart 'I don't make promises'.
+  strength: strong
+  caveats: []
+- id: v07-good-life
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "02:00"
+  start_s: 120
+  end_s: 165
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=120s
+  kind: example_objection
+  steps: [4, 8]
+  objections: [culture_tradition, humane_farming_small_farm, painless_death_projection]
+  principles: [victims_position, C10]
+  what_happens: '''I was raised this way'' gets ''we all were''; ''if it has a good life'' gets ''you''ve had a
+    good life, so it''s okay if I kill you now?'''
+  quote: So, you're okay if I kill you right now?
+  why_useful: The cleanest answer to 'as long as they had a good life'.
+  strength: strong
+  caveats: []
+- id: v07-think-about-it
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "03:05"
+  start_s: 185
+  end_s: 204
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=185s
+  kind: example_objection
+  steps: [12]
+  objections: [ill_try_hope_think]
+  principles: [C3]
+  what_happens: '''I need to think about it'' gets ''do you respect them?'' (''100%'') and ''then what do you need
+    to think about?'''
+  quote: Then what do you need to think about?
+  why_useful: Shows answering 'I need to think' with their own stated respect.
+  strength: strong
+  caveats: []
+- id: v07-pressure-necessary
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "03:31"
+  start_s: 211
+  end_s: 225
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=211s
+  kind: example_objection
+  steps: [12]
+  objections: [pressure_dont_tell_me]
+  principles: [victims_position]
+  what_happens: '''I feel under pressure'' gets: pressure is necessary; as the victim you''d want people fighting
+    for you, I''m only using words.'
+  quote: Okay, but that's what's necessary.
+  why_useful: Shows owning the pressure instead of apologising for it.
+  strength: strong
+  caveats: []
+- id: v07-not-here-for-your-respect
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "03:48"
+  start_s: 228
+  end_s: 250
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=228s
+  kind: example_objection
+  steps: [12]
+  objections: [lip_service_support]
+  principles: [what_you_say]
+  what_happens: He compliments Paul; Paul turns it straight back to respecting the animals.
+  quote: we're not here for your respect necessarily. We're here for their respect.
+  why_useful: Shows turning a compliment back into the ask.
+  strength: strong
+  caveats: []
+- id: v07-their-values
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "04:39"
+  start_s: 279
+  end_s: 310
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=279s
+  kind: example_objection
+  steps: [12, 3]
+  objections: [pressure_dont_tell_me]
+  principles: [C3]
+  what_happens: '''Being told what to do pushes me off''; Paul: you said you respect animals, these are your values;
+    you judge people by actions too.'
+  quote: So these aren't my values.
+  why_useful: The 'your words, not mine' move.
+  strength: strong
+  caveats: []
+- id: v07-promise-to-animals
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "05:08"
+  start_s: 308
+  end_s: 343
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=308s
+  kind: example_objection
+  steps: [12]
+  objections: [no_promises]
+  principles: [medium_of_truth]
+  what_happens: Paul names ego ('you don't want to give me credit'), says he doesn't care about credit, and that
+    the promise is to the animals.
+  quote: It's a promise to the animals. You have to understand that. We're just representing them.
+  why_useful: Shows taking yourself out of it when ego blocks the commitment.
+  strength: strong
+  caveats: [contains swearing]
+- id: v07-steps-grocery
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "06:12"
+  start_s: 372
+  end_s: 403
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=372s
+  kind: example_objection
+  steps: [12]
+  objections: [cut_down_reduce, difficulty_big_step]
+  principles: [what_you_say]
+  what_happens: '''Step by step I''m going in that direction'' gets ''what steps? a different aisle? a Google search?'';
+    he commits.'
+  quote: What steps do you need to take? The step in the grocery store to a different aisle to get a different product?
+  why_useful: Shows taking apart 'step by step' by naming how small the steps are.
+  strength: strong
+  caveats: []
+- id: v07-defend-culture
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "06:47"
+  start_s: 407
+  end_s: 436
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=407s
+  kind: example_objection
+  steps: [7]
+  objections: [culture_tradition]
+  principles: [what_you_say]
+  what_happens: At the defend question he worries about his culture; Paul flips it into a reason to act.
+  quote: Every culture exploits animals, which is even more of a reason for you to change.
+  why_useful: Shows turning 'my culture' into a reason to speak up.
+  strength: strong
+  caveats: ['older step order: defend after commitment']
+- id: v07-pressure-is-good
+  video: 07-mma-athlete-goes-vegan-after-rigorous-outreach
+  youtube_id: v_ibq2BZhl4
+  title: MMA Athlete Lives Vegan After Rigorous Outreach  — Powerful Example of AV's Three Core Principles
+  start: "07:14"
+  start_s: 434
+  end_s: 465
+  url: https://www.youtube.com/watch?v=v_ibq2BZhl4&t=434s
+  kind: example_close
+  steps: [7]
+  objections: [pressure_dont_tell_me]
+  principles: [how_you_say_it, call_to_action]
+  what_happens: '''Don''t be the vegan who comforts non-vegans''; ''Have I disrespected you?'' (''pressured, but
+    not disrespected''); ''pressure is necessary''.'
+  quote: Have I disrespected you today?
+  why_useful: Shows checking your tone and teaching the new activist to apply pressure too.
+  strength: strong
+  caveats: []
+- id: v08-vegetarian-diet
+  video: 08-lots-of-green-flags
+  youtube_id: WlTIVVIz5Wc
+  title: Lots of Green Flags
+  start: "00:28"
+  start_s: 28
+  end_s: 72
+  url: https://www.youtube.com/watch?v=WlTIVVIz5Wc&t=28s
+  kind: example_objection
+  steps: [5, 6]
+  objections: [vegetarian_already, lip_service_support]
+  principles: [what_you_say]
+  what_happens: Mid-definition he says he's mostly vegetarian and praises the display; Paul thanks him briefly,
+    explains vegetarian vs vegan, and lands 'they don't exist for our purposes'.
+  quote: so vegetarian is actually a diet. That's why I explained veganism. Veganism is an ethical principle, not
+    a diet.
+  why_useful: Shows handling 'mostly vegetarian' plus praise without losing the step.
+  strength: strong
+  caveats: []
+- id: v08-health-advantage
+  video: 08-lots-of-green-flags
+  youtube_id: WlTIVVIz5Wc
+  title: Lots of Green Flags
+  start: "01:10"
+  start_s: 70
+  end_s: 128
+  url: https://www.youtube.com/watch?v=WlTIVVIz5Wc&t=70s
+  kind: example_objection
+  steps: [10, 9]
+  objections: [health_as_benefit]
+  principles: [what_you_say]
+  what_happens: Nothing stopping him; asked the biggest advantage he says 'health'; Paul qualifies it and moves
+    to the animals and not being a hypocrite.
+  quote: But the biggest advantage for the animals is that they're not exploited anymore because of you.
+  why_useful: Shows redirecting a health answer at the 'why vegan' step.
+  strength: ok
+  caveats: [Paul spends about 20 s on health tips first; shorter is better]
+- id: v08-quick-close
+  video: 08-lots-of-green-flags
+  youtube_id: WlTIVVIz5Wc
+  title: Lots of Green Flags
+  start: "02:07"
+  start_s: 127
+  end_s: 163
+  url: https://www.youtube.com/watch?v=WlTIVVIz5Wc&t=127s
+  kind: example_step
+  steps: [9, 8, 11, 12]
+  objections: []
+  principles: [C1]
+  what_happens: 'Actions not words, urgency, how many, vegan from now, handshake: four steps in about 30 seconds.'
+  quote: If you were in the victim's position, how fast would you want this injustice to end?
+  why_useful: Shows how quickly the late steps go when the person is with you.
+  strength: strong
+  caveats: []
+- id: v08-defend-art
+  video: 08-lots-of-green-flags
+  youtube_id: WlTIVVIz5Wc
+  title: Lots of Green Flags
+  start: "02:45"
+  start_s: 165
+  end_s: 273
+  url: https://www.youtube.com/watch?v=WlTIVVIz5Wc&t=165s
+  kind: example_close
+  steps: [7, 13]
+  objections: []
+  principles: [C3, call_to_action]
+  what_happens: He agrees to defend; Paul learns he's a cinematographer and musician, suggests activism through
+    his art, then the card and documentary.
+  quote: you can also use your art perhaps in some way
+  why_useful: Shows tailoring the opportunities to what the person told you.
+  strength: strong
+  caveats: []
+- id: v08-debrief
+  video: 08-lots-of-green-flags
+  youtube_id: WlTIVVIz5Wc
+  title: Lots of Green Flags
+  start: "04:33"
+  start_s: 273
+  end_s: 306
+  url: https://www.youtube.com/watch?v=WlTIVVIz5Wc&t=273s
+  kind: teaching
+  steps: [13]
+  objections: []
+  principles: [C3]
+  what_happens: 'Paul''s debrief: ''picture perfect''; vegan and activist on the spot because he used the man''s
+    own context.'
+  quote: Again, I used the context of what he said. He said he was an artist.
+  why_useful: Paul naming what made this a model conversation.
+  strength: ok
+  caveats: []
+- id: v09-vegetarian-india
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "00:07"
+  start_s: 7
+  end_s: 41
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=7s
+  kind: example_objection
+  steps: [2, 4]
+  objections: [vegetarian_already, culture_tradition]
+  principles: [accountability, what_you_say]
+  what_happens: '''We''re from India, vegetarian since birth''; Paul acknowledges it, points to the dairy screen,
+    and asks whether they see the contradiction.'
+  quote: But vegetarians are still responsible for what's happening on the right screen.
+  why_useful: Shows handling lifelong vegetarians by pointing at the screen.
+  strength: strong
+  caveats: []
+- id: v09-definition-no-dairy
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "00:40"
+  start_s: 40
+  end_s: 64
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=40s
+  kind: example_objection
+  steps: [5]
+  objections: [veganism_is_just_diet]
+  principles: [what_you_say]
+  what_happens: '''No dairy, no animal things'' is called ''partially correct in practice'', then the definition.'
+  quote: So, in practice that's partially correct, but the definition is that humans should live without exploiting
+    animals.
+  why_useful: Shows the 'partially correct' correction.
+  strength: strong
+  caveats: []
+- id: v09-addiction-character
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "01:58"
+  start_s: 118
+  end_s: 161
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=118s
+  kind: example_objection
+  steps: [10]
+  objections: [discipline_addiction_tried]
+  principles: [what_you_say]
+  what_happens: 'He admits being ''addicted'' to dairy; Paul praises the honesty, then separates discipline from
+    values: ''who are you? what''s your character?'''
+  quote: But the difference between discipline and values is that when it comes to addictions, discipline is difficult.
+  why_useful: Shows the 'discipline vs values' reframe for 'I'm addicted to cheese'.
+  strength: strong
+  caveats: []
+- id: v09-health-environment
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "02:39"
+  start_s: 159
+  end_s: 232
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=159s
+  kind: example_objection
+  steps: [9]
+  objections: [health_as_benefit, environment]
+  principles: [what_you_say]
+  what_happens: They say health and environment; Paul picks the 'not exploiting animals' answer and parks the others
+    as separate topics.
+  quote: So your first answer is the one that I would like to entertain because health and environment are separate
+    topics.
+  why_useful: Shows choosing their answer about animals and setting the others aside.
+  strength: ok
+  caveats: [Paul still comments on health and environment for about 20 s]
+- id: v09-try-lock
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "04:45"
+  start_s: 285
+  end_s: 310
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=285s
+  kind: example_objection
+  steps: [12, 10]
+  objections: [ill_try_hope_think, cut_down_reduce]
+  principles: [C3, victims_position]
+  what_happens: '''We''ll try, we''ll cut it out'' gets the lock-in (''nothing significant stopping you'') and ''would
+    you accept your victimisers saying I''ll try?'''
+  quote: Okay, so we already established that there's nothing significant that's actually stopping you.
+  why_useful: Shows using the step 10 lock-in against 'we'll try'.
+  strength: strong
+  caveats: []
+- id: v09-swap-places
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "05:14"
+  start_s: 314
+  end_s: 354
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=314s
+  kind: example_objection
+  steps: [12, 8]
+  objections: [difficulty_big_step]
+  principles: [victims_position, C10]
+  what_happens: '''Changes are hard'' gets ''different choices at the store'', the difficulty inversion and ''swap
+    places for one day?'''
+  quote: Would you ever swap places with a cow or a chicken for one day?
+  why_useful: Shows the full answer to 'change is hard'.
+  strength: strong
+  caveats: []
+- id: v09-grown-up-used-to
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "05:54"
+  start_s: 354
+  end_s: 377
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=354s
+  kind: example_objection
+  steps: [12]
+  objections: [culture_tradition]
+  principles: [victims_position]
+  what_happens: '''We grew up used to it'' gets ''we all were'', then the choice contrast: ''what choice will you
+    make?'''
+  quote: We all were. Yes, but you understand that that is not a good justification to continue, right?
+  why_useful: Shows the two-word answer to 'it's how we were raised'.
+  strength: strong
+  caveats: []
+- id: v09-knife-ill-try
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "06:22"
+  start_s: 382
+  end_s: 425
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=382s
+  kind: example_objection
+  steps: [12]
+  objections: [no_promises, ill_try_hope_think]
+  principles: [victims_position, C10]
+  what_happens: '''I''ll try my best, can''t promise'' gets ''it''s a promise to the animals'' and a vivid victim''s
+    position: ''if I had a knife to your throat and said I''ll try...'''
+  quote: Remember, you're not promising me. Forget about me.
+  why_useful: Shows the strongest version of the victim's-position reply to 'I'll try'.
+  strength: strong
+  caveats: [graphic image; use with judgement]
+- id: v09-join-the-cube
+  video: 09-family-become-vegan-and-jump-in-the-cube
+  youtube_id: k0TaLieYOeM
+  title: Family Become Vegan and Jump In the Cube
+  start: "07:27"
+  start_s: 447
+  end_s: 510
+  url: https://www.youtube.com/watch?v=k0TaLieYOeM&t=447s
+  kind: example_close
+  steps: [13]
+  objections: []
+  principles: [call_to_action]
+  what_happens: Card, then an invite to stand in the cube right now as a family; they accept and Paul sets them
+    up with masks and posture.
+  quote: You're welcome to do that right now if you have 5 minutes. What do you say?
+  why_useful: Shows the full opportunities step ending with new vegans holding screens.
+  strength: strong
+  caveats: []
+- id: v10-guilty
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "00:00"
+  start_s: 0
+  end_s: 30
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=0s
+  kind: example_objection
+  steps: [1]
+  objections: [like_the_taste, pressure_dont_tell_me]
+  principles: [how_you_say_it]
+  what_happens: '''I like meat... what can we do?'' gets ''stop exploiting them''; ''you make me feel guilty'' gets
+    ''after two questions? then you know you should be confronted''.'
+  quote: So if you if you feel guilty then that means you know you should be confronted with this, right?
+  why_useful: Shows not backing off when someone says they feel guilty.
+  strength: strong
+  caveats: []
+- id: v10-cows-vs-dogs
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "00:28"
+  start_s: 28
+  end_s: 49
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=28s
+  kind: example_objection
+  steps: [2]
+  objections: [selective_respect_pets, culture_tradition]
+  principles: [what_you_say]
+  what_happens: '''Dogs and cats yes, not cows'' gets ''so cows deserve to be disrespected by you? why?''; ''how
+    we grew up'' gets ''you can change, and you should''.'
+  quote: So cows deserve to be disrespected by you?
+  why_useful: Shows exposing selective respect with one question.
+  strength: strong
+  caveats: []
+- id: v10-definition-action
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "01:05"
+  start_s: 65
+  end_s: 86
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=65s
+  kind: example_objection
+  steps: [5]
+  objections: [veganism_is_just_diet]
+  principles: [what_you_say]
+  what_happens: '''You don''t eat milk or eggs'' is called the action, not the definition; definition plus what
+    exploitation means.'
+  quote: It's an ethical principle that humans should live without exploiting other animals. Using somebody else
+    for your selfish purposes.
+  why_useful: Short correction of a diet definition.
+  strength: strong
+  caveats: []
+- id: v10-preempt-culture
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "01:24"
+  start_s: 84
+  end_s: 96
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=84s
+  kind: example_step
+  steps: [10]
+  objections: [culture_tradition]
+  principles: [what_you_say]
+  what_happens: Step 10 asked with a pre-emptive block on the culture excuse he used earlier, then 'what's the specific
+    valid reason?'
+  quote: And don't tell me it's your culture and that because you've been grown up this way cuz everyone has.
+  why_useful: Shows closing off an excuse already heard before asking step 10.
+  strength: strong
+  caveats: []
+- id: v10-like-meat
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "01:36"
+  start_s: 96
+  end_s: 110
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=96s
+  kind: example_objection
+  steps: [10]
+  objections: [like_the_taste]
+  principles: [victims_position, C10]
+  what_happens: '''Because I like meat'' is reflected straight back with him as the victim; ''that''s a very terrible
+    reason''.'
+  quote: Okay so if I like hurting you if I like enslaving you if I like exploiting you would you accept that?
+  why_useful: The model answer to 'I like the taste'.
+  strength: strong
+  caveats: []
+- id: v10-more-important
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "01:45"
+  start_s: 105
+  end_s: 130
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=105s
+  kind: example_objection
+  steps: [10]
+  objections: [humans_more_important]
+  principles: [what_you_say]
+  what_happens: 'He starts ''there''s a difference between...''; Paul names it (you think you''re more important)
+    and flips it: more power means more responsibility; ''why be a bully?'''
+  quote: then that gives you the responsibility to actually protect them, doesn't it?
+  why_useful: Shows the power-means-responsibility answer to 'humans are more important'.
+  strength: strong
+  caveats: []
+- id: v10-tried-weak
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "02:12"
+  start_s: 132
+  end_s: 155
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=132s
+  kind: example_objection
+  steps: [10]
+  objections: [discipline_addiction_tried, family_social]
+  principles: [what_you_say]
+  what_happens: '''I tried vegetarian and couldn''t, I''m weak in front of meat'' gets ''millions do it, what''s
+    special about you?'' and ''who are you, what''s your character?''; friends pulling him away get ''don''t listen
+    to them on injustice''.'
+  quote: Okay so millions of vegans exist around on the planet. What's special about you?
+  why_useful: Shows answering 'I tried and failed' with character, not tips.
+  strength: strong
+  caveats: [background music in places]
+- id: v10-ill-think-about-it
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "03:08"
+  start_s: 188
+  end_s: 219
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=188s
+  kind: example_objection
+  steps: [12]
+  objections: [ill_try_hope_think, like_the_taste]
+  principles: [C3, victims_position]
+  what_happens: Back to 'I like meat'; Paul recalls his step 10 answer, calls it a terrible reason and asks if he'd
+    accept 'I'll think about it' as the victim.
+  quote: I asked you if there's anything stopping you and you said nothing is actually stopping you.
+  why_useful: Shows recalling the lock-in and the victim's position against a relapse.
+  strength: strong
+  caveats: []
+- id: v10-trying-opposite
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "03:37"
+  start_s: 217
+  end_s: 240
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=217s
+  kind: example_objection
+  steps: [12]
+  objections: [ill_try_hope_think, family_social]
+  principles: [call_to_action, victims_position]
+  what_happens: '''I promise I will try'' gets ''trying is the opposite of doing'', ''your friends will talk you
+    out of it'', and the choice contrast; he commits.'
+  quote: Trying is the opposite of doing.
+  why_useful: A short, sharp close against 'I'll try'.
+  strength: strong
+  caveats: []
+- id: v10-defend-promise
+  video: 10-the-importance-of-being-assertive
+  youtube_id: G-3y-CG4OQU
+  title: The Importance of Being Assertive
+  start: "04:42"
+  start_s: 282
+  end_s: 320
+  url: https://www.youtube.com/watch?v=G-3y-CG4OQU&t=282s
+  kind: example_close
+  steps: [7, 13]
+  objections: [no_promises]
+  principles: [call_to_action]
+  what_happens: 'Defend, ''don''t be a silent vegan'', card as a reminder: your declaration was to the animals.'
+  quote: You didn't make a promise to me you made a promise to the animals
+  why_useful: Shows giving the card as a reminder of the commitment.
+  strength: ok
+  caveats: ['older step order: defend after commitment']
+- id: v11-define-exploitation
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "00:06"
+  start_s: 6
+  end_s: 21
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=6s
+  kind: example_step
+  steps: [1]
+  objections: []
+  principles: [what_you_say]
+  what_happens: She answers about 'abuse'; Paul checks she knows what exploitation means, defines it, and asks step
+    1 again.
+  quote: Using other animals or anyone for your selfish purposes.
+  why_useful: Shows moving the person from 'abuse' to 'exploitation' at step 1.
+  strength: strong
+  caveats: []
+- id: v11-egg-their-perspective
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "01:16"
+  start_s: 76
+  end_s: 134
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=76s
+  kind: example_objection
+  steps: [6]
+  objections: [products_not_killing, environment]
+  principles: [victims_position, what_you_say]
+  what_happens: 'An environment tangent is ignored; the question ''what about eggs with no chick inside?'' is answered
+    from the hen''s position: still a slave, still property.'
+  quote: You have to look at it from their perspective. The egg is still a product of exploitation.
+  why_useful: Shows answering 'eggs don't kill anyone' with the victim's position.
+  strength: strong
+  caveats: [a second family member joins; speaker changes are not always clear]
+- id: v11-why-not-how
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "02:15"
+  start_s: 135
+  end_s: 164
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=135s
+  kind: example_objection
+  steps: [10]
+  objections: [difficulty_big_step]
+  principles: [C9]
+  what_happens: '''It''s not easy to change'' gets ''once you understand why, being vegan is easy'', then step 10.'
+  quote: How to be vegan is actually not as important as why.
+  why_useful: One-line answer to 'it's not easy'.
+  strength: strong
+  caveats: []
+- id: v11-companies
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "02:50"
+  start_s: 170
+  end_s: 235
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=170s
+  kind: example_objection
+  steps: [10]
+  objections: [companies_responsible]
+  principles: [accountability]
+  what_happens: '''The companies are the abusers'' gets ''they''re doing it for you, you''re demanding it, so you''re
+    responsible'', then the choice contrast.'
+  quote: And when you say the companies are abusing animals, in fact, they're doing it for you, so you're the one
+    responsible.
+  why_useful: The model answer to blaming the companies.
+  strength: strong
+  caveats: ['captions garbled 02:44-03:20 with two people talking']
+- id: v11-knowledge-without-action
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "04:03"
+  start_s: 243
+  end_s: 268
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=243s
+  kind: example_objection
+  steps: [8]
+  objections: [already_know]
+  principles: [call_to_action, victims_position]
+  what_happens: '''We know a lot already'' gets ''what''s the point of knowledge without action?'' and ''would you
+    accept victimisers who know everything but do nothing?'''
+  quote: but what is the point of knowledge without action?
+  why_useful: Shows answering 'I already know' at the urgency step.
+  strength: strong
+  caveats: []
+- id: v11-health-not-here
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "04:28"
+  start_s: 268
+  end_s: 285
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=268s
+  kind: example_objection
+  steps: [9]
+  objections: [health_as_benefit]
+  principles: [what_you_say]
+  what_happens: Asked the number one benefit, they say health; Paul grants it in one clause and refuses the topic.
+  quote: but that's not what we're here to talk about. We're here to talk about these individuals, your relationship
+    with other animals.
+  why_useful: A cleaner, shorter health redirect at the 'why vegan' step.
+  strength: strong
+  caveats: []
+- id: v11-free-chickens
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "04:45"
+  start_s: 285
+  end_s: 345
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=285s
+  kind: example_objection
+  steps: [4, 6]
+  objections: [humane_farming_small_farm, backyard_gifted_eggs]
+  principles: [C6, C11]
+  what_happens: '''I lived on a farm where hens were free'' gets a fact about selective breeding for egg-laying
+    and ''they''re held captive''.'
+  quote: So, if you are still having chickens on a farm, when you say they're free, they're not free. They're held
+    captive.
+  why_useful: Shows using a fact the person can't know, then the conclusion.
+  strength: ok
+  caveats: [fact-heavy; check figures against the facts file before reusing]
+- id: v11-pastoral-hypothetical
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "06:12"
+  start_s: 372
+  end_s: 403
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=372s
+  kind: example_objection
+  steps: [10]
+  objections: [hypothetical_others]
+  principles: [what_you_say]
+  what_happens: '''What about a herder in nature?'' gets ''you''re not in that situation; you''re a modern human
+    in a modern society''.'
+  quote: A farmer farms plants. You're not in that situation, are you?
+  why_useful: Shows bringing a hypothetical back to the person in front of you.
+  strength: strong
+  caveats: []
+- id: v11-only-talking-to-you
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "06:41"
+  start_s: 401
+  end_s: 434
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=401s
+  kind: example_objection
+  steps: [10]
+  objections: [hypothetical_others]
+  principles: [what_you_say]
+  what_happens: '''In Mauritania they only have fish'' gets ''what about you?'' and ''I''m only talking to you'';
+    ''you can change... no excuses then''.'
+  quote: I'm only talking to you right now.
+  why_useful: Shows the plainest answer to 'what about people who can't?'
+  strength: strong
+  caveats: [speakers overlap; one line ('We can't do a general') is hard to attribute]
+- id: v11-wool-swap-places
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "08:42"
+  start_s: 522
+  end_s: 561
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=522s
+  kind: example_objection
+  steps: [11]
+  objections: [products_not_killing, painless_death_projection]
+  principles: [victims_position, what_you_say]
+  what_happens: '''How is wool exploitation?'' gets a general rule (would you swap places?) and ''without the killing
+    part'' gets ''the fact that they''re viewed as resources is the crime''.'
+  quote: Whatever question you have, like wool or eggs, whatever it is, ask yourself if you would swap places with
+    those animals.
+  why_useful: Shows a rule the person can apply to any product themselves.
+  strength: strong
+  caveats: []
+- id: v11-thinking-too-long
+  video: 11-focus-on-exploitation-the-root-of-this-injustice
+  youtube_id: SRo0vqlehZY
+  title: Focus On Exploitation - the Root of This Injustice
+  start: "09:47"
+  start_s: 587
+  end_s: 630
+  url: https://www.youtube.com/watch?v=SRo0vqlehZY&t=587s
+  kind: example_objection
+  steps: [12]
+  objections: [ill_try_hope_think, already_know]
+  principles: [call_to_action, victims_position]
+  what_happens: '''I guess... not the first time I''ve thought about this'' gets ''then you''ve been thinking too
+    long; stop thinking and start doing'', plus the difficulty inversion.'
+  quote: Then you've been thinking too long and not acting.
+  why_useful: Shows using 'I've thought about this before' as the reason to act now.
+  strength: strong
+  caveats: []
+- id: v12-foundation
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "00:00"
+  start_s: 0
+  end_s: 17
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=0s
+  kind: example_step
+  steps: [1, 2, 4]
+  objections: []
+  principles: [C1]
+  what_happens: Steps 1, 2 and the contradiction in 17 seconds, one short question each.
+  quote: Is it possible to truly respect them if you're exploiting them for their flesh, their breast milk, their
+    eggs, or for any other purpose?
+  why_useful: A clean model of the opening steps.
+  strength: strong
+  caveats: [no separate step 3 (older flowchart)]
+- id: v12-definition-action
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "00:16"
+  start_s: 16
+  end_s: 60
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=16s
+  kind: example_objection
+  steps: [5, 6]
+  objections: [veganism_is_just_diet]
+  principles: [what_you_say]
+  what_happens: He says it's not eating animal products; Paul calls it the action, gives the principle and asks
+    'not our property, objects or slaves?'
+  quote: That's the action, partially, but the definition is that humans should live without exploiting other animals
+  why_useful: Steps 5 and 6 with a diet-definition correction.
+  strength: strong
+  caveats: []
+- id: v12-protein-cost
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "01:23"
+  start_s: 83
+  end_s: 111
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=83s
+  kind: example_objection
+  steps: [10]
+  objections: [health_protein_general, cost_expensive]
+  principles: [victims_position]
+  what_happens: 'Gym protein, then ''more expensive''; Paul: it''s cheaper, and even if not, as the victim you''d
+    expect them to pay a bit more.'
+  quote: But even if it wasn't, even if you had to pay a little bit more if you were in their position
+  why_useful: Shows answering cost with one fact plus the victim's position.
+  strength: strong
+  caveats: []
+- id: v12-own-body
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "01:58"
+  start_s: 118
+  end_s: 149
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=118s
+  kind: example_objection
+  steps: [10]
+  objections: [health_protein_general]
+  principles: [C9]
+  what_happens: The health line, then Paul uses his own physique and diet as proof.
+  quote: Do I look like I'm lacking protein?
+  why_useful: Shows the health line; the personal part works only if it's short and true for you.
+  strength: ok
+  caveats: [personal example; PRD C9 counts own-story answers as taking the bait]
+- id: v12-big-step
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "03:43"
+  start_s: 223
+  end_s: 276
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=223s
+  kind: example_objection
+  steps: [12]
+  objections: [difficulty_big_step]
+  principles: [victims_position, C10]
+  what_happens: '''It''s a big step'' gets ''one small step in the store, a restaurant, clothes'', the difficulty
+    inversion and the choice contrast; he commits.'
+  quote: isn't it just one small step in the grocery store?
+  why_useful: The full model reply to 'it's a big step'.
+  strength: strong
+  caveats: []
+- id: v12-compliment-to-voice
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "04:45"
+  start_s: 285
+  end_s: 312
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=285s
+  kind: example_close
+  steps: [7]
+  objections: [lip_service_support]
+  principles: [C3, call_to_action]
+  what_happens: He compliments Paul's work; Paul turns it into 'you can also do this' and links it to the gym talk.
+  quote: Don't just go to the gym and get strong muscles, but also have a strong voice.
+  why_useful: Shows turning a compliment into the defend ask.
+  strength: strong
+  caveats: ['older step order: defend after commitment']
+- id: v12-invite-screen
+  video: 12-the-power-of-using-the-flowchart-to-create-vegan-activists
+  youtube_id: bZPq7_Q0DYI
+  title: The Power of Using The Flowchart To Create Vegan Activists
+  start: "05:19"
+  start_s: 319
+  end_s: 376
+  url: https://www.youtube.com/watch?v=bZPq7_Q0DYI&t=319s
+  kind: example_close
+  steps: [13]
+  objections: []
+  principles: [call_to_action]
+  what_happens: Card, local chapters in 40 German cities, Instagram, then an invite to hold a screen; he declines
+    politely (marathon).
+  quote: If you want to do it right now, I can get you a mask, and you can hold a screen.
+  why_useful: Shows the full opportunities step, including a polite 'next time'.
+  strength: strong
+  caveats: []
+- id: v13-eat-less-reframe
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "00:03"
+  start_s: 3
+  end_s: 30
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=3s
+  kind: example_objection
+  steps: [1, 2, 4]
+  objections: [cut_down_reduce]
+  principles: [what_you_say]
+  what_happens: After the contradiction she offers 'we should all eat less meat'; Paul reframes in one sentence
+    and moves to the definition.
+  quote: So what we're addressing here is not just like eating their flesh, but exploiting them in all of the ways
+  why_useful: Shows a one-line reframe of 'eat less meat' without losing the flow.
+  strength: strong
+  caveats: []
+- id: v13-health-to-ethics
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "00:51"
+  start_s: 51
+  end_s: 83
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=51s
+  kind: example_objection
+  steps: [9]
+  objections: [health_as_benefit]
+  principles: [what_you_say]
+  what_happens: '''You''re healthier'' gets a one-clause nod and a turn to the victims and not being a hypocrite.'
+  quote: but what we're talking about is the ethical implications for the individuals who are the victims of this
+    injustice.
+  why_useful: Another short health redirect at the 'why vegan' step.
+  strength: strong
+  caveats: []
+- id: v13-tails-small-farm
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "01:44"
+  start_s: 104
+  end_s: 142
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=104s
+  kind: example_objection
+  steps: [4, 8]
+  objections: [humane_farming_small_farm]
+  principles: [C6, victims_position]
+  what_happens: She asks about tail docking; Paul answers factually, then pre-empts 'small farms' with the property
+    point and the victim's position.
+  quote: But even in a situation, even on a small farm, these animals are still viewed as human property.
+  why_useful: Shows answering a genuine factual question and returning to exploitation.
+  strength: strong
+  caveats: []
+- id: v13-ex-vegan
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "02:32"
+  start_s: 152
+  end_s: 191
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=152s
+  kind: example_objection
+  steps: [10]
+  objections: [ex_vegan_health]
+  principles: [C3]
+  what_happens: She was vegan but stopped 'for health' (ate processed food); Paul asks what she means, then gets
+    her to agree she needs nothing from animals.
+  quote: So there's nothing in animal flesh or breast milk or eggs or anything that you eat from an animal currently
+    that you actually need.
+  why_useful: Shows the ex-vegan health story handled with questions.
+  strength: strong
+  caveats: []
+- id: v13-one-more-animal
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "03:09"
+  start_s: 189
+  end_s: 221
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=189s
+  kind: example_objection
+  steps: [11]
+  objections: [cut_down_reduce]
+  principles: [victims_position]
+  what_happens: '''Only meat once a month, I can cut that out'' gets ''even one more animal is an individual who
+    deserves respect''.'
+  quote: But even if it's only one more animal from now for the rest of your life, that one animal is an individual
+  why_useful: Shows answering 'hardly any' with the single victim.
+  strength: strong
+  caveats: []
+- id: v13-declaration-now
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "04:21"
+  start_s: 261
+  end_s: 292
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=261s
+  kind: example_step
+  steps: [12]
+  objections: [family_social]
+  principles: [call_to_action]
+  what_happens: 'Paul explains why now: afterwards no one will hold her accountable; then he recaps her agreements
+    and asks ''vegan from now?'''
+  quote: So right now is the time for you to make a declaration on what you're actually going to do for the rest
+    of your life.
+  why_useful: Shows the 'why now, not later' framing before the commitment.
+  strength: strong
+  caveats: []
+- id: v13-hope-character
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "04:50"
+  start_s: 290
+  end_s: 322
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=290s
+  kind: example_objection
+  steps: [12, 6]
+  objections: [ill_try_hope_think, discipline_addiction_tried]
+  principles: [C3]
+  what_happens: '''I hope so... it''s discipline for me'' gets ''you hope so? what does that mean?'', then ''not
+    a workout plan, who you are'' and ''do you think animals are your property?'''
+  quote: I'm not asking you to stick to a workout plan. I'm asking you who you are.
+  why_useful: The model reply to 'I hope so'.
+  strength: strong
+  caveats: []
+- id: v13-why-not-how
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "05:50"
+  start_s: 350
+  end_s: 377
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=350s
+  kind: example_objection
+  steps: [12]
+  objections: [health_protein_general, ex_vegan_health]
+  principles: [C9, call_to_action]
+  what_happens: '''I just need a good diet'' gets ''I can show you how, that''s not the problem; it''s why'', then
+    ''change forever''; she commits.'
+  quote: What is hindering you or stopping you from being vegan is not how, it's why.
+  why_useful: Shows parking the how until after the commitment.
+  strength: strong
+  caveats: []
+- id: v13-chatgpt-after
+  video: 13-this-is-what-a-reachable-person-looks-like
+  youtube_id: _KMv-F21f_g
+  title: This Is What a Reachable Person Looks Like
+  start: "06:15"
+  start_s: 375
+  end_s: 401
+  url: https://www.youtube.com/watch?v=_KMv-F21f_g&t=375s
+  kind: example_close
+  steps: [12, 13]
+  objections: [health_protein_general]
+  principles: [C9]
+  what_happens: 'Only after the handshake does Paul give the how: ChatGPT, Google, or message AV.'
+  quote: with AI now, you can ask any question you have about nutrition, recipes, grocery lists
+  why_useful: 'Shows where the how belongs: after the commitment, in one line.'
+  strength: ok
+  caveats: []
+- id: v14-is-that-respect
+  video: 14-2-indian-girls-their-parents-declare-to-fight-for-animals
+  youtube_id: ktjeFRo-y-c
+  title: 2 Indian Girls & Their Parents Declare to Fight for Animals
+  start: "00:01"
+  start_s: 1
+  end_s: 29
+  url: https://www.youtube.com/watch?v=ktjeFRo-y-c&t=1s
+  kind: example_step
+  steps: [2, 4]
+  objections: []
+  principles: [how_you_say_it]
+  what_happens: With two young girls, the contradiction question in simple words (eat them, eat what comes from
+    them, wear them).
+  quote: And is it really respect if you eat them or you eat what comes from their bodies or you wear them?
+  why_useful: Shows simplifying step 4 for children.
+  strength: ok
+  caveats: [the girls' answers are mostly missing from the captions]
+- id: v14-defend-young
+  video: 14-2-indian-girls-their-parents-declare-to-fight-for-animals
+  youtube_id: ktjeFRo-y-c
+  title: 2 Indian Girls & Their Parents Declare to Fight for Animals
+  start: "02:35"
+  start_s: 155
+  end_s: 205
+  url: https://www.youtube.com/watch?v=ktjeFRo-y-c&t=155s
+  kind: example_close
+  steps: [7]
+  objections: []
+  principles: [call_to_action, victims_position]
+  what_happens: 'Defend: animals rely on people who respect them; some won''t listen, many will; ''that''s what
+    you''d expect in their situation''.'
+  quote: You can convince a lot of people in your lives. There are a lot of people who will listen to you.
+  why_useful: Shows an encouraging defend ask for young people.
+  strength: strong
+  caveats: ['older step order: defend after commitment']
+- id: v14-invite-with-parents
+  video: 14-2-indian-girls-their-parents-declare-to-fight-for-animals
+  youtube_id: ktjeFRo-y-c
+  title: 2 Indian Girls & Their Parents Declare to Fight for Animals
+  start: "03:38"
+  start_s: 218
+  end_s: 268
+  url: https://www.youtube.com/watch?v=ktjeFRo-y-c&t=218s
+  kind: example_close
+  steps: [13]
+  objections: []
+  principles: [who_you_say_it_to]
+  what_happens: Card for each, then an invite to stand in the cube for 5 minutes with their parents' permission.
+  quote: you could also stand inside of that art installation if you ask your parents and they allow it.
+  why_useful: Shows offering the cube to minors properly.
+  strength: ok
+  caveats: []
+- id: v14-debrief-activist
+  video: 14-2-indian-girls-their-parents-declare-to-fight-for-animals
+  youtube_id: ktjeFRo-y-c
+  title: 2 Indian Girls & Their Parents Declare to Fight for Animals
+  start: "05:39"
+  start_s: 339
+  end_s: 362
+  url: https://www.youtube.com/watch?v=ktjeFRo-y-c&t=339s
+  kind: teaching
+  steps: [7]
+  objections: []
+  principles: [call_to_action]
+  what_happens: 'Paul''s debrief: the defend ask was the most empowering part; the parents (vegetarian) went vegan
+    too, so the girls have support at home.'
+  quote: they knew that they could actually defend the animals
+  why_useful: Shows why the defend step matters even with children.
+  strength: ok
+  caveats: []
+- id: v15-defeatist-vegan
+  video: 15-activating-a-silent-vegan
+  youtube_id: RFoW9uzQky8
+  title: Activating a Silent Vegan
+  start: "00:05"
+  start_s: 5
+  end_s: 38
+  url: https://www.youtube.com/watch?v=RFoW9uzQky8&t=5s
+  kind: example_objection
+  steps: [7]
+  objections: [one_person_no_difference]
+  principles: [call_to_action, accountability]
+  what_happens: 'A vegan bystander says outreach is a waste of time; Paul: our protocol works, drop the defeatism,
+    you need to do the work with us.'
+  quote: You don't have to have a defeatist mindset and you need to stop thinking that other vegans need to do the
+    work.
+  why_useful: Shows holding a passive vegan accountable.
+  strength: strong
+  caveats: ['vegan flowchart (vegan step 3), not the non-vegan one; joined mid-conversation']
+- id: v15-join-now
+  video: 15-activating-a-silent-vegan
+  youtube_id: RFoW9uzQky8
+  title: Activating a Silent Vegan
+  start: "00:35"
+  start_s: 35
+  end_s: 67
+  url: https://www.youtube.com/watch?v=RFoW9uzQky8&t=35s
+  kind: example_close
+  steps: [13]
+  objections: [lip_service_support]
+  principles: [call_to_action]
+  what_happens: '''I post online'' gets ''why can''t you stand on the streets with us?'' and an invite to join for
+    10 minutes now.'
+  quote: Why don't you join us right now? For 10 minutes, why don't you stand in the cube?
+  why_useful: 'Shows pushing ''I already post'' to the next step: join now.'
+  strength: strong
+  caveats: [vegan flowchart]
+- id: v15-dont-hope
+  video: 15-activating-a-silent-vegan
+  youtube_id: RFoW9uzQky8
+  title: Activating a Silent Vegan
+  start: "01:33"
+  start_s: 93
+  end_s: 135
+  url: https://www.youtube.com/watch?v=RFoW9uzQky8&t=93s
+  kind: example_close
+  steps: [13]
+  objections: [ill_try_hope_think]
+  principles: [call_to_action]
+  what_happens: '''The animals are only relying on vegans''; his ''I hope so'' gets ''don''t hope, make it happen''.
+    The team later reports he came back and stood in the cube.'
+  quote: Don't hope so, make it happen. Don't leave it to us. Join us.
+  why_useful: Shows refusing 'I hope so' from a vegan too.
+  strength: strong
+  caveats: [vegan flowchart; his return happens off camera]
