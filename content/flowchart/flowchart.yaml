@@ -10,7 +10,7 @@
 # results (which use ids) keep working.
 #
 # When AV publishes a new flowchart:
-#   1. update the source file (scripts/fetch_sources.py + re-transcribe, see docs/updating-content.md)
+#   1. update the source file (scripts/fetch_sources.py + re-transcribe, see scripts/update-av-content.prompt.md)
 #   2. run `npm run content:check` in app/: it lists AV steps with no entry here (add one) and
 #      entries here whose `match` no longer finds an AV step (fix the phrase or remove the entry).
 

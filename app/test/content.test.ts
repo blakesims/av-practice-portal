@@ -1,4 +1,6 @@
 import { test } from "node:test";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -96,4 +98,28 @@ test("our coaching text follows AV's language rules", () => {
   }
   for (const ch of c.characters.values()) for (const t of banned) assert.ok(!normalise(ch.coach_notes).includes(t), `${ch.id} coach_notes uses "${t}"`);
   for (const d of c.drills.values()) if (!d.auto) for (const tm of Object.values(d.timings)) for (const t of banned) assert.ok(!normalise(tm!.good_move).includes(t), `${d.id} good_move uses "${t}"`);
+});
+
+test("if AV reorders steps, ids follow the questions and stale derived files are flagged", () => {
+  // Simulate a new protocol that swaps steps 9 and 10 (as the Nov 2026 version did) and is dated later.
+  const YAML = require("yaml");
+  const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "avpp-reorder-"));
+  try {
+    fs.cpSync(path.join(c.root, "content"), path.join(tmp, "content"), { recursive: true });
+    fs.cpSync(path.join(c.root, "source", "derived"), path.join(tmp, "source", "derived"), { recursive: true });
+    const srcFile = path.join(c.root, "source/av-activism101/flowcharts/flowcharts.yaml");
+    const doc = YAML.parse(fs.readFileSync(srcFile, "utf8"));
+    const steps = doc.flowcharts[0].steps;
+    [steps[8], steps[9]] = [{ ...steps[9], n: 9 }, { ...steps[8], n: 10 }];
+    doc.source.last_updated = "2027-01-15";
+    fs.mkdirSync(path.join(tmp, "source/av-activism101/flowcharts"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "source/av-activism101/flowcharts/flowcharts.yaml"), YAML.stringify(doc));
+    const c2 = loadContent(tmp);
+    assert.equal(c2.flowchart.steps.find((s) => s.id === "s10_stopping")!.n, 9);
+    assert.equal(c2.flowchart.steps.find((s) => s.id === "s9_why")!.n, 10);
+    assert.ok(c2.warnings.some((w) => w.startsWith("moments: step numbers follow the protocol of 2026-12-03")));
+    assert.ok(c2.warnings.some((w) => w.startsWith("objections: written for the protocol of 2026-12-03")));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

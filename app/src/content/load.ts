@@ -129,7 +129,7 @@ export function loadContent(root = repoRoot()): Content {
     });
   }
   const objDate = String(objSrc.meta?.protocol_date ?? "");
-  if (objDate && protocolDate && objDate !== protocolDate) warnings.push(`objections: written for the protocol of ${objDate}, but the flowchart source is ${protocolDate}; review step references (see docs/updating-content.md)`);
+  if (objDate && protocolDate && objDate !== protocolDate) warnings.push(`objections: written for the protocol of ${objDate}, but the flowchart source is ${protocolDate}; review step references (run scripts/update-av-content.sh, or see its prompt file)`);
 
   // ------------------------------------------------------------- moments
   const momSrc = readYaml(path.join(root, sources.moments_file));
@@ -148,7 +148,7 @@ export function loadContent(root = repoRoot()): Content {
     });
   }
   const momDate = String(momSrc.meta?.protocol_date ?? "");
-  if (momDate && protocolDate && momDate !== protocolDate) warnings.push(`moments: step numbers follow the protocol of ${momDate}, but the flowchart source is ${protocolDate}; re-map them (see docs/updating-content.md)`);
+  if (momDate && protocolDate && momDate !== protocolDate) warnings.push(`moments: step numbers follow the protocol of ${momDate}, but the flowchart source is ${protocolDate}; re-map them (run scripts/update-av-content.sh, or see its prompt file)`);
   const rank = (a: Moment, b: Moment) => (a.strength === b.strength ? 0 : a.strength === "strong" ? -1 : 1);
   for (const s of steps) s.moments = [...moments.values()].filter((m) => m.steps.includes(s.id)).sort(rank).map((m) => m.id);
   for (const o of objections.values()) o.moments = [...moments.values()].filter((m) => m.objections.includes(o.id)).sort(rank).map((m) => m.id);

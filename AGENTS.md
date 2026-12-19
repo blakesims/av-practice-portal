@@ -7,8 +7,21 @@ A free, open-source voice practice partner for Anonymous for the Voiceless (AV) 
 ## Status
 
 - **M0 (prove the hard part) is done.** The pilot in [`pilot/`](pilot/) passed in the Claude Android app and the ChatGPT app, by voice. Results and remaining tests: [`pilot/TEST-PLAN.md`](pilot/TEST-PLAN.md). Lessons: PRD §3.6.
-- **Next: build M1** (PRD §10) as a new TypeScript app in `app/`. Use the pilot as a reference that works, not as code to extend.
-- **Design check:** build the practice page from [`mockups/practice-page-v1.html`](mockups/practice-page-v1.html) and the pilot's [`pilot/public/session.html`](pilot/public/session.html). **Show Blake the practice page running, before polishing it.** He wants to review how it looks while talking to the AI. Server and content work don't need to wait for that.
+- **M1 is built and running** (19 Dec 2026) at https://avpp-next.zenaitutoring.com (`app/`, service `avpp-app`, port 6121). Waiting on: Blake's design check of the practice page, and the voice acceptance tests in [`docs/m1-acceptance-tests.md`](docs/m1-acceptance-tests.md) in both apps. After he approves: point `avpp.zenaitutoring.com` at port 6121 and stop the pilot.
+- **Not in M1** (later milestones): practice codes and progress (M2), `/browse` (M4), accounts (M5). The `session_steps` / `session_principles` / `session_objections` tables are already filled for M2.
+
+## How the app is put together
+
+- `app/src/content/load.ts` reads **AV's own material straight from `source/`** (the verbatim flowchart, language rules, set lines) plus our catalogues in `source/derived/`, and joins them with our coaching layer in `content/` by stable step ids. Nothing of AV's wording is copied into `content/`. Everything is checked against JSON Schemas in `content/schemas/`.
+- Every objection in `source/derived/objections.yaml` becomes a drill automatically; `content/drills/<objection-id>.yaml` replaces the automatic one with a hand-written drill.
+- `app/src/brief.ts` builds the brief (PRD §6.3); the fixed wording is in `content/brief/`. `npm run brief -- coached 05-ray-farmer` prints one.
+- The running app reloads content when files change; a broken edit is logged and the last good content stays live.
+
+## Updating content
+
+- **Small edits** (a character, a drill, a fact, a mode): edit the YAML/Markdown, run `cd app && npm run content:check`, commit. The live app picks it up within a second.
+- **AV publishes something new** (protocol, slides, Masterclass, example videos): run `scripts/update-av-content.sh` on zen, optionally with a hint (`scripts/update-av-content.sh "new masterclass: https://youtu.be/…"`). It runs Claude Code headless with [`scripts/update-av-content.prompt.md`](scripts/update-av-content.prompt.md) on a new branch: fetch, diff, re-transcribe the flowchart, add video moments and objection guidance, run every check, commit on the branch, and report what needs a human decision. Review, then merge into `main`.
+- **Safety nets:** if AV rewords or reorders steps, `content:check` says which coaching entries no longer match; if the derived files were written for an older protocol than the flowchart, it warns (`protocol_date`). A test simulates AV swapping two steps.
 
 ## How to build (for the coding agent)
 
@@ -27,10 +40,11 @@ A free, open-source voice practice partner for Anonymous for the Voiceless (AV) 
 | What | Where / how |
 |---|---|
 | Repo | `~/repos/personal/av-practice-portal` |
+| App (M1) | `systemctl --user status avpp-app` (port 6121, registered with `ports`; unit copy in `app/deploy/`). Data: `app/data/avpp.sqlite` (mode 0600). Checks: `cd app && npm run ci`. Feedback: `npm run feedback:export` |
 | Pilot service | `systemctl --user status avpp-pilot` (port 6120, registered with `ports`) |
-| Public tunnel | `systemctl --user status cloudflared-avpp`, config `~/.cloudflared/config-avpp.yml`, hostname `avpp.zenaitutoring.com` |
+| Public tunnel | `systemctl --user status cloudflared-avpp`, config `~/.cloudflared/config-avpp.yml`: `avpp.zenaitutoring.com` → pilot :6120, `avpp-next.zenaitutoring.com` → app :6121 |
 | Pilot data | `pilot/data/` (sessions, `events.jsonl` tool-call log, `feedback.jsonl` mode 0600) |
-| Pilot evidence | https://avpp.zenaitutoring.com/log |
+| Evidence (tool-call log) | app: https://avpp-next.zenaitutoring.com/log · pilot: https://avpp.zenaitutoring.com/log |
 | Cube footage | originals `media/footage/` (gitignored); web transcode `media/web/main-english-720.mp4` (178 MB, 720p, silent). Make more with `ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset medium -an -movflags +faststart out.mp4`. Fetch more reels: `python3 scripts/fetch_sources.py --only footage --footage all` |
 | Refresh sources | `python3 scripts/fetch_sources.py [--only site\|videos\|channel\|footage] [--video <youtube-id>]` (YouTube works from zen, not from Blake's Mac) |
 
