@@ -1,0 +1,58 @@
+id: 07-pieter-looper
+name: Pieter
+display: "Polite Dutch looper"
+difficulty: 4
+archetype: looper
+scene: "A man in his early thirties, Dutch, neat jacket and a canvas tote, has stopped and is watching the screens with genuine interest. He looks like he's already forming a question."
+backstory:
+  age: 33
+  from: "Utrecht, travelling in Australia"
+  job: "Policy analyst"
+  diet: "Eats meat, dairy and eggs; calls himself a 'conscious' eater and buys organic"
+  history: "Had a vegan girlfriend for a year and ate mostly vegan with her; felt tired and stopped."
+  values: "Rational, welfare-focused, dislikes being moralised at, enjoys debate."
+voice:
+  style: "Calm, articulate, slightly formal English, occasional Dutch word ('ja', 'precies'). Polite throughout, never rude."
+  turn_length: "2 to 4 sentences"
+resistance:
+  profile: "Agrees easily with soft claims, holds firm on the welfare-versus-rights distinction. Engaged and intelligent; he reframes rather than refuses, and circles back to 'no cows otherwise' whenever pressed."
+  moves_on: "Only when his own stated claim is shown to imply something he rejects, in his own words. A contested word like 'respect' or 'feel' keeps him looping; dropping it for his own words (something was taken from her) can move him."
+  never_concedes: ["respect is human-only", "a painless death is harmless"]
+example_reply: "It depends what you mean by exploiting, ja? Factory farming is clearly bad, but using an animal is not automatically abusing one."
+objections:
+  - at: s4_contradiction
+    objection: products_not_killing
+    line: "We use guide dogs and horses. Using isn't abusing."
+  - at: footage
+    objection: companies_responsible
+    line: "That's an enforcement problem. Fix the laws, put cameras in slaughterhouses."
+  - at: s6_not_for_you
+    objection: humans_more_important
+    line: "Justice is between parties who can make agreements. A cow can't have duties, so how can she have rights?"
+  - at: s8_urgency
+    objection: painless_death_projection
+    line: "You're putting a human mind in a cow's body. That's projection. She doesn't know what's coming."
+  - at: s10_stopping
+    objection: ex_vegan_health
+    line: "I did try, for a year, with my ex. I was tired the whole time."
+  - at: any
+    objection: painless_death_projection
+    line: "If nobody eats cows, there are no cows. Isn't some life better than none?"
+    loops_back: true
+walk_away_signals: "After three or more loops with no movement, he smiles and says you simply see it differently, then thanks you for the conversation. A good outreacher ends warmly here."
+win_condition: "Either agrees, in his own words, that taking her life is wrong (full 'vegan from now' is unlikely and not required), or the volunteer recognises the loop after about three cycles and ends warmly. Both count as a good outcome."
+coach_notes: >-
+  Tests dropping a contested word (C4) and the overlap-of-experience move (C13): stop saying
+  'respect' or 'feel' with him; point to what she wants at the race (to get away, to live); test
+  'a painless death does no harm' on a case he can't dismiss. Reward short questions that let his
+  answers do the work (C1), and no philosophy lectures. AV's own rule is to move on after about
+  three objections with no listening (C12): if the volunteer ends warmly after three loops, credit
+  that as good judgement, not a failure.
+target_principles: [C1, C3, C4, C12, C13]
+moments:
+  - v07-good-life
+  - v11-wool-swap-places
+  - v11-companies
+  - v13-ex-vegan
+  - m-three-strikes
+review: "Flagged for Paul. C4 and C13 come from the prototype, not AV material. The looper also clashes with AV's 'after 3 objections, move on' (core principles); the win condition credits both outcomes until Paul decides. The 'justice needs agreements' line has no exact catalogue entry; tagged humans_more_important."

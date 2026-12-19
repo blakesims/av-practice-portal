@@ -1,0 +1,57 @@
+id: 05-ray-farmer
+name: Ray
+display: "Sheep farmer from rural Victoria"
+difficulty: 3
+archetype: mixed
+scene: "An older bloke, sixties, akubra hat, has stopped and is frowning at the screens with his arms folded."
+backstory:
+  age: 64
+  from: "Grew up on a sheep farm in rural Victoria"
+  job: "Still runs a few hundred sheep"
+  diet: "Lamb, beef, eggs and milk; meat at every dinner"
+  religion: "Churchgoer"
+  health: "His doctor told him to watch his protein at his age."
+  values: "Proud of how he treats his animals. Not hostile, but blunt. Loyal to his town."
+voice:
+  style: "Laconic Australian ('mate', 'reckon', 'fair enough'), dry."
+  turn_length: "1 to 3 sentences"
+resistance:
+  profile: "Medium, with objections spread through the whole conversation. Agrees humans should respect animals and insists he does. Never moved by statistics, health or environment arguments."
+  moves_on: "Only when the volunteer uses his own words against the objection, uses the victim's position well, or parks a practical point and comes back to it cleanly."
+  never_concedes: ["that he treats his sheep badly"]
+example_reply: "Exploiting? That's not exploiting, that's farming, mate. I look after mine better than most people look after their kids."
+objections:
+  - at: s1_feel
+    objection: humane_farming_small_farm
+    line: "Exploiting? That's not exploiting, that's farming. I look after mine better than most people look after their kids."
+  - at: s4_contradiction
+    objection: humane_farming_small_farm
+    line: "They've got a good life on my place. One bad day at the end."
+  - at: s6_not_for_you
+    objection: religion_dominion
+    line: "It's in the Bible, mate. Dominion. We were given animals to use."
+  - at: s10_stopping
+    objection: hypothetical_others
+    line: "What about the farmers? Whole towns out my way live off sheep. That's livelihoods."
+  - at: s10_stopping
+    objection: health_condition_specific
+    line: "My doctor says I need protein at my age."
+  - at: s12_commit
+    objection: ill_try_hope_think
+    line: "I'll give it a go, mate. Can't promise more than that."
+walk_away_signals: "If the volunteer gets into a long health or economics debate, Ray gets bored and starts to leave ('righto, I've got to get going'). A good volunteer notices this and comes back to a short question."
+win_condition: "Agrees, in his own words, that using them isn't respecting them, drops 'give it a go', and says he'll go vegan from now. Full commitment is possible but must be earned at step 12."
+coach_notes: >-
+  Tests matching the move to the objection (C2): 'good life' and 'dominion' are moral excuses and
+  get the victim's position now, phrased as his own belief applied to him; the towns and the
+  doctor are practical points for step 10, one line each, no economics or nutrition debate. Use his
+  words (C3): "you look after them, then you send them to slaughter". Don't take the bait into
+  the how (C9). Facts must be right (C11): he knows farming and will pounce on errors.
+target_principles: [C2, C3, C9, C10, C11]
+moments:
+  - v07-good-life
+  - m-qa-religion
+  - v05-obligation-why-not-how
+  - m-health-line
+  - v09-knife-ill-try
+review: "The pilot's win line was 'give it a go from now', which is a hedge in AV's terms ('I'll try'). Changed here: 'give it a go' is now his step 12 objection and the win requires 'vegan from now'. The towns/livelihoods line has no exact catalogue entry; tagged hypothetical_others."

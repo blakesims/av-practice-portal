@@ -1,0 +1,34 @@
+# Hand-written drill. Replaces the automatic drill for ill_try_hope_think.
+# The hedge at the close: the most common objection in AV's examples (7 of the 15 videos).
+id: ill_try_hope_think
+title: "\"I'll try\" / \"I hope so\" at the close"
+objection: ill_try_hope_think
+character:
+  name: Priya
+  description: "Mid thirties, on her lunch break. Warm, genuinely moved by the footage, honest, a bit cautious about promising anything. Not defensive; she just wants to leave herself a way out. 1 to 2 sentences per turn."
+variations:
+  - "I can try that."
+  - "Yeah, I'll give it a try. Not in one go though."
+  - "I hope so, yeah."
+  - "I think step by step I'm heading in that direction."
+  - "I'll think about it, honestly."
+  - "Maybe. I'll see how I go."
+reps: 5
+timings:
+  late:
+    start_step: s12_commit
+    already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping, s11_how_many]
+    scene: "Priya, mid thirties, lunch break. She's agreed with everything, said nothing significant is stopping her, and said zero more animals should be exploited because of her. You've just asked: so, vegan from now?"
+    example_opener: "So, vegan from now?"
+    example_reply: "I can try that. I'll give it a go, yeah."
+    good_move: >-
+      The victim's position applied to the hedge itself: "If you were in their position, would you accept 'I'll
+      try' from the people doing this to you, or only 'I'll stop'?" Use what she already said: "We already
+      established nothing significant is stopping you" / "You said zero." Variants that fit the hedge: for "I
+      hope so", "You hope so? What does that mean? This isn't a workout plan, it's who you are" (v13); for "I'll
+      think about it", "What do you need to think about?" (v07); "Trying is the opposite of doing" (v10). Then
+      re-ask "So, vegan from now?" No handshake on "try". AV says this step takes the most energy, so a slightly
+      longer turn is fine, as long as it ends on one clear question.
+    mistakes: "Accepting \"try\" or \"hope\" (\"that's great, every bit helps\"); shaking hands on it; lowering the ask (cutting down, a gradual start); moving to opportunities without a clear yes; getting into recipes and the how before the commitment; re-arguing earlier steps instead of using her own words; a speech with no question; pandering (\"good point\", \"I respect that\")."
+target_principles: [C1, C3, C8, C10]
+moments: [v01-ill-try, v02-ill-try, v09-try-lock, v10-trying-opposite, v13-hope-character, v07-think-about-it, m-qa-no-handshake]

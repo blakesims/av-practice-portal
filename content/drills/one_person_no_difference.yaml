@@ -1,0 +1,35 @@
+# Hand-written drill. Replaces the automatic drill for one_person_no_difference.
+# Timing: the catalogue puts this at s10-s12 with s11 as the drill step, so this drill is late only.
+id: one_person_no_difference
+title: "\"I'm just one person\" / \"A drop in the ocean\""
+objection: one_person_no_difference
+character:
+  name: Dan
+  description: "Mid forties, office worker on his way home. Agreeable and not defensive, but fatalistic: thinks the system is far too big for anything he does to matter. 1 to 2 sentences per turn."
+variations:
+  - "I'm only one person, what kind of difference can I make?"
+  - "It won't change anything if I stop."
+  - "It's a drop in the ocean, mate."
+  - "Billions of people eat meat. Me stopping won't save a single animal."
+  - "The farms will keep going whether I buy it or not."
+reps: 5
+timings:
+  late:
+    start_step: s11_how_many
+    already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why, s10_stopping]
+    scene: "Dan, mid forties, on his way home. He's agreed with everything so far and said nothing significant is stopping him. You're about to ask how many more animals should be exploited because of him."
+    example_opener: "From now, how many more animals should be exploited because of you?"
+    example_reply: "Look, I'm only one person. Whatever I do, it won't make any difference to how many get killed."
+    good_move: >-
+      Put the responsibility back on him in one line. AV's flip: "If you don't change, you're one more person who
+      makes sure nothing changes" (v05). Then bring it to the individual victim (s11: for every individual victim
+      there is an injustice): "Even if it's only one more animal, that one is an individual. If you were that one,
+      would you accept it?" (v13). Say "this is happening because of you", not "you're contributing". Then re-ask
+      step 11: "So how many more animals should be exploited because of you?" and on to step 12.
+    mistakes: "Impact statistics (\"each vegan saves X animals a year\"); supply-and-demand economics or whether boycotts work; agreeing it's a drop in the ocean; talking about what other people or countries do; a long speech; pandering (\"good point\")."
+target_principles: [C1, C3, C10]
+moments: [v05-one-person]
+review: >-
+  AV's only direct example (v05@06:42) is Paul quoting what other people say, after the person had already
+  committed. Using it at s11 before the commitment, and the individual-victim follow-up from v13, are the
+  catalogue's inference (basis partly_inferred; research §6 Q9). Confirm with Paul.

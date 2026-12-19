@@ -1,0 +1,96 @@
+# Coaching layer for AV's flowchart.
+#
+# AV's own wording (question, principle, guidance, follow-ups, how-to-use rules, language rules)
+# is NOT copied here. It is read from the source file named in content/sources.yaml, which is a
+# verbatim transcription of AV's Outreach Protocol. This file only adds our coaching fields.
+#
+# How the two are joined: each entry below has a stable `id` and a `match` phrase. The loader finds
+# the AV step whose question contains `match` (case and punctuation ignored). Step NUMBERS come from
+# AV's file, so if AV reorders steps, the numbers update by themselves and characters, drills and
+# results (which use ids) keep working.
+#
+# When AV publishes a new flowchart:
+#   1. update the source file (scripts/fetch_sources.py + re-transcribe, see docs/updating-content.md)
+#   2. run `npm run content:check` in app/: it lists AV steps with no entry here (add one) and
+#      entries here whose `match` no longer finds an AV step (fix the phrase or remove the entry).
+
+flowchart: nonvegan          # id of the flowchart in the source file
+
+steps:
+  - id: s1_feel
+    match: "how do you feel about humans exploiting other animals"
+    short: "Feel about exploiting animals?"
+    done_when: "They've given their honest reaction, and you've explained what the footage shows and that exploitation means using someone for your purposes."
+    levers: [define_exploitation]
+
+  - id: s2_should_respect
+    match: "should respect other animals"
+    short: "Should humans respect animals?"
+    done_when: "They've said, in their own words, that humans should respect other animals. You can now bring them back to this."
+    levers: [their_words]
+
+  - id: s3_do_respect
+    match: "do you respect other animals"
+    short: "Do YOU respect animals?"
+    done_when: "They've answered personally (usually 'yes, I do')."
+    levers: [their_words, reassert]
+
+  - id: s4_contradiction
+    match: "possible to respect them if you exploit them"
+    short: "Respect while exploiting?"
+    done_when: "They agree, in their own words, that exploiting and respecting are incompatible (or concede it about the specific case). Excuses raised here have been answered with the victim's position."
+    levers: [victims_position, their_words, use_their_definition]
+
+  - id: s5_definition
+    match: "understanding of veganism"
+    short: "Understanding of veganism?"
+    done_when: "They've heard veganism defined as a justice movement (living without exploiting other animals; abolition, not welfare), not a diet."
+    levers: [define_veganism]
+
+  - id: s6_not_for_you
+    match: "don't exist for you"
+    short: "Animals don't exist for you?"
+    done_when: "They agree other animals don't exist for them. AV: agreement here is paramount."
+    levers: [their_words, victims_position]
+
+  - id: s7_defend
+    match: "actively defend other animals"
+    short: "Actively defend animals?"
+    done_when: "They agree humans should actively defend other animals."
+    levers: [call_to_action]
+
+  - id: s8_urgency
+    match: "victims' position, when would you need this injustice to stop"
+    short: "Victims' position: when stop?"
+    done_when: "They've answered from the victim's position (almost always 'immediately' / 'now')."
+    levers: [victims_position]
+
+  - id: s9_why
+    match: "know why you should live vegan from now"
+    short: "Why live vegan from now?"
+    done_when: "They've heard (or said) that it's a matter of justice: one more human who represents their freedom and respect."
+    levers: [justice]
+
+  - id: s10_stopping
+    match: "anything stopping you from living vegan from now"
+    short: "Anything stopping you?"
+    done_when: "Every barrier has been drawn out ('anything else?'), tested ('if X wasn't an issue, would you live vegan?') and answered briefly, ending with the victim's position."
+    levers: [identify_all, test_open_mind, victims_position, lock_in]
+
+  - id: s11_how_many
+    match: "how many more animals should be exploited because of you"
+    short: "How many more animals?"
+    done_when: "They've said 'none' / 'zero' (or been held to it after a hedge)."
+    levers: [victims_position, power_of_choice]
+
+  - id: s12_commit
+    match: "so, vegan from now"
+    short: "So, vegan from now?"
+    done_when: "A clear, honest 'yes, vegan from now'. Hedges ('I'll try', 'cut down') have been met with the victim's position, not accepted."
+    levers: [victims_position, reassert, all_three_core_principles]
+
+  - id: s13_opportunities
+    match: "opportunities"
+    short: "Opportunities"
+    done_when: "They've been asked to hold a screen, connected with an organiser, given a card / found their chapter, and offered the short interview."
+    levers: [call_to_action]

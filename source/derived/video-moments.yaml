@@ -17,6 +17,9 @@
 # - kind: example_step | example_objection | example_close | example_walkaway | teaching | qa.
 #   strength: strong = clean model example for a new volunteer; ok = useful but longer, messier or riskier.
 
+meta:
+  protocol_date: 2026-12-03   # step numbers below follow this protocol; content:check warns if the flowchart source is newer
+
 moments:
 - id: m-definition-should
   video: 00a-outreach-masterclass

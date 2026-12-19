@@ -1,0 +1,13 @@
+# Cube footage reels offered on the practice page. Files live in media/web/ (gitignored; AV's footage
+# is never committed). Make one with:
+#   ffmpeg -i in.mp4 -vf scale=-2:720 -c:v libx264 -crf 28 -preset medium -an -movflags +faststart out.mp4
+# Reels whose file is missing are simply not offered. The first available one is the default.
+reels:
+  - id: main
+    label: "Main reel · English text"
+    file: main-english-720.mp4
+    note: "AV's main Cube of Truth reel, as shown on the screens. Graphic."
+  - id: less-graphic
+    label: "Less graphic (No Blood supercut)"
+    file: no-blood-720.mp4
+    note: "Less graphic, not non-graphic: it still shows injured and distressed animals."

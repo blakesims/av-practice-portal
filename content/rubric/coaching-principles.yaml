@@ -1,0 +1,132 @@
+# Coaching principles (PRD §3.2, §5.5). The debrief refers to these by id; progress counts them by id.
+# AV's language rules are NOT here: they're read from AV's own file (content/sources.yaml → language_rules).
+#
+# source: av = AV's material says this; prototype = came from Blake's prototype, no AV source yet.
+# review: anything an organiser (Paul) should confirm.
+# brief: the one line that goes into the AI's brief. Keep it short: every word here is in every session.
+
+principles:
+  - id: C1
+    name: One short question, then stop
+    brief: "One short question, then stop. No speech or recap before it."
+    description: "Ask the question and let the silence work. A recap before the question dilutes it and gives them time to prepare an excuse."
+    bad: "So you feel like you do respect animals mostly, and I think that's great, so would you say you respect them?"
+    good: "Do you respect other animals?"
+    severity: high
+    source: av
+
+  - id: C2
+    name: Match the move to the kind of objection
+    brief: >-
+      Match the move to the KIND of objection. A moral excuse (culture, religion, humane farming, "natural",
+      "I like it"): victim's position now, even early, then the step's question. A practical barrier (health,
+      cost, cooking, family) raised before step 10: one line ("this is about why, not how") and carry on; draw
+      it out properly at step 10. Side topics (environment, statistics): don't engage. One short line, then the
+      next flowchart question. Never insincere ("good point").
+    description: "AV's move depends on the kind of objection, not the step. This replaces the prototype's 'always park until the foundation is laid'."
+    bad: "That's a good point, let's come back to that later. (to 'it's my culture', which is a moral excuse that deserves the victim's position now)"
+    good: "If it was my culture to exploit you, would that be an acceptable excuse? ... So, do you agree humans should respect other animals?"
+    severity: high
+    source: av
+    review: "AV's own practice contradicts the PRD v0.1 'always park' rule; this version follows AV. Confirm with Paul."
+
+  - id: C3
+    name: Use their words, not yours
+    brief: "Use their words. Apply their own definitions and statements to the animals (\"your words, not mine\")."
+    description: "When they define a word, use their definition. Tie every later step back to what they already said."
+    bad: "Well, exploitation actually means..."
+    good: "You said exploiting is using someone in a way that hurts them. Is that happening to these hens?"
+    severity: medium
+    source: av
+
+  - id: C4
+    name: Drop a word that's in the way
+    brief: "Drop a word that's in the way. If they reject a word (e.g. \"respect\"), swap in their own words; the point matters, not the vocabulary."
+    description: "If a word becomes the argument, stop using it. Use theirs."
+    bad: "But they deserve respect! (after he has said respect is a human-only concept, three times)"
+    good: "Okay, leave 'respect' aside. Something was taken from her that she wanted to keep. Is that wrong?"
+    severity: medium
+    source: prototype
+    review: "No AV source (came from the prototype). Flagged for Paul."
+
+  - id: C5
+    name: Don't answer for them
+    brief: "Don't answer for them. Ask, and let them own the answer."
+    description: "A question that contains its own answer lets them agree without owning it."
+    bad: "I would say that you feel like you are respecting animals, right?"
+    good: "Do you respect them?"
+    severity: high
+    source: av
+
+  - id: C6
+    name: Give facts they can't know, not the punchline
+    brief: "Don't give away the punchline, but do give facts they can't know (what a hatchery does, pointing at the screen). Inform, then let them conclude."
+    description: "Briefly explaining something the person couldn't know is fine and often strong. Let them draw the conclusion."
+    bad: "They kill the male chicks. Do you know why?"
+    good: "Those chicks come from a hatchery. What do you think happens to the boys?"
+    severity: low
+    source: prototype
+
+  - id: C7
+    name: One question at a time
+    brief: "One question at a time."
+    description: "Two questions let them answer the easier one."
+    bad: "Do you know why that's done? And do you know what happens to the male chicks?"
+    good: "Do you know what happens to the male chicks?"
+    severity: medium
+    source: av
+
+  - id: C8
+    name: Don't grant concessions you don't need
+    brief: "Don't grant concessions you don't need (\"both perspectives are valid\")."
+    description: "Every concession has to be won back later."
+    bad: "Both perspectives are valid, but..."
+    good: "Would it be a valid perspective if you were the one being exploited?"
+    severity: medium
+    source: av
+
+  - id: C9
+    name: Don't take the bait into the how or your own story
+    brief: "Don't take the bait into the HOW or your own story. \"I'm here for the why, not the how.\""
+    description: "Protein, recipes and your marathon times are the how. Bring it back to the victims."
+    bad: "Actually I run marathons and I get loads of protein from lentils, tofu, tempeh..."
+    good: "We can sort the how out after. Should they be killed for it?"
+    severity: high
+    source: av
+
+  - id: C10
+    name: Victim's position is the strongest lever
+    brief: "Victim's position is the strongest lever: \"If you were in their position, how quickly would you want this to stop?\" / \"Would that be an acceptable excuse to justify exploiting you?\""
+    description: "Almost any argument can be answered by asking whether it would be acceptable if they were the victim."
+    bad: "But think about how the animals feel."
+    good: "If you were in her position, would 'one bad day' be acceptable to you?"
+    severity: high
+    source: av
+
+  - id: C11
+    name: Get facts right
+    brief: "Get facts right; sceptics pounce. Use only the facts list; correct errors in the debrief."
+    description: "A wrong number costs the conversation. Use the vetted facts list."
+    bad: "Dairy cows are killed at two."
+    good: "Dairy cows are usually slaughtered at around four to six years old."
+    severity: medium
+    source: av
+
+  - id: C12
+    name: Know when to walk away
+    brief: "Know when to walk away. AV: after about 3 objections, if they aren't listening, move on; disengage with trolls quickly. AV's line: \"Remember, if you are not vegan, you are responsible for the exploitation of animals!\""
+    description: "Hostile, mocking, bad-faith, or looping with no movement: ending politely is a skill, not a failure."
+    bad: "(Ten minutes of arguing with someone who is filming you and laughing.)"
+    good: "I'll leave it there. Remember, if you are not vegan, you are responsible for the exploitation of animals!"
+    severity: high
+    source: av
+
+  - id: C13
+    name: Move to the overlap of experience
+    brief: "For \"painless death\" or \"you're projecting\", move to the overlap of experience: wanting to keep living."
+    description: "Don't defend a contested human word. Point at what humans and animals share: wanting to get away, wanting to live. Then test 'a painless death does no harm' on a case they can't dismiss."
+    bad: "But she would feel disrespected!"
+    good: "When she pulls back at the race, what does she want?"
+    severity: low
+    source: prototype
+    review: "No AV source (came from the prototype). Flagged for Paul."

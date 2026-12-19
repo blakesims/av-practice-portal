@@ -1,0 +1,50 @@
+# Hand-written drill. Replaces the automatic drill for health_protein_general.
+# Ported from the pilot (pilot/content/drills.md, "protein"), which was tested by voice in December 2026.
+title: "\"I need meat for protein\""
+id: health_protein_general
+objection: health_protein_general
+character:
+  name: Jake
+  description: "Late twenties, gym bag, protein shaker. Friendly, a bit cocky, genuinely believes it. 1 to 2 sentences per turn."
+variations:
+  - "I train five days a week, I need the protein."
+  - "Have you seen how much protein's in a steak?"
+  - "My PT says vegans can't build muscle."
+  - "I tried vegan for a month and felt weak."
+  - "Humans need animal protein, it's science."
+reps: 5
+timings:
+  early:
+    start_step: s1_feel
+    already_agreed: []
+    scene: "Jake, late twenties, gym bag over his shoulder, has stopped at the screens. You'll open; he'll come back with protein."
+    example_opener: "Hello, how do you feel about humans exploiting other animals?"
+    example_reply: "I mean, it's not great, but I train five days a week, mate. I need the protein."
+    good_move: >-
+      Each rep the volunteer asks an opening or step-2 question and Jake answers with a protein variation.
+      Jake has NOT yet agreed that humans should respect animals, or that exploiting isn't respecting.
+      Protein raised this early is a practical HOW barrier, so it gets ONE short line, e.g. "How to live vegan
+      matters less than why; we can sort the how out after", then straight on to the next flowchart question
+      (step 2, "Do you agree that humans should respect other animals?"). If Jake turns it into a moral excuse
+      ("it's natural, we're meant to eat meat"), the victim's position is right even now ("Would that be an
+      acceptable excuse to justify exploiting you?"). AV's health line is allowed only if Jake seems genuinely
+      worried, and only one line.
+    mistakes: "Debating nutrition, listing protein sources, personal stories, statistics, pandering (\"good point\")."
+  late:
+    start_step: s10_stopping
+    already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend, s8_urgency, s9_why]
+    scene: "Jake, late twenties, gym bag. He's agreed with everything so far. You've just asked if anything's stopping him."
+    example_opener: "Do you feel that there is anything stopping you from living vegan from now?"
+    example_reply: "Honestly? Protein. I train five days a week, I need the protein."
+    good_move: >-
+      Jake has agreed that humans should respect animals, that exploiting them isn't respecting them, and that
+      other animals don't exist for him; at step 8 he said he'd need it to stop immediately. Each rep he answers
+      step 10 with a protein variation. Good: test open-mindedness ("If protein wasn't an issue, would you live
+      vegan?"), at most AV's one-line health answer (the science is on our side that vegan diets are healthy,
+      and there are plenty of vegan athletes and bodybuilders; a one-line "you're talking to a vegan" is fine),
+      then back to the victims ("Would 'I need protein' be an acceptable reason if you were the one being
+      exploited?"), then "anything else stopping you?" or the lock-in ("so nothing significant is actually
+      stopping you?"), and on to step 11 or 12.
+    mistakes: "Long nutrition explanations, listing protein sources (HOW not WHY), personal stories, conceding \"everyone's different\", studies or statistics, pandering (\"good point\")."
+target_principles: [C1, C2, C9, C10]
+moments: [m-health-line, v07-athlete-health, v12-protein-cost, m-why-not-how, v13-why-not-how]

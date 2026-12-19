@@ -72,6 +72,7 @@ objections:
   # ---------------------------------------------------------------- justification
 
   - id: culture_tradition
+    label: "Culture / tradition"
     family: justification
     typical_lines:
       - "From the culture where I come from, this is how we've always done. [v04@00:00]"
@@ -98,6 +99,7 @@ objections:
       - "Reply before the question was 2 sentences or fewer."
 
   - id: religion_dominion
+    label: "Religion / dominion"
     family: justification
     typical_lines:
       - "In our country we sacrifice animals; we are Muslims. [v06@02:04]"
@@ -121,6 +123,7 @@ objections:
       - "Returned to the step question."
 
   - id: humane_killing_halal
+    label: "Humane killing / halal"
     family: justification
     typical_lines:
       - "Halal is kind; we kill them in a peaceful way. [M@51:51, paraphrased by Paul]"
@@ -142,6 +145,7 @@ objections:
       - "Kept the frame on exploitation (being used), not only on pain."
 
   - id: humane_farming_small_farm
+    label: "Humane or small local farm"
     family: justification
     typical_lines:
       - "I try to buy from organic markets where they have proper treatment. [v05@02:02]"
@@ -167,6 +171,7 @@ objections:
       - "No long welfare-detail argument."
 
   - id: backyard_gifted_eggs
+    label: "Backyard or gifted eggs"
     family: justification
     typical_lines:
       - "The eggs are from a farm where the chickens are free; I'm not paying for it. [M@1:00:08, reported]"
@@ -189,6 +194,7 @@ objections:
       - "At most one fact (e.g. selective breeding), then a question."
 
   - id: products_not_killing
+    label: "Dairy and eggs don't kill"
     family: justification
     typical_lines:
       - "How do you feel when an egg, which has no fetus, is used for food? [v11@01:03]"
@@ -210,6 +216,7 @@ objections:
       - "Returned to the step question."
 
   - id: natural_food_chain
+    label: "It's natural / food chain"
     family: justification
     typical_lines:
       - "It's the circle of life. [M@14:29, listed by Paul]"
@@ -232,6 +239,7 @@ objections:
       - "Victim's position or choice_contrast in one or two sentences."
 
   - id: plants_feel_pain
+    label: "Plants feel pain"
     family: justification
     typical_lines:
       - "Plants have feelings too. [M@14:29 / B@02:14]"
@@ -253,6 +261,7 @@ objections:
       - "Reply plus question under ~25 words (inference from 'It's that simple')."
 
   - id: like_the_taste
+    label: "I like the taste"
     family: justification
     typical_lines:
       - "I don't know what to say, but I like meat. [v10@00:00]"
@@ -273,6 +282,7 @@ objections:
       - "Named the reason as unacceptable without insulting the person."
 
   - id: humans_more_important
+    label: "Humans are more important"
     family: justification
     typical_lines:
       - "No I don't accept it, but there's different between us. [v10@01:34]"
@@ -295,6 +305,7 @@ objections:
       - "Got an answer to s6 before moving on (reassert if dodged)."
 
   - id: selective_respect_pets
+    label: "I love my pets"
     family: justification
     typical_lines:
       - "But not like cows. Dogs, cats, yeah. [v10@00:30]"
@@ -316,6 +327,7 @@ objections:
       - "Victim's position (themselves) if a second move is needed."
 
   - id: painless_death_projection
+    label: "Painless death / you're projecting"
     family: justification
     typical_lines:
       - "They don't know what's coming. A painless death does no harm. [PRD §3.4]"
@@ -341,6 +353,7 @@ objections:
   # ---------------------------------------------------------------- misconception
 
   - id: vegetarian_already
+    label: "I'm already vegetarian"
     family: misconception
     typical_lines:
       - "I'm vegetarian. It's bad. [v06@00:00]"
@@ -366,6 +379,7 @@ objections:
       - "Explicitly covered dairy/eggs at s4-s5."
 
   - id: cut_down_reduce
+    label: "I'll cut down"
     family: misconception
     typical_lines:
       - "I'm actually trying to change some of the diet. I'll have a couple of days without meat. [v01@00:00]"
@@ -390,6 +404,7 @@ objections:
       - "Before s4: kept it to a line and asked the step question. After s8: used 'would you accept less?'."
 
   - id: veganism_is_just_diet
+    label: "Veganism is just a diet"
     family: misconception
     typical_lines:
       - "Vegan is no dairy, no animal thing. [v09@00:32]"
@@ -415,6 +430,7 @@ objections:
   # ---------------------------------------------------------------- responsibility_deflection
 
   - id: companies_responsible
+    label: "Blame the companies"
     family: responsibility_deflection
     typical_lines:
       - "We acknowledge that the companies are abusing animals in any way possible. [v11@02:37]"
@@ -438,6 +454,7 @@ objections:
       - "Choice contrast or victim's position to finish."
 
   - id: one_person_no_difference
+    label: "I'm just one person"
     family: responsibility_deflection
     typical_lines:
       - "I'm only one person, what kind of difference can I make? [v05@06:42, as quoted by Paul]"
@@ -460,6 +477,7 @@ objections:
       - "Short."
 
   - id: already_know
+    label: "I already know"
     family: responsibility_deflection
     typical_lines:
       - "We know a lot of things that usually the world doesn't know. [v11@03:39]"
@@ -484,6 +502,7 @@ objections:
   # ---------------------------------------------------------------- practical_barrier
 
   - id: health_protein_general
+    label: "Health / protein"
     family: practical_barrier
     typical_lines:
       - "My biggest issue is nutrition-wise. [v07@00:31]"
@@ -508,6 +527,7 @@ objections:
       - "Did not tell a long personal fitness story (PRD C9); a one-line 'you're talking to a vegan' is AV-endorsed."
 
   - id: health_condition_specific
+    label: "A specific health condition"
     family: practical_barrier
     typical_lines:
       - "I have a health issue; the only thing that let me eat properly has been cow meat. [v05@01:32]"
@@ -529,6 +549,7 @@ objections:
       - "Facts consistent with facts.yaml (C11)."
 
   - id: ex_vegan_health
+    label: "I tried vegan and got ill"
     family: practical_barrier
     typical_lines:
       - "I actually was vegan for a long time, but then I had to stop for health reasons. [v13@02:39]"
@@ -549,6 +570,7 @@ objections:
       - "Returned to 'why' and character."
 
   - id: cost_expensive
+    label: "Vegan is expensive"
     family: practical_barrier
     typical_lines:
       - "Yes, in Turkey. More expensive. [v06@01:02]"
@@ -570,6 +592,7 @@ objections:
       - "Lock-in or 'anything else?'."
 
   - id: difficulty_big_step
+    label: "It's too big a step"
     family: practical_barrier
     typical_lines:
       - "It's a big step. [v07@00:31; v12@03:32]"
@@ -595,6 +618,7 @@ objections:
       - "Re-asked 'vegan from now?'."
 
   - id: discipline_addiction_tried
+    label: "I tried, I'm not disciplined"
     family: practical_barrier
     typical_lines:
       - "I'm addicted to some products of milk, but we can stop if we want. [v09@01:32]"
@@ -620,6 +644,7 @@ objections:
       - "Ended with a question about values or commitment."
 
   - id: family_social
+    label: "Family and friends"
     family: practical_barrier
     typical_lines:
       - "It takes a while for us to convince our family. [v06@02:04]"
@@ -643,6 +668,7 @@ objections:
       - "Asked 'anything else stopping you?'."
 
   - id: hypothetical_others
+    label: "What about other people?"
     family: practical_barrier
     typical_lines:
       - "In Mauritania they eat fish because they have nothing else to eat. [v11@06:45]"
@@ -665,6 +691,7 @@ objections:
   # ---------------------------------------------------------------- side_topic
 
   - id: environment
+    label: "Environment"
     family: side_topic
     typical_lines:
       - "We are destroying Earth. Humans are destroying everything. [v11@01:03]"
@@ -688,6 +715,7 @@ objections:
       - "Did not agree it is a good reason to go vegan (AV's own v09 concession is flagged in the report)."
 
   - id: health_as_benefit
+    label: "Health as a benefit"
     family: side_topic
     typical_lines:
       - "The biggest advantage? Health. [v08@01:00]"
@@ -712,6 +740,7 @@ objections:
       - "Open question: is the 'healthiest diet on the planet' concession allowed? (AV does it; slides say stats are unverifiable.)"
 
   - id: human_issues_whataboutism
+    label: "What about human issues?"
     family: side_topic
     typical_lines:
       - "It's currently also happening [to humans]. [v03@00:00; captions unclear]"
@@ -735,6 +764,7 @@ objections:
   # ---------------------------------------------------------------- commitment_dodge
 
   - id: ill_try_hope_think
+    label: "I'll try / I hope so"
     family: commitment_dodge
     typical_lines:
       - "I can try that. [v01@02:03]"
@@ -764,6 +794,7 @@ objections:
       - "Re-asked 'so, vegan from now?'."
 
   - id: no_promises
+    label: "I can't promise"
     family: commitment_dodge
     typical_lines:
       - "I don't like to make promises like I'm 100% vegan from now on. [v07@01:02]"
@@ -785,6 +816,7 @@ objections:
       - "Did not lower the ask."
 
   - id: pressure_dont_tell_me
+    label: "Don't pressure me"
     family: commitment_dodge
     typical_lines:
       - "If a person says to me 'you have to do this', it pushes me off. I'm more a guy that needs a slow... [v07@04:37]"
@@ -808,6 +840,7 @@ objections:
       - "Stayed calm and firm (no insults)."
 
   - id: lip_service_support
+    label: "I support you (lip service)"
     family: commitment_dodge
     typical_lines:
       - "I respect you. I think it's a very good thing that you do this. [v07@03:36]"
@@ -833,6 +866,7 @@ objections:
   # ---------------------------------------------------------------- bad_faith
 
   - id: indifference_dodge
+    label: "Indifference / dodging"
     family: bad_faith
     typical_lines:
       - "I don't know. Never stopped and considered it. [v03@00:00]"
@@ -856,6 +890,7 @@ objections:
       - "Walked away by strike 3 (not 6 or 10)."
 
   - id: troll_mockery
+    label: "Trolling / mockery"
     family: bad_faith
     typical_lines:
       - "Honestly? Hungry. [PRD]"

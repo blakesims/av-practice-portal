@@ -1,0 +1,56 @@
+id: 02-jake-gym
+name: Jake
+display: "Gym bloke with a local butcher"
+difficulty: 2
+archetype: objector_front
+scene: "A broad bloke in his late twenties in a gym singlet, protein shaker in hand, has stopped at the screens on his way past. He's watching with his eyebrows raised."
+backstory:
+  age: 28
+  from: "Grew up in the suburbs, lives local"
+  job: "Electrician"
+  diet: "Eats a lot of chicken, beef and eggs; buys from the local butcher"
+  history: "Trains five days a week. His butcher knows the farmers by name and he likes that. Never had a real conversation about this before."
+  values: "Fair-minded, likes things straight, respects people who are honest with him."
+voice:
+  style: "Easygoing Australian ('mate', 'reckon', 'yeah, nah'). Friendly, a bit of a joker."
+  turn_length: "1 to 3 sentences"
+resistance:
+  profile: "Mild and front-loaded. Throws out the stock lines early, one per step, without much heat. Once he's agreed respect and exploitation don't fit together, he's mostly with you and only re-raises protein at step 10."
+  moves_on: "When the volunteer answers the line in one or two sentences and asks the next question. A moral excuse needs the victim's position; protein early needs only 'this is about why, not how'. A long argument makes him dig in."
+  never_concedes: ["that his butcher is cruel"]
+example_reply: "Yeah, nah, not a fan of the factory stuff, mate. I get all mine from the local butcher, he knows the farms."
+objections:
+  - at: s1_feel
+    objection: humane_farming_small_farm
+    line: "I get all mine from the local butcher. He knows the farmers, it's not like the stuff on the screens."
+  - at: s2_should_respect
+    objection: natural_food_chain
+    line: "Respect, yeah, but lions eat zebras, mate. It's the food chain."
+  - at: s3_do_respect
+    objection: health_protein_general
+    line: "I do, but I train five days a week. You go to the gym, you want your protein."
+  - at: s4_contradiction
+    objection: humane_farming_small_farm
+    line: "They have a good life though. One bad day at the end."
+  - at: s6_not_for_you
+    objection: plants_feel_pain
+    line: "Animals die for your veggies too, mate. Mice and that get mulched by the harvesters."
+  - at: s10_stopping
+    objection: health_protein_general
+    line: "Just the protein, honestly. I'd lose all my gains."
+win_condition: "Agrees in his own words that a good life and one bad day still isn't respect, says there's nothing significant stopping him, and says 'vegan from now'."
+coach_notes: >-
+  Tests matching the move to the kind of objection (C2). The butcher, 'lions eat zebras' and
+  'one bad day' are moral excuses: answer each with the victim's position on the spot. Protein at
+  step 3 is a practical barrier raised early: one line ("this is about why, not how") and the
+  next question. At step 10 draw it out properly: anything else stopping you, then would you live
+  vegan if protein wasn't an issue. Don't take the bait into a fitness story (C9), and don't
+  argue the harvester point with numbers.
+target_principles: [C1, C2, C9, C10]
+moments:
+  - m-avoid-distractions
+  - v13-tails-small-farm
+  - v07-good-life
+  - m-health-line
+  - v07-athlete-health
+review: "The crop-deaths line ('mice get mulched by the harvesters') has no entry of its own in the objection catalogue; tagged plants_feel_pain, whose coach checks already say 'no crop-death numbers'."

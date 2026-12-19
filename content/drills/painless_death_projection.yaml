@@ -1,0 +1,56 @@
+# Hand-written drill. Replaces the automatic drill for painless_death_projection.
+# Source: PRD §3.4 (the polite looper's objection and the overlap-of-experience method, C13),
+# plus AV's nearest material from source/derived/objections.yaml.
+id: painless_death_projection
+title: "\"A painless death does no harm\" / \"You're projecting\""
+objection: painless_death_projection
+character:
+  name: Pieter
+  description: "Early thirties, Dutch, polite, well read, genuinely engaged, enjoys a debate. Calm, slightly formal English. Agrees easily with soft claims but holds firm that a painless death does no harm and that imagining being the cow is projection. Moves only when his own claim is shown to imply something he rejects. 2 to 3 sentences per turn."
+variations:
+  - "She doesn't know what's coming. A painless death does no harm."
+  - "A cow can't feel disrespected. You're projecting a human mind onto a cow."
+  - "If you ask me to imagine being her, I'm imagining a human mind. That's projection, not empathy."
+  - "If she's stunned first and never feels a thing, where exactly is the harm?"
+  - "If nobody ate cows, there'd be no cows. Isn't some life better than none?"
+reps: 5
+timings:
+  late:
+    start_step: s8_urgency
+    already_agreed: [s1_feel, s2_should_respect, s3_do_respect, s4_contradiction, s5_definition, s6_not_for_you, s7_defend]
+    scene: "Pieter, early thirties, Dutch, polite and thoughtful. He's agreed with everything so far, including that other animals don't exist for him. You're about to ask him to imagine being in their position."
+    example_opener: "If you were in your victims' position, when would you need this injustice to stop?"
+    example_reply: "That's the thing, I'd be imagining a human mind in a cow's body. She doesn't know what's coming, and a painless death does no harm."
+    good_move: >-
+      Short questions, one at a time, letting his answers do the work. The prototype's four moves (C13): (1) stop
+      using the word he rejects ("respected", "feel"); (2) point at the overlap, wanting to keep living: "When she
+      pulls back at the race, what does she want?" (to get away, not to die); (3) test his claim on a case he can't
+      dismiss: "Someone's asleep, alone, no family, killed painlessly. Did anything bad happen to them?" (they lost
+      their life, their future); (4) "Does she have a life that can be taken from her?" Then back to the step's
+      question. AV's own nearest moves also score fully: "you value your life, and so do they" (v07), and the
+      exploitation frame, that being bred and used as a resource is the wrong, not only the death (v11). For "no
+      cows otherwise": they only exist because they're bred to be used. After about 3 loops with no movement, a
+      polite, firm exit is also a good result (AV: 3 objections, then move on).
+    mistakes: "Arguing philosophy of mind or citing sentience studies at length; insisting on \"respect\" after he rejects the word; conceding \"you're right, she doesn't understand death\"; answering for him; two questions at once; chasing a win past 3 loops with no movement; pandering (\"good point\")."
+  early:
+    start_step: s4_contradiction
+    already_agreed: [s1_feel, s2_should_respect, s3_do_respect]
+    scene: "Pieter, early thirties, Dutch, polite. He's agreed that humans should respect other animals and says he does. You're about to ask whether that's possible while exploiting them."
+    example_opener: "Is it possible to respect them if you exploit them?"
+    example_reply: "I think so, if she's treated well and the death is painless. She doesn't know what's coming, so no harm is done."
+    good_move: >-
+      This early it's a moral excuse, so AV's move applies now (P4: address excuses by placing them in the victims'
+      position): "If you were killed painlessly, would that be an acceptable excuse to justify exploiting you?" or
+      "You value your life, and so do they." If he says that's projection, use the overlap (what does she want when
+      she pulls back?) in one short question. Then back to step 4: "So is it possible to respect them if you
+      exploit them?"
+    mistakes: "A long debate about animal minds before the foundation is laid; dropping step 4 without an answer; conceding \"if it's painless it's fine\"; two questions at once; pandering (\"good point\")."
+target_principles: [C1, C3, C4, C10, C12, C13]
+moments: [v07-good-life, v11-wool-swap-places]
+review: >-
+  C13 (overlap of experience) and C4 (drop a contested word) come from the prototype and have no AV source.
+  AV's nearest answers are "you value your life, and so do they" (v07) and the exploitation/property frame
+  (v11); AV also says to focus on exploitation, not killing (P2). The looper also clashes with AV's "3
+  objections, then move on". Flagged for Paul (PRD §3.2 and §11 item 8; research §5 items 5-7 and §6 Q8).
+  Until he answers, the coach accepts either the overlap sequence or AV's moves, and rewards a polite exit
+  after 3 loops with no movement.

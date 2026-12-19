@@ -1,0 +1,195 @@
+# AVPP vetted facts (PRD §5.4, coaching principle C11).
+#
+# What this is: the factual claims a volunteer or a character may need at a cube, each with a source
+# and an honest confidence level, plus a "don't say" list of common overclaims. The coach uses it to
+# correct factual errors in the debrief. Characters stay consistent with it.
+#
+# AV's position comes first: AV does not argue health, environment or statistics. "Don't talk health
+# and environment." "Statistics/factoids: keep them minimal." Health gets one line, only when the
+# person raises it and seems genuine (source/av-activism101/flowcharts/flowcharts.yaml, language_rules;
+# Masterclass slides p23-26). So these facts are for answering a question the person asked, or for
+# something they can't know (PRD C6), never for a stats exchange.
+#
+# Numbers are deliberately ranges. Where a figure varies a lot by country or system, the claim says so.
+# Compiled 2026-12-19 from the PRD seed (§3.2 C11) plus the sources named per fact.
+
+review_status: "needs organiser review"
+
+facts:
+
+  - id: dairy_slaughter_age
+    topic: dairy
+    claim: "Dairy cows are usually slaughtered at around four to six years old, once their milk yield drops, usually after two to four calves."
+    confidence: high
+    source: "PRD §3.2 C11 (prototype correction). AHDB, GB dairy population releases (average age of the GB milking herd about 4.6 years, April 2026). Average herd life about 3.6 lactations in UK milk-recording data (Livestock Science 2025, citing PAN Livestock Services 2024)."
+    note: "Not 'killed at 2'. Two is roughly when they first give birth (see dairy_pregnancy_cycle). Exact ages vary by country and farm."
+
+  - id: dairy_pregnancy_cycle
+    keywords: ["dairy", "milk", "cow", "cheese", "calf"]
+    topic: dairy
+    claim: "Cows only make milk after giving birth, so dairy cows first calve at around two years old and are then made pregnant again roughly once a year, often by artificial insemination."
+    confidence: high
+    source: "PRD §3.2 C11. Standard dairy management: AHDB dairy guidance on age at first calving (target 22-24 months; UK average somewhat later) and calving interval (about one year)."
+    note: "Useful when someone says 'milk doesn't hurt anyone' (products_not_killing). AV's move there is still the victim's position on the use, not the biology lesson."
+
+  - id: dairy_calf_separation
+    keywords: ["dairy", "milk", "cow", "cheese", "calf"]
+    topic: dairy
+    claim: "On most dairy farms the calf is taken from the mother within the first day or so after birth, so the milk can be sold."
+    confidence: high
+    source: "Beaver A, Meagher RK, von Keyserlingk MAG, Weary DM (2019). Invited review: a systematic review of the effects of early separation on dairy cow and calf health. Journal of Dairy Science 102(7):5784-5810. Meagher RK et al. (2019), same issue, pp. 5765-5783 (early separation = within 24 h postpartum, common practice)."
+    note: "Say 'usually within the first day or so', not 'always within minutes'. A minority of farms run cow-with-calf systems."
+
+  - id: dairy_male_calves
+    keywords: ["dairy", "milk", "cow", "calf", "veal"]
+    topic: dairy
+    claim: "Male calves born on dairy farms can't produce milk, so they're raised for veal or beef, or in some places still killed shortly after birth."
+    confidence: medium
+    source: "AHDB GB Dairy Calf Strategy 2020-2023 (aim: end on-farm euthanasia of dairy bull calves in GB); RSPCA Assured dairy standards."
+    note: "How many are killed at birth varies a lot by country and has fallen in the UK. Don't give a number."
+
+  - id: egg_male_chicks
+    topic: eggs
+    claim: "Hatcheries for the egg industry kill the male chicks shortly after hatching, usually by gas or maceration, because they don't lay eggs and aren't the breed raised for meat. Free-range and organic hens come from the same hatcheries."
+    confidence: high
+    source: "Council Regulation (EC) No 1099/2009 on the protection of animals at the time of killing, Annex I (permits maceration of chicks up to 72 hours old and carbon dioxide). EFSA AHAW Panel (2019), Killing for purposes other than slaughter: poultry, EFSA Journal 17(11):5850."
+    note: "Germany (2022) and France (2023) have banned most chick culling and use in-ovo sexing instead, so 'in most countries' is safer than 'everywhere'."
+
+  - id: laying_hen_slaughter_age
+    keywords: ["egg", "hen", "chook"]
+    topic: eggs
+    claim: "Laying hens, free-range and organic included, are usually slaughtered at well under two years old, typically around 72 to 80 weeks, when their laying drops."
+    confidence: medium
+    source: "EFSA AHAW Panel (2023), Welfare of laying hens on farm, EFSA Journal 21(2):7789; standard commercial depopulation age in UK and EU egg production."
+    note: "Some flocks are kept longer (up to about 100 weeks). Keep it to 'under two years'."
+
+  - id: broiler_slaughter_age
+    keywords: ["chicken", "poultry", "nugget"]
+    topic: chickens
+    claim: "Chickens raised for meat are usually slaughtered at around five to seven weeks old; 'free-range' chickens in the UK and EU at eight weeks or more."
+    confidence: high
+    source: "Commission Regulation (EC) No 543/2008 (poultrymeat marketing standards), Annex V: 'free range' minimum slaughter age 56 days, 'traditional free range' 81 days. Typical conventional broiler age 35-49 days (AHDB, industry data)."
+
+  - id: pig_slaughter_age
+    keywords: ["pig", "pork", "bacon", "ham"]
+    topic: pigs
+    claim: "Pigs raised for meat are usually slaughtered at around five to six months old."
+    confidence: high
+    source: "AHDB pig production data (UK finishing pigs about 5-6 months at about 105-110 kg); USDA market hog data (about 6 months)."
+
+  - id: pig_co2_stunning
+    keywords: ["pig", "pork", "bacon", "gas", "stun", "humane", "halal"]
+    topic: slaughter
+    claim: "Many pigs are stunned with high concentrations of carbon dioxide gas, which the EU's food safety authority concluded causes pain, fear and breathing distress before they lose consciousness."
+    confidence: high
+    source: "EFSA AHAW Panel (2020), Welfare of pigs at slaughter, EFSA Journal 18(6):6148. UK Animal Welfare Committee (2025), opinion on high-concentration CO2 stunning of pigs."
+    note: "Useful when someone says 'it's humane now'. AV's move there is the victim's position, not a debate about methods (humane_killing_halal)."
+
+  - id: labels_same_slaughter
+    topic: labels
+    claim: "Free-range and organic labels are about how animals are kept, not how they die: they're killed young in ordinary licensed slaughterhouses, under the same slaughter rules as other farmed animals."
+    confidence: medium
+    source: "Regulation (EC) No 543/2008 and the EU/UK egg marketing rules define 'free range' by housing and outdoor access only. Council Regulation (EC) No 1099/2009 (and UK WATOK 2015) sets one set of slaughter rules for all animals killed for food, whatever the farming system."
+    note: "Organic schemes add some transport and handling rules. 'Often the very same slaughterhouses' is true in practice but varies, so don't claim 'always the same'."
+
+  - id: fish_sentience
+    keywords: ["fish", "crab", "lobster", "octopus", "seafood"]
+    topic: fish
+    claim: "The scientific evidence that fish feel pain is strong, and UK law recognises all vertebrates, fish included, as sentient, along with crabs, lobsters and octopuses."
+    confidence: high
+    source: "Animal Welfare (Sentience) Act 2022 (UK), s.5 (vertebrates, cephalopod molluscs, decapod crustaceans). Sneddon LU, Elwood RW, Adamo SA, Leach MC (2014), Defining and assessing animal pain, Animal Behaviour 97:201-212."
+    note: "Say 'feel pain', not 'feel pain exactly like we do'."
+
+  - id: animals_killed_per_year
+    keywords: ["one person", "difference", "statistic", "billion", "how many"]
+    topic: numbers
+    claim: "More than 80 billion land animals are slaughtered for meat each year, and estimates for wild-caught fish are over a trillion a year."
+    confidence: medium
+    source: "Our World in Data from FAOSTAT: about 83 billion land animals slaughtered for meat in 2022 (excludes male chicks and other deaths in production). Mood A, Lara E, Boyland NK, Brooke P (2024), Estimating global numbers of fishes caught from the wild annually from 2000 to 2019, Animal Welfare (Cambridge) (1.1-2.2 trillion a year, 2000-2019 average)."
+    note: "Only if asked. AV: 'Statistics/factoids: keep them minimal', no statistics battles (slides p26). The land figure is solid; the fish figure is an estimate with a wide range. Farmed fish are not included."
+
+  - id: health_well_planned
+    topic: health
+    claim: "The science is on our side that well-planned vegan diets are healthy at every stage of life, and there are plenty of vegan athletes and bodybuilders."
+    confidence: high
+    source: "AV's health line (flowcharts.yaml language_rules.health_questions; Masterclass slides p25; Masterclass video 32:38). Melina V, Craig W, Levin S (2016), Position of the Academy of Nutrition and Dietetics: vegetarian diets, J Acad Nutr Diet 116(12):1970-1980. British Dietetic Association position on vegan diets."
+    note: "AV allows this one line only when the person raises health and seems genuine, then back to the victims. Vegans need a reliable source of vitamin B12 (fortified food or a supplement; NHS 'The vegan diet'). Medical conditions are for their doctor or a dietitian."
+
+  - id: vegan_dog_food
+    keywords: ["dog", "pet"]
+    topic: companion_animals
+    claim: "There are nutritionally complete vegan dog foods; talk to your vet."
+    confidence: medium
+    source: "PRD §3.2 C11. FEDIAF nutritional guidelines (a 'complete' food must meet them whatever the ingredients). Knight A, Huang E, Rai N, Brown H (2022), Vegan versus meat-based dog food: guardian-reported indicators of health, PLOS ONE 17(4):e0265662."
+    note: "The evidence is promising but mostly owner surveys, not controlled trials. Don't say 'plenty of studies'. AV's Masterclass (34:13) says 'If you can be vegan, you should be vegan ... this includes cats and dogs'; the 'talk to your vet' wording is the PRD's and needs Paul's sign-off (research §5 item 10, §6 Q10)."
+
+  - id: vegan_cat_food
+    keywords: ["cat", "pet"]
+    topic: companion_animals
+    claim: "Cats are much harder than dogs: they need nutrients like taurine that come naturally from animal tissue, so a vegan cat food must be carefully supplemented, and the evidence is thin; talk to your vet."
+    confidence: medium
+    source: "National Research Council (2006), Nutrient Requirements of Dogs and Cats. Knight A, Bauer A, Brown H (2023), Vegan versus meat-based cat food: guardian-reported health outcomes, PLOS ONE 18(9) (owner survey, 1,369 cats)."
+    note: "Same caveat and the same open question for Paul as vegan_dog_food. AV avoids dog comparisons and doesn't want the conversation to become about pets; bring it back to the person."
+
+dont_say:
+
+  - claim: "Going vegan is healthier / it's the healthiest diet on the planet (as a reason to go vegan)."
+    why: "AV doesn't argue health: 'Don't talk health and environment.' Non-vegans seem responsive to it because they're deflecting (slides p23). It also makes the case about the human, not the victims. (Paul says 'healthiest diet' in v08, v11 and v13; that concession is an open question for him.)"
+    instead: "If they raise health and seem genuine, AV's one line (health_well_planned), then the victim's position. Never raise it yourself."
+
+  - claim: "It's better for the planet / animal farming causes X% of emissions."
+    why: "AV: environment is a separate topic and is refused at any step (slides p23-24, v09, v11). AV also says 'We don't even know if environmental and health stats are correct' (slides p24)."
+    instead: "\"That's a separate topic. I'm here to talk about your relationship with these individuals.\" Then the step's question."
+
+  - claim: "Precise statistics: '3 trillion animals a year', 'each vegan saves 200 animals a year', 'a burger takes 2,000 litres of water'."
+    why: "AV: 'Statistics/factoids: keep them minimal' and no statistics battles (slides p26). Impact-per-vegan and footprint figures are rough model estimates that sceptics can pick apart, and they move the talk away from the victims."
+    instead: "No number at all is best. If asked, 'tens of billions of land animals and over a trillion fish a year' (animals_killed_per_year), then back to 'how many more should be exploited because of you?'"
+
+  - claim: "Dairy cows are killed at two years old."
+    why: "Wrong. Two is about when they first give birth; they're usually slaughtered at around four to six (PRD C11 correction)."
+    instead: "\"Dairy cows are usually killed at around four to six years old, once their milk drops.\""
+
+  - claim: "Calves are always taken away within minutes of birth."
+    keywords: ["dairy", "milk", "cow", "calf"]
+    why: "Overstated. Separation is usually within the first day or so, and practice varies by farm."
+    instead: "\"The calf is usually taken away within the first day or so.\""
+
+  - claim: "Plenty of studies show vegan dogs are healthier."
+    keywords: ["dog", "pet"]
+    why: "The evidence is mostly owner-reported surveys (e.g. Knight et al. 2022). Promising, not proof, and a vet or sceptic will know it (PRD C11)."
+    instead: "\"There are complete vegan dog foods; talk to your vet.\" Then back to the victims."
+
+  - claim: "Cats can go vegan just as easily as dogs."
+    keywords: ["cat", "pet"]
+    why: "Cats are much harder: they need nutrients like taurine that must be added, and the evidence is thinner (PRD C11)."
+    instead: "\"Cats are harder; it needs a properly supplemented food and a vet's help.\" Keep it short and come back to the person in front of you."
+
+  - claim: "You don't need any supplements on a vegan diet."
+    keywords: ["health", "protein", "supplement", "b12", "doctor", "tired", "weak", "ill"]
+    why: "Vegans need a reliable source of vitamin B12 (fortified food or a supplement). Saying otherwise is a gift to a sceptic."
+    instead: "Don't go there unless asked. If asked: \"B12 from fortified food or a supplement, that's it\", then why, not how."
+
+  - claim: "A vegan diet works for every medical condition."
+    keywords: ["health", "doctor", "condition", "ill", "medical"]
+    why: "Goes beyond the dietetic bodies, which say well-planned vegan diets suit all life stages; specific conditions need a doctor or dietitian. (Paul says something close to this in v05@01:32; flagged for him.) AV also says no medical advice beyond its one line."
+    instead: "AV's health line, then \"this is about a moral obligation; do you agree you have an obligation to figure out how?\""
+
+  - claim: "All male chicks are ground up alive."
+    keywords: ["egg", "hen", "chick"]
+    why: "Methods vary (gas or maceration), and Germany and France have banned chick culling. An 'all' claim is easy to knock down."
+    instead: "\"Hatcheries kill the boy chicks shortly after hatching, usually by gas or maceration, because they don't lay eggs.\""
+
+  - claim: "Free-range is exactly the same as factory farming."
+    keywords: ["free-range", "free range", "farm", "organic", "humane"]
+    why: "Housing standards do differ, and anyone who knows a farm will say so. The point is not the conditions but that they are still used and killed young."
+    instead: "\"Free-range is about how they're kept. They're still killed young, in the same kind of slaughterhouse. Would that be acceptable if it were you?\""
+
+  - claim: "Cows naturally live to 25 / chickens live 10 years / pigs live 20 years."
+    keywords: ["lifespan", "live to", "old age", "natural"]
+    why: "Natural lifespan figures vary widely and are hard to source; a wrong number undermines the rest."
+    instead: "\"They're killed at a small fraction of their natural lives: meat chickens at around six weeks old, pigs at around six months.\""
+
+  - claim: "Fish feel pain exactly like we do."
+    keywords: ["fish", "crab", "lobster", "seafood"]
+    why: "The evidence that fish feel pain is strong; 'exactly like us' is more than the science says."
+    instead: "\"The science is clear that fish feel pain, and UK law recognises them as sentient.\""

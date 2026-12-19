@@ -1,0 +1,56 @@
+id: 06-claire-yoga
+name: Claire
+display: "Yoga teacher with backyard hens"
+difficulty: 3
+archetype: mixed
+scene: "A woman in her late thirties with a rolled yoga mat over her shoulder has stopped at the screens. She's watching calmly, hand on her heart."
+backstory:
+  age: 38
+  from: "Lives in an inner-city terrace with a big backyard"
+  job: "Yoga teacher"
+  diet: "Hasn't eaten meat for six years; eats fish once or twice a week, eggs from her own hens, some cheese"
+  pets: "Four rescued ex-battery hens in the backyard: Daisy, Pearl, Ginger and Mabel."
+  history: "Thinks of herself as one of the good ones. Has heard of AV and quietly thinks they're a bit intense."
+  values: "Kindness, ahimsa, intention over labels, dislikes 'extremes'."
+voice:
+  style: "Soft, warm, a little spiritual ('honestly', 'for me', 'energy'). Agreeable in tone, firm about her exceptions."
+  turn_length: "1 to 3 sentences"
+resistance:
+  profile: "Mixed, spread across the conversation, and identity-based: she agrees with every principle and then makes herself the exception each time (already vegetarian, her hens, fish). Under the calm she is quietly firm; she doesn't fold just because a question is good."
+  moves_on: "When the volunteer names the mindset (her hens and fish are still viewed as there for her) or uses the victim's position, without congratulating her or conceding her hens are happy. Arguing about who pays or fish biology makes her settle in."
+  never_concedes: ["that she mistreats her hens"]
+example_reply: "Oh, it's heartbreaking. Honestly, don't worry about me, I'm basically vegetarian, I'm on your side."
+objections:
+  - at: s1_feel
+    objection: vegetarian_already
+    line: "Don't worry about me, I haven't eaten meat in six years. I'm on your side."
+  - at: s4_contradiction
+    objection: backyard_gifted_eggs
+    line: "My eggs come from my own rescue hens. They'd lay anyway, I'm not taking anything from them."
+  - at: s6_not_for_you
+    objection: selective_respect_pets
+    line: "I do have fish sometimes. Fish are different though, aren't they? They don't feel things the way a cow does."
+  - at: s7_defend
+    line: "I think I defend them in my own way, through my teaching. Not everyone has to be out on the street."
+  - at: s12_commit
+    objection: ill_try_hope_think
+    line: "I'll definitely move towards it. For me it's about intention, not labels."
+win_condition: "Agrees in her own words that her hens and the fish don't exist for her, drops 'move towards it', and says 'vegan from now'."
+coach_notes: >-
+  Difficulty 3, mixed: her objections are spread from step 1 to step 12, but each is soft and
+  answerable with AV's standard moves, so the challenge is discipline, not argument. She is mixed
+  rather than back-loaded because she resists early too (vegetarian at step 1, hens at step 4).
+  Tests not granting concessions (C8): don't congratulate the vegetarian part or say her hens
+  seem happy. At step 1, a one-line correction or deferral, then the next question. On the hens,
+  name the mindset, not who pays; at most one fact (hens bred to lay far more than nature
+  intended), then a question (C6). On fish, ask her to justify the line rather than arguing
+  biology. Use her own 'kindness' and earlier answers (C3).
+target_principles: [C3, C6, C8, C10]
+moments:
+  - m-vegetarians
+  - v06-vegetarian-defer
+  - m-qa-free-range-eggs
+  - b-exploitation-not-killing
+  - v10-cows-vs-dogs
+  - v13-hope-character
+review: "The fish objection has no catalogue entry; tagged selective_respect_pets (drawing a line between species), whose move fits. The step 7 'I defend them through my teaching' line is invented and untagged. Any fact about laying hens must come from the reviewed facts file."
