@@ -10,7 +10,7 @@ import type { Content } from "./content/types.ts";
 import { openDb, metaGet, metaSet } from "./db.ts";
 import { Sessions, Events, type Session } from "./sessions.ts";
 import { mcpServer } from "./mcp.ts";
-import { describeConfig, normaliseConfig, validateConfig, buildBrief, type SessionConfig } from "./brief.ts";
+import { describeConfig, normaliseConfig, validateConfig, buildBrief, withSection, type SessionConfig } from "./brief.ts";
 
 const ROOT = repoRoot();
 const APP = path.join(ROOT, "app");
@@ -75,6 +75,7 @@ function sessionView(c: Content, s: Session) {
       // The order stays hidden until the debrief, so the objections are a surprise.
       order: s.results ? (cfg.order ?? []).map((id) => ({ id, label: c.objections.get(id)?.label ?? id, kind: KIND_LABELS[c.objections.get(id)?.kind ?? "moral_excuse"], watch: momentView(c, c.objections.get(id)?.moments[0]) })) : undefined,
     } : undefined,
+    section: mode?.section ? { from: c.flowchart.steps.find((x) => x.id === cfg.from)?.n, to: c.flowchart.steps.find((x) => x.id === cfg.to)?.n } : undefined,
     reps: sessions.reps(s).map((r) => ({ ...r, label: r.objection ? c.objections.get(r.objection)?.label ?? r.objection : null })),
     timeline: events.forSession(s.id).filter((e) => e.type === "tool_call").map((e) => ({ t: e.t, tool: e.tool })),
   };
@@ -128,7 +129,8 @@ app.delete("/mcp", (_req, res) => { res.status(405).end(); });
 app.get("/api/options", (_req, res) => {
   const c = content;
   res.json({
-    modes: [...c.modes.values()].sort((a, b) => a.order - b.order).map((m) => ({ id: m.id, title: m.title, summary: m.summary, needs: m.needs, archetypes: m.archetypes })),
+    modes: [...c.modes.values()].sort((a, b) => a.order - b.order).map((m) => ({ id: m.id, title: m.title, summary: m.summary, needs: m.needs, section: m.section, archetypes: m.archetypes })),
+    steps: c.flowchart.steps.map((s) => ({ n: s.n, short: s.short, question: s.question })),
     characters: [...c.characters.values()].sort((a, b) => a.difficulty - b.difficulty || a.id.localeCompare(b.id))
       .map((ch) => ({ id: ch.id, name: ch.name, display: ch.display, difficulty: ch.difficulty, archetype: ch.archetype })),
     drills: [...c.drills.values()].map((d) => ({ id: d.id, title: d.title, kind: d.kind, kind_label: KIND_LABELS[d.kind], timings: Object.keys(d.timings), auto: d.auto, sample: d.variations[0] }))
@@ -140,7 +142,8 @@ app.get("/api/options", (_req, res) => {
 
 app.post("/api/sessions", (req, res) => {
   const b = req.body ?? {};
-  const cfg: SessionConfig = { mode: String(b.mode ?? ""), character: b.character || undefined, drill: b.drill || undefined, timing: b.timing || undefined };
+  const cfg: SessionConfig = withSection(content, { mode: String(b.mode ?? ""), character: b.character || undefined, drill: b.drill || undefined, timing: b.timing || undefined,
+    from: typeof b.from === "string" ? b.from : undefined, to: typeof b.to === "string" ? b.to : undefined }, b.from_step, b.to_step);
   const err = validateConfig(content, cfg);
   if (err) { res.status(400).json({ error: err }); return; }
   const s = sessions.create(normaliseConfig(content, cfg), "page");
@@ -226,7 +229,13 @@ app.get("/footage-poster.jpg", (_req, res) => { res.sendFile(path.join(ROOT, "mo
 
 // ------------------------------------------------------------------ pages
 const PUB = path.join(APP, "public");
-const page = (f: string) => (_req: express.Request, res: express.Response) => { res.sendFile(path.join(PUB, f)); };
+// Cloudflare tells browsers to keep /assets for hours whatever we send, so pages link each asset with
+// ?v=<its last change time>: a changed file gets a new URL and every browser fetches it at once.
+const assetVersion = (name: string) => { try { return Math.round(fs.statSync(path.join(PUB, "assets", name)).mtimeMs).toString(36); } catch { return "0"; } };
+const page = (f: string) => (_req: express.Request, res: express.Response) => {
+  const html = fs.readFileSync(path.join(PUB, f), "utf8").replace(/(["'])\/assets\/([\w.-]+\.(?:js|css))\1/g, (_m, q, name) => `${q}/assets/${name}?v=${assetVersion(name)}${q}`);
+  res.set("Cache-Control", "no-cache").type("html").send(html);
+};
 app.use("/assets", express.static(path.join(PUB, "assets"), { maxAge: 0 }));
 app.get("/", page("index.html"));
 app.get("/s/:code", page("session.html"));

@@ -26,6 +26,7 @@
     <div class="kindh">Mode</div>
     <div class="tabs" id="modes"></div>
     <div class="mut small" id="modesum" style="margin:-4px 0 10px"></div>
+    <div class="range hidden" id="range"><span class="kindh" style="margin:0">Section</span> from <select id="from"></select> to <select id="to"></select></div>
     <div class="kindh">Who you'll talk to</div>
     <div class="grid" id="chars"></div>
   </section>
@@ -52,7 +53,8 @@
     <li>On <b>claude.ai in a browser</b>: Settings → Connectors → <b>Add custom connector</b>.</li>
     <li>Name <code>AVPP</code>, the URL above, no authentication. (The free plan allows one custom connector.)</li>
     <li>In a new chat, check AVPP is switched on in the tools menu. Then open the Claude app on your phone, start a chat and tap voice.</li>
-  </ol></details>
+    <li>When Claude asks permission to use AVPP's tools, choose <b>Always allow</b>, so it doesn't stop to ask at the start and end of every session.</li>
+  </ol><p class="mut small">Added AVPP before 19 December 2026? Remove it and add it again (same URL), so your AI sees the new practice options.</p></details>
   <details class="setup"><summary>ChatGPT</summary><ol>
     <li>On <b>chatgpt.com in a browser</b>, open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a> → <b>+</b> → <b>Add custom MCP server</b>.</li>
     <li>Name <code>AVPP</code>, Server URL above, Authentication: <b>No authentication</b>. Tick “I understand and want to continue” → <b>Create as a plugin</b> → <b>Install</b>.</li>

@@ -9,6 +9,7 @@ A free, open-source voice practice partner for Anonymous for the Voiceless (AV) 
 - **M0 (prove the hard part) is done.** The pilot in [`pilot/`](pilot/) passed in the Claude Android app and the ChatGPT app, by voice. Results and remaining tests: [`pilot/TEST-PLAN.md`](pilot/TEST-PLAN.md). Lessons: PRD §3.6.
 - **M1 is built and running** (19 Dec 2026) at https://avpp.zenaitutoring.com (also avpp-next; `app/`, service `avpp-app`, port 6121). Blake asked for the switch so his existing connector uses it. The pilot service still runs on 6120 but gets no traffic; roll back by pointing the hostname at 6120 in `~/.cloudflared/config-avpp.yml`. Waiting on: Blake's design check and the voice acceptance tests in [`docs/m1-acceptance-tests.md`](docs/m1-acceptance-tests.md). Stop the pilot once he's happy.
 - **Objection mix** (Blake, 19 Dec): the main objection practice is now one person raising the common objections (`content/objection-mix.yaml`) in a new random order each session, with "redo" for any one. Single-objection drills remain.
+- **Practise a section** (Blake, 19 Dec, mode `seam`): start at any step with any character, already warmed up, and loop 1 to 6 steps ("like practising one bar of music"). Also offered from every debrief. Redos ("back one") are saved in `end_session.redos`.
 - **Not in M1** (later milestones): practice codes and progress (M2), `/browse` (M4), accounts (M5). The `session_steps` / `session_principles` / `session_objections` tables are already filled for M2.
 
 ## How the app is put together
@@ -71,6 +72,11 @@ A free, open-source voice practice partner for Anonymous for the Voiceless (AV) 
 - **Objections:** the move depends on the kind of objection, not the step (PRD §4.1, C2). C4, C13 and the polite looper have no AV source. They're flagged for Paul; don't drop them or change them silently.
 - **Footage:** blurred until the volunteer taps play, muted. The "No Blood" reel is "less graphic", not "non-graphic".
 - **Video 07** ("MMA Athlete…") is dead on AV's page. The re-upload is `v_ibq2BZhl4`.
+
+## Platform caching (found 19 Dec 2026)
+
+- **The Claude app keeps the tool list from when the connector was added** and doesn't fetch it again (no `initialize` / `tools/list` from `Claude-User` in the events log). After changing tool parameters, users must remove and re-add the connector. Keep new parameters optional, and keep values the old pilot list sent (e.g. log_rep `move`) accepted.
+- **Cloudflare tells browsers to cache `/assets` for 4 hours** whatever the app sends. Pages are served with `?v=<mtime>` on every asset link, so don't link assets any other way.
 
 ## Risks at the seam (AI app ↔ MCP server ↔ practice page)
 

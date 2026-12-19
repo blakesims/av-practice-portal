@@ -9,7 +9,18 @@ export interface SessionConfig {
   drill?: string;
   timing?: "early" | "late";
   order?: string[]; // objection mix: objection ids in this session's (random) order
+  from?: string; // practise a section: first and last step ids (ids, not numbers, so AV reordering steps can't break a stored session)
+  to?: string;
 }
+
+/** Sets cfg.from / cfg.to from step numbers, as the volunteer and the AI say them. */
+export function withSection(c: Content, cfg: SessionConfig, fromStep?: number | null, toStep?: number | null): SessionConfig {
+  const id = (n?: number | null) => (n ? c.flowchart.steps.find((s) => s.n === Number(n))?.id ?? `step ${n}` : undefined);
+  return { ...cfg, ...(fromStep ? { from: id(fromStep) } : {}), ...(toStep ? { to: id(toStep) } : {}) };
+}
+
+export const MAX_SECTION = 6;
+const stepN = (c: Content, id?: string) => c.flowchart.steps.find((s) => s.id === id)?.n;
 
 export interface BriefSession {
   code: string;
@@ -38,6 +49,13 @@ export function validateConfig(c: Content, cfg: SessionConfig): string | null {
     if (!ch) return `Mode '${mode.id}' needs a character. Characters: ${[...c.characters.keys()].join(", ")}`;
     if (mode.archetypes && !mode.archetypes.includes(ch.archetype)) return `Mode '${mode.id}' needs a ${mode.archetypes.join(" or ")} character`;
   }
+  if (mode.section) {
+    const last = c.flowchart.steps.length;
+    const a = stepN(c, cfg.from), b = cfg.to ? stepN(c, cfg.to) : a;
+    if (!a) return `Mode '${mode.id}' needs a first step (from_step, 1 to ${last}).`;
+    if (!b || b < a) return `The last step (to_step) must be between ${a} and ${last}.`;
+    if (b - a + 1 > MAX_SECTION) return `A section is at most ${MAX_SECTION} steps (asked: ${a} to ${b}). For the whole conversation use mode "coached" or "full-run".`;
+  }
   if (mode.needs === "drill") {
     const d = cfg.drill && c.drills.get(cfg.drill);
     if (!d) return `Mode 'drill' needs a drill (an objection id).`;
@@ -52,6 +70,11 @@ export function normaliseConfig(c: Content, cfg: SessionConfig): SessionConfig {
   const mode = c.modes.get(cfg.mode)!;
   const out: SessionConfig = { mode: cfg.mode };
   if (mode.needs === "character") out.character = cfg.character;
+  if (mode.section) {
+    const a = stepN(c, cfg.from)!, last = c.flowchart.steps.length;
+    out.from = cfg.from;
+    out.to = cfg.to ?? c.flowchart.steps.find((s) => s.n === Math.min(a + 2, last))!.id;
+  }
   if (mode.needs === "drill") {
     const d = c.drills.get(cfg.drill!)!;
     out.drill = d.id;
@@ -78,7 +101,8 @@ export function describeConfig(c: Content, cfg: SessionConfig): string {
   if (mode.needs === "mix") return `${mode.title}: ${(cfg.order ?? c.mix.objections).length} common objections in random order`;
   if (mode.needs === "character") {
     const ch = c.characters.get(cfg.character ?? "");
-    return `${mode.title} with ${ch ? `${ch.name}, ${ch.display.charAt(0).toLowerCase() + ch.display.slice(1)} (${ch.difficulty}/5)` : cfg.character}`;
+    const sec = mode.section ? `, steps ${stepN(c, cfg.from)} to ${stepN(c, cfg.to)}` : "";
+    return `${mode.title}${sec} with ${ch ? `${ch.name}, ${ch.display.charAt(0).toLowerCase() + ch.display.slice(1)} (${ch.difficulty}/5)` : cfg.character}`;
   }
   return mode.title;
 }
@@ -126,6 +150,23 @@ function drillSheet(c: Content, d: Drill, timing: "early" | "late", t: DrillTimi
   ].filter(Boolean).join("\n");
 }
 
+/** Practise a section: where the character stands at the start of each rep, and what's due in the section. */
+function sectionSheet(c: Content, ch: Character, from: string, to: string): string {
+  const a = stepN(c, from)!, b = stepN(c, to)!;
+  const atN = (at: string) => (at === "footage" ? 1 : at === "any" ? null : stepN(c, at) ?? null);
+  const before = ch.objections.filter((o) => { const n = atN(o.at); return n != null && n < a; });
+  const num = (o: Character["objections"][number]) => ch.objections.indexOf(o) + 1;
+  const due = ch.objections.filter((o) => { const n = atN(o.at); return n == null || (n >= a && n <= b); });
+  const agreed = c.flowchart.steps.filter((s) => s.n < a);
+  const q = (n: number) => c.flowchart.steps.find((s) => s.n === n)!;
+  return [
+    `# SECTION: STEPS ${a} TO ${b} (practise on a loop)`,
+    `- Already happened, before every rep: ${agreed.length ? `steps 1 to ${a - 1} agreed (${agreed.map((s) => s.short).join(", ")})` : "nothing: this is the start of the conversation"}.${before.length ? ` ${ch.name} has already raised and dropped objection${before.length > 1 ? "s" : ""} ${before.map(num).join(", ")}.` : ""}`,
+    `- Due in this section: ${due.length ? `objection${due.length > 1 ? "s" : ""} ${due.map((o) => `${num(o)}${o.at === "any" ? " (if it fits)" : ""}`).join(", ")} from the character sheet` : "no set objections; use the resistance profile"}.`,
+    `- Each rep starts when the volunteer asks step ${a}: "${q(a).question}" and ends after step ${b}: "${q(b).question}"`,
+  ].join("\n");
+}
+
 /** The objection mix: one compact entry per objection, in this session's order. */
 function mixSheet(c: Content, order: string[]): string {
   const m = c.mix;
@@ -145,11 +186,12 @@ function mixSheet(c: Content, order: string[]): string {
   ].join("\n");
 }
 
-/** compact: without AV's longer principle explanations (used where the brief carries many objections). */
-function flowchartText(c: Content, compact = false): string {
+/** compact: without AV's longer principle explanations (true for all steps, or a predicate: which steps to shorten). */
+function flowchartText(c: Content, compact: boolean | ((s: Step) => boolean) = false): string {
   const f = c.flowchart;
   const step = (s: Step) => {
-    let line = `${s.n}. "${s.question}" [${s.principle}]${compact ? "" : ` ${s.principle_text}`}`;
+    const short = typeof compact === "function" ? compact(s) : compact;
+    let line = `${s.n}. "${s.question}" [${s.principle}]${short ? "" : ` ${s.principle_text}`}`;
     if (s.guidance) line += ` What to say: ${s.guidance}`;
     if (s.follow_ups?.length) line += ` Follow-ups: ${s.follow_ups.map((x) => `"${x}"`).join(" / ")}`;
     return line;
@@ -221,9 +263,12 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
   const kind = mode.roleplay;
   const order = mode.needs === "mix" ? (cfg.order ?? c.mix.objections) : undefined;
   const firstMix = order ? c.objections.get(order[0]) : undefined;
+  const section = mode.section && ch && cfg.from && cfg.to ? { from: cfg.from, to: cfg.to } : undefined;
+  const sectionObj = section ? ch!.objections.find((o) => o.at === section.from) : undefined;
   const name = d ? d.character.name : order ? c.mix.character.name : ch?.name ?? "";
-  const opener = t ? t.example_opener : firstMix ? (c.flowchart.steps.find((s) => s.id === firstMix.home_step)?.question ?? step1) : step1;
-  const reply = t ? t.example_reply : firstMix ? (firstMix.typical_lines[0] ?? "") : ch?.example_reply ?? "";
+  const opener = t ? t.example_opener : firstMix ? (c.flowchart.steps.find((s) => s.id === firstMix.home_step)?.question ?? step1)
+    : section ? (c.flowchart.steps.find((s) => s.id === section.from)?.question ?? step1) : step1;
+  const reply = t ? t.example_reply : firstMix ? (firstMix.typical_lines[0] ?? "") : sectionObj ? sectionObj.line : ch?.example_reply ?? "";
   const state = (where: "start" | "end") => {
     if (kind === "none") return "";
     const tpl = kind === "reversal" ? c.brief.roleplay_state_reversal : c.brief.roleplay_state;
@@ -247,7 +292,10 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
   parts.push(mode.body);
   const sheet = ch ? characterSheet(c, ch, kind === "reversal") : d && t && timing ? drillSheet(c, d, timing, t) : order ? mixSheet(c, order) : null;
   if (sheet) parts.push(sheet);
-  parts.push(flowchartText(c, !!order));
+  if (section) parts.push(sectionSheet(c, ch!, section.from, section.to));
+  // Section practice: AV's full explanation only for the section's own steps.
+  const [sa, sb] = section ? [stepN(c, section.from)!, stepN(c, section.to)!] : [0, 0];
+  parts.push(flowchartText(c, order ? true : section ? (s: Step) => s.n < sa || s.n > sb : false));
   parts.push(principlesText(c));
   const facts = factsText(c, order ? "" : sheet); // objection mix: only the always-on facts, to keep the brief short
   if (facts) parts.push(facts);
@@ -263,7 +311,7 @@ export function buildBrief(c: Content, s: BriefSession, publicUrl: string): Buil
       ? "  (the volunteer hasn't opened it yet: read this link out once, or show it, and say they can keep it open for the footage and flowchart)"
       : " (already open on the volunteer's screen)"}`,
     "",
-    fill(c.brief.opening[order ? "mix" : kind], { what: what.charAt(0).toLowerCase() + what.slice(1), name }),
+    fill(c.brief.opening[order ? "mix" : section ? "seam" : kind], { what: what.charAt(0).toLowerCase() + what.slice(1), name }),
   ].join("\n"));
   parts.push(state("end"));
 

@@ -249,7 +249,7 @@ export function loadContent(root = repoRoot()): Content {
     if (!["character", "reversal", "none"].includes(meta.roleplay)) errors.push(`${where}: roleplay must be character, reversal or none`);
     if (!meta.title || !meta.summary) errors.push(`${where}: title and summary are required`);
     modes.set(meta.id, { id: meta.id, title: meta.title, summary: meta.summary, needs: meta.needs, roleplay: meta.roleplay,
-      logs_reps: !!meta.logs_reps, archetypes: meta.archetypes, order: meta.order ?? 99, body });
+      logs_reps: !!meta.logs_reps, section: !!meta.section, archetypes: meta.archetypes, order: meta.order ?? 99, body });
   }
   for (const req of ["full-run", "coached", "drill"]) if (!modes.has(req)) errors.push(`modes: '${req}.md' is required`);
 
@@ -259,9 +259,9 @@ export function loadContent(root = repoRoot()): Content {
   const brief: Brief = {
     roleplay_state: B("roleplay-state.md"), roleplay_state_reversal: B("roleplay-state-reversal.md"),
     role_contract: B("role-contract.md"), debrief: B("debrief.md"),
-    opening: { character: opening.character ?? "", reversal: opening.reversal ?? "", none: opening.none ?? "", mix: opening.mix ?? "" },
+    opening: { character: opening.character ?? "", reversal: opening.reversal ?? "", none: opening.none ?? "", mix: opening.mix ?? "", seam: opening.seam ?? "" },
   };
-  for (const k of ["character", "reversal", "none", "mix"] as const) if (!brief.opening[k]) errors.push(`brief/opening.md: missing '## ${k}' section`);
+  for (const k of ["character", "reversal", "none", "mix", "seam"] as const) if (!brief.opening[k]) errors.push(`brief/opening.md: missing '## ${k}' section`);
 
   // ------------------------------------------------------------- objection mix
   const mix = readYaml(C("objection-mix.yaml"));

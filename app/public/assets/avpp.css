@@ -106,6 +106,8 @@ a{color:#ff8a8e}
 .flag .id.ok{background:var(--ok)} .flag .id.warn{background:var(--warn);color:#111}
 .flag q{color:#f0c674}
 .flag .watch{display:block;font-size:13px;margin-top:4px}
+.range{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;font-size:14px}
+.range select{background:var(--ink3);color:#eee;border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:14px;max-width:100%}
 .next{background:var(--red);color:#fff;border-radius:8px;padding:12px 14px;font-weight:700}
 .next .label{color:#fff;opacity:.85}
 

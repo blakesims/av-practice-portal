@@ -48,6 +48,7 @@ function stepState(s) {
     return "";
   }
   if (S?.drill) { if (S.drill.agreed.includes(s.n)) return "ticked"; if (S.drill.start_step === s.n) return "current"; }
+  if (S?.section) { if (s.n < S.section.from) return "ticked"; if (s.n <= S.section.to) return "current"; }
   return ticked.has(s.n) ? "ticked" : "";
 }
 function stepNote(s) {
@@ -59,7 +60,7 @@ const watch = (w, label = "Watch how it's done") => w ? `<a class="watch" href="
 function renderFlow() {
   if (!FLOW) return;
   const r = S?.results;
-  const hint = r ? "coloured by your debrief" : S?.drill ? `you're at step ${S.drill.start_step}` : S?.status === "live" ? "tap to tick" : "";
+  const hint = r ? "coloured by your debrief" : S?.drill ? `you're at step ${S.drill.start_step}` : S?.section ? `section: steps ${S.section.from} to ${S.section.to}` : S?.status === "live" ? "tap to tick" : "";
   $("railhint").textContent = hint; $("flowhint").textContent = hint || `${FLOW.steps.length} steps`;
   $("flowtitle").textContent = "Flowchart · " + FLOW.title.replace(/^Flowchart /i, "");
   $("tickhint").textContent = r ? "Green: covered. Amber: asked but not landed. Dashed: missed, with where it could have fitted. Tap a step for details."
@@ -111,6 +112,7 @@ function liveHTML() {
   const el = S.started_at ? mins(S.started_at) : 0;
   if (S.drill) return drillHTML();
   if (S.mix) return mixHTML();
+  if (S.section) return sectionHTML();
   return `<h3>Session <span class="r timer" id="timer">${el} min</span></h3><div class="pad stack">
     ${S.timed_out ? timedOutHTML() : ""}
     <div><span class="label">The scene</span><div class="scene">${esc(S.character?.scene || "Free chat: ask your AI about the flowchart, an objection or a fact.")}</div>
@@ -152,12 +154,40 @@ function mixHTML() {
     ${done ? "" : `<div class="cmds">${["redo", "redo the … one", "skip", "pause", "end"].map((c) => `<span class="cmd"><b>›</b> ${c}</span>`).join("")}</div>`}
   </div>`;
 }
+function sectionHTML() {
+  const sec = S.section, reps = S.reps || [], done = S.status === "done";
+  const boxes = reps.map((r) => `<span class="rep ${esc(r.verdict)}" title="${esc(r.section ? "steps " + r.section : "")}">${r.rep}</span>`).join("") + (done ? "" : `<span class="rep now">${reps.length + 1}</span>`);
+  return `<h3>Practise a section <span class="r">steps ${sec.from} to ${sec.to}</span></h3><div class="pad stack">
+    ${S.timed_out ? timedOutHTML() : ""}
+    ${done ? "" : `<div class="scene" style="font-size:15px">${esc(S.character?.name)} has already agreed with steps 1 to ${sec.from - 1}${sec.from > 1 ? "" : " (none: you start at the beginning)"}. Start each rep with step ${sec.from}: “${esc(FLOW?.steps.find((s) => s.n === sec.from)?.question || "")}” and run to step ${sec.to}. You get one note after each run, then go again.</div>
+    <div class="meta"><span class="pill red">${esc(S.mode?.title)}</span><span class="pill">${esc(S.character?.name)} · ${esc(S.character?.display)}</span></div>`}
+    <div><span class="label">Runs</span><div class="reps">${boxes}<span class="mut small" style="margin-left:6px">${reps.length} logged</span></div></div>
+    ${reps.length ? `<div class="replog">${reps.map((r) => `<div><b>Rep ${r.rep}${r.section ? ` · steps ${esc(r.section)}` : ""} · ${esc(r.verdict)}</b> · ${esc(r.move.replaceAll("_", " "))}${r.note ? `<br>${esc(r.note)}` : ""}</div>`).join("")}</div>` : `<div class="mut small">Each run appears here with its note.</div>`}
+    ${done ? "" : `<div class="cmds">${["again", "back one", "next section", "steps 8 to 10", "harder", "end"].map((c) => `<span class="cmd"><b>›</b> ${c}</span>`).join("")}</div>`}
+  </div>`;
+}
+/** A one-click way into a section, with the same character, starting near the weakest step. */
+function sectionPickerHTML() {
+  if (!S.character || !FLOW || S.mode?.roleplay !== "character") return "";
+  const r = S.results || {}, last = FLOW.steps.length;
+  // Suggest the three steps ending at the first missed or half-done step (else the first redo, else the close).
+  const steps = (xs) => (xs || []).map((x) => x.step).filter(Boolean);
+  const weak = [...steps(r.steps_missed), ...steps(r.steps_partial)];
+  const w = weak.length ? Math.min(...weak) : steps(r.redos).length ? Math.min(...steps(r.redos)) : last - 1;
+  const from = S.section ? S.section.from : Math.max(1, w - 2);
+  const to = S.section ? S.section.to : Math.min(from + 2, last);
+  const opt = (n, sel) => `<option value="${n}" ${n === sel ? "selected" : ""}>${n} · ${esc(FLOW.steps[n - 1].short)}</option>`;
+  return `<div><span class="label">Practise a section with ${esc(S.character.name)}</span>
+    <div class="mut small">Start partway through, already warmed up, and loop just those steps.</div>
+    <div class="range">from <select id="secfrom">${FLOW.steps.map((s) => opt(s.n, from)).join("")}</select> to <select id="secto">${FLOW.steps.filter((s) => s.n >= from && s.n < from + 6).map((s) => opt(s.n, to)).join("")}</select>
+    <button class="btn" id="secgo">Start</button></div></div>`;
+}
 function debriefHTML() {
   const r = S.results, total = FLOW?.steps.length || 13;
   const fl = r.flags || [];
   const parts = [];
   parts.push(`<div><span class="label">Outcome</span><div class="outcome">${esc(OUTCOMES[r.outcome] || r.outcome)}</div></div>`);
-  if (S.mode?.roleplay !== "none" && S.config.mode !== "drill" && !S.mix) parts.push(`<div class="kpis"><div class="kpi"><b>${(r.steps_hit || []).length}/${total}</b><span>steps covered</span></div>
+  if (S.mode?.roleplay !== "none" && S.config.mode !== "drill" && !S.mix) parts.push(`<div class="kpis"><div class="kpi"><b>${(r.steps_hit || []).length}/${S.section ? S.section.to - S.section.from + 1 : total}</b><span>${S.section ? "section steps" : "steps"} covered</span></div>
     <div class="kpi"><b>${r.avg_volunteer_turn_words ?? r.turn_count ?? "–"}</b><span>${r.avg_volunteer_turn_words != null ? "avg words per turn" : "turns"}</span></div>
     <div class="kpi"><b>${fl.length}</b><span>coaching flags</span></div></div>`);
   if (r.summary) parts.push(`<div>${esc(r.summary)}</div>`);
@@ -165,26 +195,38 @@ function debriefHTML() {
   if (r.one_change) parts.push(`<div class="flag"><span class="id warn">CHANGE</span>${esc(r.one_change)}</div>`);
   if (S.drill) parts.push(drillHTML());
   if (S.mix) parts.push(mixHTML());
+  if (S.section) parts.push(sectionHTML());
   for (const f of fl) parts.push(`<div class="flag"><span class="id">${esc(f.principle)}</span>${f.name ? `<b>${esc(f.name)}.</b> ` : ""}${f.example ? `<q>${esc(f.example)}</q>` : ""}${watch(f.watch)}</div>`);
   for (const o of r.objections || []) parts.push(`<div class="flag"><span class="id ${o.verdict === "good" ? "ok" : o.verdict === "ok" ? "warn" : ""}">OBJECTION</span><b>${esc(o.label)}</b>${o.move ? ` · ${esc(o.move.replaceAll("_", " "))}` : ""}${o.verdict ? ` · ${esc(o.verdict)}` : ""}${watch(o.watch)}</div>`);
+  for (const x of r.redos || []) parts.push(`<div class="flag"><span class="id warn">REDO</span>${x.step ? `<b>Step ${x.step}</b>${x.principle ? ` (${esc(x.principle)})` : ""}. ` : ""}${esc(x.note || "")}</div>`);
   for (const f of r.fact_errors || []) parts.push(`<div class="flag"><span class="id">FACT</span><q>${esc(f.claim)}</q> → ${esc(f.correction)}</div>`);
   for (const m of r.risk_moments || []) parts.push(`<div class="flag"><span class="id warn">WALK AWAY?</span>${esc(m.note)}</div>`);
   const missed = [...(r.steps_missed || []), ...(r.steps_partial || [])].filter((m) => m.watch);
   if (missed.length) parts.push(`<div><span class="label">Watch how it's done</span>${missed.slice(0, 4).map((m) => watch(m.watch, `Step ${m.step}`)).join("")}</div>`);
   if (r.recommended_next) parts.push(`<div class="next"><span class="label">Recommended next</span>${esc(r.recommended_next)}</div>`);
   if (S.character?.objections) parts.push(`<details><summary class="mut small">${esc(S.character.name)}'s character sheet (objections in order)</summary><ol class="small">${S.character.objections.map((o) => `<li>${esc(o.line)}</li>`).join("")}</ol></details>`);
+  parts.push(sectionPickerHTML());
   parts.push(`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="again">Practise again</button><a class="btn ghost" href="/">Choose something else</a></div>`);
   parts.push(`<div class="mut small">This feedback is your AI's own assessment, not a verdict from AV. Results are saved without any transcript.</div>`);
   return `<h3>Debrief <span class="r">${S.ended_at ? mins(S.started_at || S.created_at, S.ended_at) + " min session" : ""}</span></h3><div class="pad stack">${parts.join("")}</div>`;
 }
 
 function render() {
-  const st = S.status === "done" ? ["done", "Debrief ready"] : S.status === "live" ? (S.timed_out ? ["warn", "No debrief yet"] : ["live", S.drill || S.mix ? "Drill · in your AI" : "Live · in your AI"]) : S.status === "expired" ? ["", "Expired"] : ["", "Waiting for your AI"];
+  const st = S.status === "done" ? ["done", "Debrief ready"] : S.status === "live" ? (S.timed_out ? ["warn", "No debrief yet"] : ["live", S.drill || S.mix || S.section ? "Drill · in your AI" : "Live · in your AI"]) : S.status === "expired" ? ["", "Expired"] : ["", "Waiting for your AI"];
   $("status").className = "status " + st[0]; $("stxt").textContent = st[1];
   applyPrefs();
   document.title = `AVPP · ${st[1]} · ${code}`;
   $("sess").innerHTML = S.status === "done" ? debriefHTML() : S.status === "live" ? liveHTML() : S.status === "expired" ? `<div class="pad">This session expired without a debrief. <a href="/">Start a new one</a>.</div>` : waitingHTML();
   const cb = $("copybrief"); if (cb) cb.onclick = async (e) => { e.preventDefault(); const t = await (await fetch(`/api/brief/${code}`)).text(); await navigator.clipboard.writeText(t); cb.textContent = "copied: paste it into a new AI chat"; };
+  const sf = $("secfrom");
+  if (sf) {
+    sf.onchange = () => { const f = +sf.value, last = FLOW.steps.length; $("secto").innerHTML = FLOW.steps.filter((s) => s.n >= f && s.n < f + 6).map((s) => `<option value="${s.n}" ${s.n === Math.min(f + 2, last) ? "selected" : ""}>${s.n} · ${esc(s.short)}</option>`).join(""); };
+    $("secgo").onclick = async () => {
+      $("secgo").disabled = true;
+      const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ mode: "seam", character: S.character.id, from_step: +sf.value, to_step: +$("secto").value }) });
+      const j = await r.json(); if (j.code) location.href = "/s/" + j.code; else $("secgo").textContent = j.error || "Couldn't start";
+    };
+  }
   const ag = $("again"); if (ag) ag.onclick = async () => { ag.disabled = true; const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(S.config) }); const j = await r.json(); if (j.code) location.href = "/s/" + j.code; else { ag.textContent = j.error || "Couldn't start"; } };
   renderFlow();
 }

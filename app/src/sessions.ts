@@ -21,6 +21,7 @@ export interface Results {
   steps_missed?: { step: number; could_have_fitted?: string }[];
   flags?: { principle: string; example?: string }[];
   objections?: { id: string; move?: string; verdict?: string }[];
+  redos?: { step?: number; principle?: string; note?: string }[];
   fact_errors?: { claim: string; correction: string }[];
   risk_moments?: { note: string; turn?: number }[];
   best_moment?: string; one_change?: string;
@@ -28,7 +29,7 @@ export interface Results {
   turn_count?: number; avg_volunteer_turn_words?: number;
 }
 
-export interface Rep { rep: number; objection: string | null; move: string; verdict: string; note: string | null; created_at: string }
+export interface Rep { rep: number; objection: string | null; section?: string | null; move: string; verdict: string; note: string | null; created_at: string }
 
 const now = () => new Date().toISOString();
 
@@ -90,12 +91,12 @@ export class Sessions {
   }
 
   addRep(s: Session, rep: Omit<Rep, "created_at">) {
-    this.db.prepare("INSERT INTO reps(session_id, rep, objection, move, verdict, note, created_at) VALUES(?, ?, ?, ?, ?, ?, ?)")
-      .run(s.id, rep.rep, rep.objection, rep.move, rep.verdict, rep.note, now());
+    this.db.prepare("INSERT INTO reps(session_id, rep, objection, section, move, verdict, note, created_at) VALUES(?, ?, ?, ?, ?, ?, ?, ?)")
+      .run(s.id, rep.rep, rep.objection, rep.section ?? null, rep.move, rep.verdict, rep.note, now());
   }
 
   reps(s: Session): Rep[] {
-    return this.db.prepare("SELECT rep, objection, move, verdict, note, created_at FROM reps WHERE session_id = ? ORDER BY id").all(s.id) as unknown as Rep[];
+    return this.db.prepare("SELECT rep, objection, section, move, verdict, note, created_at FROM reps WHERE session_id = ? ORDER BY id").all(s.id) as unknown as Rep[];
   }
 
   end(s: Session, results: Results, c: Content) {

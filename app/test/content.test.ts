@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { loadContent, normalise } from "../src/content/load.ts";
-import { buildBrief, fill, validateConfig, normaliseConfig, type SessionConfig } from "../src/brief.ts";
+import { buildBrief, fill, validateConfig, normaliseConfig, withSection, type SessionConfig } from "../src/brief.ts";
 import { normCode } from "../src/sessions.ts";
 
 const c = loadContent();
@@ -14,7 +14,7 @@ test("content loads with no errors", () => {
   assert.equal(c.flowchart.steps.length, 13);
   assert.ok(c.characters.size >= 8);
   assert.ok(c.drills.size >= c.objections.size);
-  assert.deepEqual([...c.modes.keys()].sort(), ["coached", "drill", "free-chat", "full-run", "objection-mix", "rewind", "role-reversal", "walk-away"]);
+  assert.deepEqual([...c.modes.keys()].sort(), ["coached", "drill", "free-chat", "full-run", "objection-mix", "rewind", "role-reversal", "seam", "walk-away"]);
 });
 
 test("every AV step is matched by a coaching entry, numbers come from AV", () => {
@@ -39,7 +39,7 @@ test("fill throws on unknown placeholders", () => {
 function allConfigs(): SessionConfig[] {
   const out: SessionConfig[] = [];
   for (const m of c.modes.values()) {
-    if (m.needs === "character") for (const ch of c.characters.values()) { if (!m.archetypes || m.archetypes.includes(ch.archetype)) out.push({ mode: m.id, character: ch.id }); }
+    if (m.needs === "character") for (const ch of c.characters.values()) { if (!m.archetypes || m.archetypes.includes(ch.archetype)) for (const r of m.section ? [{ from: c.flowchart.steps[9].id, to: c.flowchart.steps[11].id }] : [{}]) out.push({ mode: m.id, character: ch.id, ...r }); }
     else if (m.needs === "drill") for (const d of c.drills.values()) for (const t of Object.keys(d.timings)) out.push({ mode: m.id, drill: d.id, timing: t as "early" | "late" });
     else if (m.needs === "mix") out.push({ mode: m.id, order: c.mix.objections });
     else out.push({ mode: m.id });
@@ -91,6 +91,20 @@ test("objection mix: every common objection, shuffled per session, in the brief 
   assert.ok(pos.every((p) => p > 0), "every objection is in the brief");
   assert.deepEqual(pos, [...pos].sort((x, y) => x - y), "in the session's order");
   assert.match(b, /"redo"/);
+});
+
+test("practise a section: starts warmed up at the first step, sections are capped", () => {
+  const cfg = normaliseConfig(c, withSection(c, { mode: "seam", character: "01-mia-receptive" }, 10));
+  assert.equal(cfg.from, c.flowchart.steps[9].id);
+  assert.equal(cfg.to, c.flowchart.steps[11].id, "defaults to three steps");
+  const b = buildBrief(c, { code: "3333", config: cfg, origin: "page" }, "https://x.test").text;
+  assert.match(b, /# SECTION: STEPS 10 TO 12/);
+  assert.match(b, /steps 1 to 9 agreed/);
+  assert.match(b, /already raised and dropped objection 1\b/);
+  assert.match(b, new RegExp(`Example\\. Volunteer: "${c.flowchart.steps[9].question.replace(/[?]/g, "\\?")}"`), "the worked example starts at the section");
+  assert.ok(validateConfig(c, withSection(c, { mode: "seam", character: "01-mia-receptive" }, 1, 13)), "whole flowchart is not a section");
+  assert.ok(validateConfig(c, withSection(c, { mode: "seam", character: "01-mia-receptive" }, 12, 10)), "backwards range");
+  assert.ok(validateConfig(c, { mode: "seam", character: "01-mia-receptive" }), "needs a first step");
 });
 
 test("invalid configs are rejected", () => {

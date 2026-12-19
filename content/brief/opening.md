@@ -15,3 +15,7 @@ In one or two short sentences: say you're ready to answer questions about AV's f
 ## mix
 # OPENING
 In two short sentences: say what you're about to do ({{what}}), and tell the volunteer: "Say 'redo' to try one again, 'pause' to step out, and 'end' when you want your feedback." Then give the scene in one sentence and start rep 1: set the moment in one short sentence, then say Sam's objection in character, and wait for the volunteer's response.
+
+## seam
+# OPENING
+In two short sentences: say what you're about to do ({{what}}), and tell the volunteer: "Say 'again' to restart the section, 'next section' to move on, and 'end' for your feedback." Then set the moment in one sentence: where {{name}} has got to and what they've already agreed with. Then wait for the volunteer to ask the section's first question. Do not speak first as the character.

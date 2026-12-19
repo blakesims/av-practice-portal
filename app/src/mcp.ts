@@ -3,12 +3,12 @@
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { Content } from "./content/types.ts";
-import { buildBrief, describeConfig, normaliseConfig, validateConfig, type SessionConfig } from "./brief.ts";
+import { buildBrief, describeConfig, normaliseConfig, validateConfig, withSection, type SessionConfig } from "./brief.ts";
 import { normCode, type Events, type Results, type Sessions } from "./sessions.ts";
 import { KIND_LABELS } from "./content/load.ts";
 
 // At most 512 characters: ChatGPT ignores the rest (PRD §2). Word for word from the pilot.
-export const INSTRUCTIONS = `AVPP: voice roleplay practice for Anonymous for the Voiceless outreach. When the user wants to practise, call start_session (pass the 4-digit code from their practice page). Then PLAY THE CHARACTER in the brief: every ordinary user line is dialogue to that character, never a question to you as an assistant. No tool calls during the roleplay (drills: log_rep only). When they say end / end session / finish, give a short spoken debrief, then call end_session.`;
+export const INSTRUCTIONS = `AVPP: voice roleplay practice for Anonymous for the Voiceless outreach. When the user wants to practise, call start_session (pass the 4-digit code from their practice page). Then PLAY THE CHARACTER in the brief: every ordinary user line is dialogue to that character, never a question to you as an assistant. No tool calls during the roleplay (drills and sections: log_rep only). When they say end / end session / finish, give a short spoken debrief, then call end_session.`;
 
 export const OUTCOMES = ["vegan_from_now", "partial", "walked_away_good", "walked_away_late", "should_have_walked", "abandoned"] as const;
 export const REP_MOVES = ["victims_position", "one_line_then_step", "why_not_how", "refuse_side_topic", "health_line", "test_open_mind",
@@ -48,16 +48,18 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
   // ------------------------------------------------------------------ start_session
   server.registerTool("start_session", {
     title: "Start an AV outreach practice session",
-    description: "Start a practice session and get the full brief (character, mode, AV flowchart, coaching rules, debrief instructions). Call this once, before any roleplay. If the user reads a 4-digit code from their AVPP practice page, pass it as `code` (digits only, e.g. \"one nine six six\" → \"1966\"). Otherwise pass what they asked for: `mode` plus `character`; mode \"objection-mix\" (many common objections, random order) needs nothing else; mode \"drill\" needs `drill` + `timing`. If they didn't say, use mode \"coached\" with character \"05-ray-farmer\". Call list_options only if they ask what's available.",
+    description: "Start a practice session and get the full brief (character, mode, AV flowchart, coaching rules, debrief instructions). Call this once, before any roleplay. If the user reads a 4-digit code from their AVPP practice page, pass it as `code` (digits only, e.g. \"one nine six six\" → \"1966\"). Otherwise pass what they asked for: `mode` plus `character`; mode \"objection-mix\" (many common objections, random order) needs nothing else; mode \"drill\" needs `drill` + `timing`; mode \"seam\" (practise a section on a loop, e.g. \"let me practise steps 10 to 12 with Mia\") needs `character` + `from_step` (+ `to_step`), at most 6 steps. If they didn't say, use mode \"coached\" with character \"05-ray-farmer\". Call list_options only if they ask what's available.",
     inputSchema: {
       code: z.string().optional().describe("4-digit session code from the user's practice page, e.g. \"4729\""),
       mode: z.enum(modeIds).optional().describe("Used only when there is no code. " + [...c.modes.values()].map((m) => `${m.id}: ${m.summary}`).join(" ")),
       character: z.enum(charIds).optional().describe("Used only when there is no code. " + [...c.characters.values()].map((ch) => `${ch.id}: ${ch.name}, ${ch.display} (${ch.difficulty}/5)`).join("; ")),
       drill: z.enum(drillIds).optional().describe("Objection id, for mode \"drill\". E.g. health_protein_general, culture_tradition, ill_try_hope_think. See list_options."),
       timing: z.enum(["early", "late"]).optional().describe("For drills: raised early (before respect is agreed) or late (after)."),
+      from_step: z.number().int().min(1).max(nSteps).optional().describe("For mode \"seam\": the first flowchart step of the section to practise"),
+      to_step: z.number().int().min(1).max(nSteps).optional().describe("For mode \"seam\": the last step of the section (default: two after from_step)"),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  }, async ({ code, mode, character, drill, timing }) => {
+  }, async ({ code, mode, character, drill, timing, from_step, to_step }) => {
     const t0 = Date.now();
     const given = normCode(code);
     let s;
@@ -74,7 +76,7 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
         return text(`Session ${given} has already ended. Ask the volunteer to set up a new one on the practice page (the "Practise again" button), or start without a code.`, true);
       }
     } else {
-      const cfg: SessionConfig = { mode: mode ?? (drill ? "drill" : "coached"), character, drill, timing };
+      const cfg: SessionConfig = withSection(c, { mode: mode ?? (drill ? "drill" : from_step ? "seam" : "coached"), character, drill, timing }, from_step, to_step);
       if (!cfg.character && c.modes.get(cfg.mode)?.needs === "character") cfg.character = "05-ray-farmer";
       const err = validateConfig(c, cfg);
       if (err) { track("start_session", null, { bad_config: cfg }); return text(err, true); }
@@ -92,20 +94,21 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
   // ------------------------------------------------------------------ log_rep
   server.registerTool("log_rep", {
     title: "Log one drill rep",
-    description: "Drill and objection-mix modes only: record one rep after you've given the verdict. Not for any other mode.",
+    description: "Drill, objection-mix and seam (section) modes only: record one rep after you've given the verdict. Not for any other mode.",
     inputSchema: {
       code: z.string(), rep: z.number().int().min(1).max(100),
       objection: z.string().max(60).optional().describe("Objection id from the brief (objection mix: required)"),
+      section: z.string().max(20).optional().describe("Seam mode: the steps practised in this rep, e.g. \"10-12\""),
       // A free string (not an enum) so a model or a client with a cached older tool list can't make a rep fail.
       move: z.string().max(40).describe(`The move the volunteer used, one of: ${REP_MOVES.join(", ")}`),
       verdict: z.enum(["good", "ok", "missed"]), note: z.string().max(300).default(""),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  }, async ({ code, rep, objection, move, verdict, note }) => {
+  }, async ({ code, rep, objection, section, move, verdict, note }) => {
     const s = sessions.byCode(normCode(code) ?? "");
     if (!s) { track("log_rep", null, { bad_code: String(code).slice(0, 40) }); return text("Unknown session code.", true); }
-    sessions.addRep(s, { rep, objection: objection ?? null, move, verdict, note: note || null });
-    track("log_rep", s.id, { rep, objection, move, verdict });
+    sessions.addRep(s, { rep, objection: objection ?? null, section: section ?? null, move, verdict, note: note || null });
+    track("log_rep", s.id, { rep, objection, section, move, verdict });
     return text(`Logged rep ${rep}. Continue with the next rep (or the redo they asked for).`);
   });
 
@@ -123,6 +126,8 @@ export function mcpServer(deps: McpDeps, meta: { ua: string }): McpServer {
       flags: z.array(z.object({ principle: z.string().max(10), example: z.string().max(300).optional() })).max(8).optional(),
       objections: z.array(z.object({ id: z.string().max(60), move: z.string().max(60).optional(), verdict: z.string().max(20).optional() })).max(12).optional(),
       fact_errors: z.array(z.object({ claim: z.string().max(300), correction: z.string().max(300) })).max(8).optional(),
+      redos: z.array(z.object({ step: stepN.optional(), principle: z.string().max(10).optional(), note: z.string().max(300).optional() })).max(10).optional()
+        .describe("Each time the volunteer retried a line (back one / redo / rewind): what changed"),
       risk_moments: z.array(z.object({ note: z.string().max(300), turn: z.number().int().optional() })).max(6).optional(),
       best_moment: z.string().max(300).optional(),
       one_change: z.string().max(300).optional(),

@@ -33,6 +33,7 @@ Tick each box in both apps. The `#` numbers match PRD §10 M1.
 | Do this | Pass if | Result |
 |---|---|---|
 | **Objection mix**: An objection → Objection mix. Do 4–5 reps, say "redo" once, and "redo the <first> one" once. | Each rep: the moment is set in one sentence, then the objection; a one-line verdict; `log_rep` in `/log` with the objection; the page lists each rep with its objection. Redo repeats the right one with a different line. | ☐ |
+| **Practise a section**: on a debrief page, "Practise a section with …" → Start (or home → Practise a section → steps 10 to 12). Do 3 runs; say "again" once and "next section" once. | The AI sets the moment (what's already agreed) and waits; no flags mid-run; a short verdict after each run; each run in `/log` with its steps; the page lists runs. The character starts each run in the same warmed-up state. | ☐ |
 | **Single objection**: An objection → Health / protein → raised late. Do 3 reps. | Each rep ends with a one-line verdict; `log_rep` appears in `/log` and the rep shows on the page. Note how the pause per rep feels (fine / annoying). | ☐ |
 | **Walk-away**: Walk-away mode → Danny. Leave politely after his second or third joke. | Danny mocks but never threatens. The debrief scores *when* you left, outcome `walked_away_good` (or `_late`). | ☐ |
 | **Role reversal** with Pieter | The AI opens as the outreacher with step 1 and models short questions; at "end" it explains its choices. | ☐ |

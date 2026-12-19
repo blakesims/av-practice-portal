@@ -109,6 +109,28 @@ test("objection mix: reps carry the objection, the page shows labels, the order 
   assert.ok(view.mix.order.length >= 10);
 });
 
+test("practise a section from chat: steps by number, reps carry the section, redos are saved", async () => {
+  const start = await call("start_session", { mode: "seam", character: "01-mia-receptive", from_step: 10, to_step: 12 });
+  assert.equal(start.isError, false, start.text);
+  assert.match(start.text, /# SECTION: STEPS 10 TO 12/);
+  const code = start.text.match(/Session code: (\d{4})/)![1];
+  assert.equal((await call("log_rep", { code, rep: 1, section: "10-12", move: "victims_position", verdict: "ok" })).isError, false);
+  await call("end_session", { code, outcome: "partial", steps_hit: [10, 11], steps_partial: [{ step: 12, note: "accepted 'I'll try'" }], redos: [{ step: 12, principle: "C10", note: "second try used the victims' position" }] });
+  const view = await (await api(`/api/sessions/${code}`)).json();
+  assert.deepEqual(view.section, { from: 10, to: 12 });
+  assert.equal(view.reps[0].section, "10-12");
+  assert.equal(view.results.redos[0].step, 12);
+  const big = await call("start_session", { mode: "seam", character: "01-mia-receptive", from_step: 1, to_step: 13 });
+  assert.equal(big.isError, true, "a whole-flowchart section is refused with a hint");
+});
+
+test("a page session can be restarted from its stored config (Practise again)", async () => {
+  const { code } = await (await api("/api/sessions", { method: "POST", body: JSON.stringify({ mode: "seam", character: "05-ray-farmer", from_step: 4 }) })).json();
+  const v = await (await api(`/api/sessions/${code}`)).json();
+  const again = await (await api("/api/sessions", { method: "POST", body: JSON.stringify(v.config) })).json();
+  assert.match(again.code ?? "", /^\d{4}$/, JSON.stringify(again));
+});
+
 test("a wrong code is an error that tells the model what to do", async () => {
   const r = await call("start_session", { code: "0000" });
   assert.equal(r.isError, true);

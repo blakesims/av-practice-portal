@@ -28,9 +28,11 @@ for (const [k, tpl] of Object.entries({ ...c.brief, ...Object.fromEntries(Object
 }
 
 // Build every possible brief and measure it.
+// Sections: a few typical ranges (start, middle, the close).
+const sectionRanges = (c: any) => { const st = c.flowchart.steps, L = st.length; return [[1, 3], [4, 6], [L - 3, L - 1], [1, 6], [L - 5, L]].map(([a, b]) => ({ from: st[a - 1].id, to: st[b - 1].id })); };
 const configs: SessionConfig[] = [];
 for (const m of c.modes.values()) {
-  if (m.needs === "character") for (const ch of c.characters.values()) { if (!m.archetypes || m.archetypes.includes(ch.archetype)) configs.push({ mode: m.id, character: ch.id }); }
+  if (m.needs === "character") for (const ch of c.characters.values()) { if (!m.archetypes || m.archetypes.includes(ch.archetype)) for (const r of m.section ? sectionRanges(c) : [{}]) configs.push({ mode: m.id, character: ch.id, ...r }); }
   else if (m.needs === "drill") for (const d of c.drills.values()) for (const t of Object.keys(d.timings)) configs.push({ mode: m.id, drill: d.id, timing: t as "early" | "late" });
   else if (m.needs === "mix") configs.push({ mode: m.id, order: c.mix.objections });
   else configs.push({ mode: m.id });

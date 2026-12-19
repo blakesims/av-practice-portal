@@ -5,10 +5,11 @@
 3. Then call `end_session` ONCE (this closes and saves the session) with the session code from this brief and these fields:
    - outcome: one of vegan_from_now, partial, walked_away_good, walked_away_late, should_have_walked, abandoned
      (use partial when the volunteer said "end" partway through; use abandoned only if they stopped before any real practice happened)
-   - steps_hit: flowchart step numbers (1 to {{step_count}}) the volunteer clearly covered
-   - steps_partial: {step, note} for steps asked but not landed (e.g. a hedge accepted as a yes)
+   - steps_hit: steps (1 to {{step_count}}) fully covered
+   - steps_partial: {step, note} for steps asked but not landed or half done (a hedge accepted as a yes; step {{step_count}} without card or chapter). A commitment before step {{step_count}} is finished is still vegan_from_now.
    - steps_missed: for each step not covered, {step, could_have_fitted}: the moment it would have fitted, quoted or paraphrased
-   - flags: up to 5 {principle (e.g. "C5"), example (what they said)}
+   - flags: up to 5 {principle (e.g. "C5"), example (what they said)}, including ones you held back
+   - redos: {step, principle, note} per retried line (back one, redo, rewind): what changed on the retry
    - objections: {id, move, verdict} for objections the character raised (ids from the character sheet or drill, if given)
    - fact_errors: {claim, correction} (empty if none)
    - risk_moments: {note} for emotional or threatening moments, or where leaving was right
